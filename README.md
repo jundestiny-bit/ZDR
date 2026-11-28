@@ -1,6 +1,6 @@
 # 🚨 AI 服务定价、订阅与 ZDR（零数据留存）合规预警库
 
-![Last Updated](https://img.shields.io/badge/最后更新-2026--11--28-blue)
+![Last Updated](https://img.shields.io/badge/最后更新-2026--11--29-blue)
 ![Update Cadence](https://img.shields.io/badge/更新周期-定期复核-brightgreen)
 ![ZDR High Risk](https://img.shields.io/badge/高风险警示-12%20条-red)
 ![PRs Welcome](https://img.shields.io/badge/社区纠错-PR%20%2F%20Issue%20Welcome-orange)
@@ -8,16 +8,18 @@
 本仓库持续追踪主流 AI 模型厂商、Coding 订阅计划、推理云及第三方中转站的 **ZDR（零数据留存）合规状态**、**真实定价**与**促销避坑信息**，旨在为开发者与团队提供快速排雷参考。
 
 > [!CAUTION]
-> **本期高风险速览（2026-11-28 全量扫描）**
+> **本期高风险速览（2026-11-29 复核）**
 > - **核心铁律**：「不用于训练」≠「零数据留存（ZDR）」，消费级/免费版套餐普遍不在 ZDR 保护范围内。
-> - **极高风险**：**FreeBuff**（广告支持、训练用户数据、验证信息最长留存 3 年）、**DeepSeek**（境内存储、日志 ≥ 6 个月、去标识化训练、无 DPA/ZDR）。
-> - **高风险 / 链路隐患**：**MiniMax**（无官方 ZDR 且有链路留痕报道）、**Swarms Cloud**（默认可能训练）、**Kling AI**（默认训练需邮件 opt-out）。
+> - **极高风险**：**FreeBuff**（广告支持、默认用于广告与训练、生物特征最长留 3 年、删除不彻底）、**DeepSeek**（境内存储、日志 ≥ 6 个月、无 DPA/ZDR）。
+> - **高风险 / 链路隐患**：**MiniMax**（无官方 ZDR，2026-11-24 承认安全日志抽取 URL 并探测）、**Swarms Cloud**（全档默认可能训练）、**Kling AI**（默认训练需邮件 opt-out）。
+> - **本期变化**：**智谱 bigmodel.cn 上线 ZDR 申请机制**、腾讯混元国际站 ZDR 扩至新加坡/硅谷、Azure 新模型将撤销滥用监控豁免、Atlas Cloud 口径下调为企业审批。
 > - 完整 12 条高风险清单与 80+ 厂商逐条核查见 👉 **[ZDR 服务商全量扫描](./ZDR_SCAN.md)**
 
 ---
 
 ## 📌 最近更新（Changelog）
 
+- **2026-11-29 (`v1.1`)**：分层复核高风险与基础模型、聚合器、编程工具关键条目；更新智谱 ZDR 申请机制、腾讯混元国际站区域、OpenAI/Anthropic ZDR 扩展、Azure 滥用监控政策变更、Together 泄露事件、Atlas Cloud 口径、国产编程工具（通义灵码/Comate/CodeBuddy/Trae）数据承诺；无变化条目保留原结论。
 - **2026-11-28 (`v1.0`)**：完成首次全量 ZDR 扫描，整理 12 条高风险置顶表；复核 9 家 Coding Plan 订阅与黑五/网一优惠避坑表。
 
 ---
@@ -28,7 +30,7 @@
 
 | 文档 | 状态 / 复核日期 | 核心内容 | 适用场景 |
 |---|---|---|---|
-| **[ZDR_SCAN.md](./ZDR_SCAN.md)** | `v1` · 2026-11-28 | ZDR 判定图例、12 条高风险置顶、全行业服务商分表、采购 6 问 | 合规排雷、安全评估、企业采购 |
+| **[ZDR_SCAN.md](./ZDR_SCAN.md)** | `v1.1` · 2026-11-29 | ZDR 判定图例、12 条高风险置顶、全行业服务商分表、采购 6 问 | 合规排雷、安全评估、企业采购 |
 ---
 
 ## 🧭 按问题快速直达
