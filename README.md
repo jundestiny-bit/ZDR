@@ -1,6 +1,6 @@
 # 🚨 AI 服务定价、订阅与 ZDR（零数据留存）合规预警库
 
-![Last Updated](https://img.shields.io/badge/最后更新-2026--11--29-blue)
+![Last Updated](https://img.shields.io/badge/最后更新-2026--11--30-blue)
 ![Update Cadence](https://img.shields.io/badge/更新周期-定期复核-brightgreen)
 ![ZDR High Risk](https://img.shields.io/badge/高风险警示-12%20条-red)
 ![PRs Welcome](https://img.shields.io/badge/社区纠错-PR%20%2F%20Issue%20Welcome-orange)
@@ -8,17 +8,19 @@
 本仓库持续追踪主流 AI 模型厂商、Coding 订阅计划、推理云及第三方中转站的 **ZDR（零数据留存）合规状态**、**真实定价**与**促销避坑信息**，旨在为开发者与团队提供快速排雷参考。
 
 > [!CAUTION]
-> **本期高风险速览（2026-11-29 复核）**
+> **本期高风险速览（2026-11-30 复核）**
 > - **核心铁律**：「不用于训练」≠「零数据留存（ZDR）」，消费级/免费版套餐普遍不在 ZDR 保护范围内。
-> - **极高风险**：**FreeBuff**（广告支持、默认用于广告与训练、生物特征最长留 3 年、删除不彻底）、**DeepSeek**（境内存储、日志 ≥ 6 个月、无 DPA/ZDR）。
-> - **高风险 / 链路隐患**：**MiniMax**（无官方 ZDR，2026-11-24 承认安全日志抽取 URL 并探测）、**Swarms Cloud**（全档默认可能训练）、**Kling AI**（默认训练需邮件 opt-out）。
-> - **本期变化**：**智谱 bigmodel.cn 上线 ZDR 申请机制**、腾讯混元国际站 ZDR 扩至新加坡/硅谷、Azure 新模型将撤销滥用监控豁免、Atlas Cloud 口径下调为企业审批。
+> - **极高风险**：**FreeBuff**（广告支持、默认用于训练且可转授权 / 出售、训练数据不可撤回）、**DeepSeek**（境内存储、日志 ≥ 6 个月、去标识化数据可能用于训练、无 DPA/ZDR）。
+> - **高风险 / 链路隐患**：**MiniMax**（ZDR 仅 B2B 申请，计量 / 账单 / 运维日志仍保留）、**Swarms Cloud**（全档默认可能训练）、**Kling AI**（API 无 ZDR，消费端训练条款需核查）。
+> - **本期变化**：**MiniMax 确认 B2B 可申请 ZDR**、腾讯混元国际站 ZDR 扩至新加坡 / 法兰克福 / 硅谷、智谱口径修正（Z.ai DPA 不存内容 / bigmodel 无 ZDR）、LinkModel 默认 ZDR、Charm Hyper Team / 预付 always ZDR；§八 CatPaw / LongCat / xKiro / OpenStarry 升级并移入正文；修正 FreeBuff / HiAPI / APIXO / Poe / InVideo / Stability 等无原文支持表述。
 > - 完整 12 条高风险清单与 80+ 厂商逐条核查见 👉 **[ZDR 服务商全量扫描](./ZDR_SCAN.md)**
 
 ---
 
 ## 📌 最近更新（Changelog）
 
+- **2026-11-30 (`v1.3`)**：全量复核 80+ 厂商官方页面；更新 MiniMax B2B ZDR、腾讯混元三区域、智谱 Z.ai / bigmodel 拆分、Kling API / 消费端拆分、LinkModel / Charm Hyper 升级、SambaNova / Modal / Lambda / Novita 降级修正、Runway / Higgsfield 标准条款训练、§八 4 家升级并移入正文；清理无官方原文支持的表述与失效链接；无变化条目保留原结论。
+- **2026-11-29 (`v1.2`)**：补充扫描 §三推理云 / GPU 云 / AI 网关与 §六语音 / 音视频 / 图像工具；更新 Baseten 异步队列 72h、Wafer 元数据 13 个月、Nebius 备份例外、Replicate 原文档修正、OVHcloud / GreenPT 措辞、AssemblyAI BAA 限定、ElevenLabs ZRM 端点、Runway、PixVerse / Vidu 升级、Black Forest Labs Managed API ZDR；无变化条目保留原结论。
 - **2026-11-29 (`v1.1`)**：分层复核高风险与基础模型、聚合器、编程工具关键条目；更新智谱 ZDR 申请机制、腾讯混元国际站区域、OpenAI/Anthropic ZDR 扩展、Azure 滥用监控政策变更、Together 泄露事件、Atlas Cloud 口径、国产编程工具（通义灵码/Comate/CodeBuddy/Trae）数据承诺；无变化条目保留原结论。
 - **2026-11-28 (`v1.0`)**：完成首次全量 ZDR 扫描，整理 12 条高风险置顶表；复核 9 家 Coding Plan 订阅与黑五/网一优惠避坑表。
 
@@ -30,7 +32,7 @@
 
 | 文档 | 状态 / 复核日期 | 核心内容 | 适用场景 |
 |---|---|---|---|
-| **[ZDR_SCAN.md](./ZDR_SCAN.md)** | `v1.1` · 2026-11-29 | ZDR 判定图例、12 条高风险置顶、全行业服务商分表、采购 6 问 | 合规排雷、安全评估、企业采购 |
+| **[ZDR_SCAN.md](./ZDR_SCAN.md)** | `v1.3` · 2026-11-30 | ZDR 判定图例、12 条高风险置顶、全行业服务商分表、采购 6 问 | 合规排雷、安全评估、企业采购 |
 ---
 
 ## 🧭 按问题快速直达

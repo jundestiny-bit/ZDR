@@ -1,7 +1,7 @@
 # 🛡️ ZDR（Zero Data Retention）服务商合规扫描
 
-![Version](https://img.shields.io/badge/版本-v1.1%20复核-blue)
-![Scan Date](https://img.shields.io/badge/扫描日期-2026--11--29-informational)
+![Version](https://img.shields.io/badge/版本-v1.3%20全量复核-blue)
+![Scan Date](https://img.shields.io/badge/扫描日期-2026--11--30-informational)
 ![High Risk](https://img.shields.io/badge/高风险项-12-red)
 ![PRs Welcome](https://img.shields.io/badge/社区纠错-PR%20%2F%20Issue%20Welcome-orange)
 
@@ -17,6 +17,8 @@
 <details>
 <summary><b>🕒 查看版本变更日志（Changelog）</b></summary>
 
+- **2026-11-30 (`v1.3`)**：全量复核 80+ 厂商官方页面。主要变化：MiniMax 确认 B2B 可申请 ZDR（❌→🟡）；腾讯混元国际站新加坡 / 法兰克福 / 硅谷均可启用 ZDR（🟡→✅）；智谱拆分 Z.ai API DPA（不存客户输入 / 生成内容）与 bigmodel.cn（无 ZDR，仅承诺未经同意不训练），删除无官方依据的「数据内容不留存申请机制」；Kling 拆分 API 与消费端口径；SCNet 隐私声明链接失效（❌/❓）；LinkModel 官方声明默认 ZDR（🟡→🟢）、Charm Hyper Team / 预付 always ZDR（🟡→✅）；SambaNova / Modal / Lambda / Novita 证据降级或修正；Runway / Higgsfield 标准条款可训练；§八 CatPaw / LongCat / xKiro / OpenStarry 升级并移入对应章节；修正 FreeBuff / DeepAI / HiAPI / APIXO / PrimeRouter / Poe / InVideo / Stability 等无原文支持表述；§九 失效链接更新。无变化条目保留原结论。
+- **2026-11-29 (`v1.2`)**：补充扫描 §三推理云 / GPU 云 / AI 网关与 §六语音 / 音视频 / 图像工具。主要变化：Baseten 异步推理排队从 24h 更正为 72h；Wafer 明确元数据约 13 个月且仅转发已批准后端；Nebius 补充备份排除；Replicate 删除未获当前文档支持的 model badge 说法；OVHcloud AI Endpoints 原文仅留计费数据（6 个月说法限 AI Assistant 另产品）；GreenPT 官网未给固定留存期 / DPA；AssemblyAI LLM Gateway 零留存限签 BAA；ElevenLabs ZRM 覆盖端点细化；Runway Trust Center 未公开零留存承诺；PixVerse / Vidu 由 ❓ 升级为 🟡；Black Forest Labs Managed API 标为零留存。无变化条目保留原结论。
 - **2026-11-29 (`v1.1`)**：分层复核高风险 12 条、基础模型厂商、聚合器与编程工具关键条目。主要变化：**智谱 bigmodel.cn 上线「数据内容不留存」申请机制**（企业 / 开发者，2026-09）；**腾讯混元国际站 ZDR 扩至新加坡 / 硅谷**，法兰克福计划 2026 Q4；**OpenAI ZDR 扩展至前沿模型**（Private Safety Processing），**Anthropic 新增 EFS ZDR**；**Azure 宣布 2026-11-01 起新模型逐步撤销 Modified Abuse Monitoring**；**Atlas Cloud 口径下调为企业审批**；**Together AI 披露 2026-06/07 prompt 泄露事件**；**Fireworks 2026-11 Notion 事件**；**通义灵码 / 文心快码 / CodeBuddy / Trae 由 ❓ 升级为 🟡**（官方承诺不存储 / 不训练代码）；JetBrains 明确 ZDR 仅对 OpenAI provider 生效；OpenRouter 新增 Safety Retention 档与 CSAM 在途筛查。无变化条目保留 v1.0 结论。
 - **2026-11-28 (`v1.0`)**：首版全量扫描，覆盖基础模型、推理云、网关、聚合器、编程工具、语音与音视频工具；合并原补充扫描章节（原 §9）与全部官方来源链接，便于后续定期原地更新与 `git diff` 追踪。
 
@@ -43,18 +45,18 @@
 
 | # | 服务商 | 风险等级 | 关键事实（基于公开条款 / 报道） | 处理建议 |
 | :---: | :--- | :---: | :--- | :--- |
-| 1 | **FreeBuff** | 🔴 极高 | 广告支持；Prompt / 项目数据默认可用于广告个性化与 AI 训练，且可转授 / 出售；生物特征数据在最后交互后最长留 3 年，身份核验仅存结果与哈希；删除后备份 / 训练数据仍可能残留 | 严禁传入任何敏感代码 / 客户数据 |
-| 2 | **DeepSeek** | 🔴 极高 | 境内存储；《网络安全法》要求网络日志 ≥ 6 个月（法定下限，非全部数据的统一留存期）；API 未公开留存时长、无「不训练」声明、无 DPA、无 ZDR | 视为强合规风险；敏感场景勿用 |
-| 3 | **MiniMax** | 🟠 高 | 无官方 ZDR；2026-11-24 官方博客承认安全监控系统从转发请求中抽取 URL / IP 写入安全日志并自动探测，OpenRouter 随之撤下其 ZDR 标签（报道称涉 125 个端点） | 「声称 ZDR 但链路留痕」典型，需逐链路核查 |
-| 4 | **Swarms Cloud** | 🟠 高 | 官方 Data Policy：Free / Pro / Premium / 按量所有档默认将 Completions（prompt、输入、文件、输出）用于训练 / 微调 / 评测，需在账户设置手动开「No Data Tracking」或邮件申请 | 默认按非 ZDR 处理 |
-| 5 | **Kling AI（可灵）** | 🟠 高 | 默认可将输入 / prompt / 生成媒体用于模型优化，需邮件 support.cn@klingai.com（API 用户 enterprise@klingai.com）opt-out；保留期「必要即留存」 | 默认训练 + 无 ZDR |
-| 6 | **百度千帆** | 🟡 中高 | 无 ZDR；隐私政策提到复核短对话片段 | 敏感内容避免 |
-| 7 | **智谱 bigmodel.cn** | 🟡 中高 | 2026-09 上线「数据内容不留存」机制：企业 / 开发者需控制台申请，生效后 prompt / output 不落盘、不参与训练；默认未开通时免费 / 个人仍可能用于训练；Batch / Files 与 30 天以上合规日志排除 | 应用侧需主动申请并写入合同，不能假设全站默认 ZDR |
-| 8 | **腾讯混元** | 🟡 中 | 仅国际站支持 ZDR：新加坡 / 硅谷已上线，法兰克福计划 2026 Q4；未开 ZDR 时默认留存约 30 天；国内站无 | 跨境 / 区域差异需确认 |
-| 9 | **OpenDesign** | 🟡 中 | 官方隐私 FAQ 无零留存承诺：「运行云模型或连接第三方提供商时，发送的请求仍受所选服务政策约束」；删除数据只轮换匿名 ID、按保留政策到期清理 | 本地优先 / BYOK 才可控 |
-| 10 | **硅基流动 / 七牛云 / SCNet / SenseNova** | 🟡 中 | 无正式 ZDR；元数据 / 安全审查 / 去标识化训练属例外；七牛云 2026 获信通院 Token 服务安全可信认证，但仍只承诺「不存敏感数据」 | 逐条确认例外条款 |
-| 11 | **HiAPI / Autom / InVideo** | 🟡 中 | 明确长保留：7 天输出、90 天完整日志、12 个月服务器日志、7 年支付记录 | 与 ZDR 相反，勿当 ZDR 用 |
-| 12 | **Fireworks（2026-11 事件）** | ℹ️ 提示 | 2026-11 曝出 Notion AI 聊天在 ZDR 范围之外被持有；CEO 回应普通推理不存、批量任务需客户自行删除；Responses API `store=True` 默认最多留 30 天 | ZDR 声明 ≠ 全链路无留存；需问清 batch / 日志 / 监控 / 子处理商 |
+| 1 | **FreeBuff** | 🔴 极高 | 广告支持；2026-12-26 生效政策：部分模型 / 功能默认收集 Prompt、项目代码与 agent traces 用于 AI 训练，可转授权 / 出售给第三方，并用于广告画像；留存「合理必要」，训练数据不可撤回；无 ZDR，仅企业合约可谈零留存 | 严禁传入任何敏感代码 / 客户数据 |
+| 2 | **DeepSeek** | 🔴 极高 | 境内存储；开放平台隐私政策：经加密 / 去标识化的输入输出可能用于开发、训练、评估模型（另有书面约定除外）；网络日志 ≥ 6 个月（法定下限）；Files 可设 1h–30d 或永久；无 ZDR、无 DPA | 视为强合规风险；敏感场景勿用 |
+| 3 | **MiniMax** | 🟡 中高 | 2026-11-24 官方公告：B2B 客户可申请 ZDR（账户 / 组织级），日志管道在写入前剔除请求 / 响应体及内容类调试字段；仍保留计量 / 账单 / 运维记录；此前 URL 抽取事件已确认并整改；非默认、非自助 | 需合同申请并逐链路核查 |
+| 4 | **Swarms Cloud** | 🟠 高 | 官方隐私政策（2026-11-30 版）与 Data Policy：Free / Pro / Premium / 按量全档默认将 Agent 交互与 Completions 用于训练 / 微调 / 评测，可能转授；「No Data Tracking」或邮件退出仅影响新数据；无固定留存 / ZDR | 默认按非 ZDR 处理 |
+| 5 | **Kling AI（可灵）** | 🟡 中高 | API 隐私页称用户及最终用户个人信息不用于政策外目的（含模型训练），但页面为 JS 渲染、正文未直接取得，留存期未公开、无 ZDR；消费端 ToS 口径需另行核查（v1.2 的「默认训练 + 邮件 opt-out」未能复核） | API 与消费端分开核查，勿假设零留存 |
+| 6 | **百度千帆** | 🟡 中高 | 用户协议（2026-11-07）：输入 / 输出 / 知识文档不用于训练、不共享；但可为服务目的存储并用于性能优化、排障、风控；无 ZDR、无固定期限、无自助开关 | 敏感内容避免 |
+| 7 | **智谱 Z.ai / bigmodel.cn** | 🟡 中高 | Z.ai API DPA：客户及最终用户输入 / 生成内容实时处理、不存储于服务器；bigmodel.cn 隐私政策：未经单独同意原则上不将数据用于训练 / 优化，按最短必要期限留存，但无 ZDR；v1.2 所述「数据内容不留存申请机制」未在官方域名找到（原依据为非官方来源），已删除 | 区分国际 Z.ai 与国内 bigmodel，以合同为准 |
+| 8 | **腾讯混元** | 🟡 中 | 仅国际站支持 ZDR：TokenHub / Token Plan 在新加坡、法兰克福、硅谷均可启用，启用后不存客户内容与生成内容；未启用默认 ≤ 30 天；国内站无；混元生 3D / 生文走另一 DPSA，无 ZDR、生成内容 ≤ 7 天 | 跨境 / 产品线差异需确认 |
+| 9 | **OpenDesign** | 🟡 中 | 官方隐私政策无 ZDR：Cloud 请求内容转交上游模型 / 基础设施商并适用其政策；分析事件 90 天、账户期留存；官方 FAQ 明确不把 ZDR 简化为所有账户 / 日志 / 上游都不保存；本地 / BYOK 不经其服务器 | 本地优先 / BYOK 才可控 |
+| 10 | **硅基流动 / 七牛云 / SCNet / 商汤** | 🟡 中 | 硅基流动：输入输出仅推理期处理、结束即销毁、不训练，但保留 IP / token / 状态码日志与安全审查例外，无 ZDR；七牛云：无 AI 数据政策（用户协议 §4.8 仅指向「届时公布」），无 ZDR；SCNet：隐私政策声明链接 404、用户协议无实质留存条款，无 ZDR；商汤：服务期 + 缓冲期留存，去标识化数据用于改进，无 ZDR | 逐条确认例外条款 |
+| 11 | **HiAPI / Autom / InVideo** | 🟡 中 | HiAPI：生成结果存其存储（temp ≈ 7 天 / persistent 至删除 / static 永久），API 日志默认 90 天；Autom：完整请求日志 90 天，之后仅留 method / URL / 响应时间至合同结束；InVideo：服务器日志 12 个月、支付 7 年，非 EEA / UK 默认可用于训练 | 与 ZDR 相反，勿当 ZDR 用 |
+| 12 | **Fireworks（2026-11 事件）** | ℹ️ 提示 | 开源模型默认不存 prompt / 生成；Enterprise 可账户级开启 ZDR（排除 `store=true`、Batch、微调、自定义模型）；2026-11 曝出 Notion AI 聊天在 ZDR 范围之外被持有；Responses API `store=True` 默认最多留 30 天 | ZDR 声明 ≠ 全链路无留存；需问清 batch / 日志 / 监控 / 子处理商 |
 
 ---
 
@@ -62,33 +64,35 @@
 
 | 服务商 | ZDR 标注 | 适用面 | 备注 / 风险 |
 | :--- | :---: | :--- | :--- |
-| **OpenAI** | ✅ 需审批 | 付费 / 企业 API | 销售开通；Settings → Organization → Data controls；默认滥用日志 30 天；2026-08 起 Private Safety Processing 将 ZDR 扩至前沿模型（ZDR 下 `/v1/responses`、`/v1/chat/completions` 强制 `store=false`）；ChatGPT 消费端不覆盖；部分端点 / 功能排除 |
-| **Anthropic** | ✅ 需审批 | 付费 / 企业 API | 按组织开通；仅 Claude API；Free / Pro / Max 消费端不覆盖；部分 covered models 要求 30 天安全留存；2026 新增 Enterprise Frontier Safeguards（EFS ZDR，beta）；batch / code execution 排除 |
-| **Google Gemini / Vertex** | 🟡 | Vertex / 企业可配 | Vertex AI / Agent Platform 有 ZDR；Gemini Developer API 不保证（付费层默认留存，第三方核验约 55 天）；Grounding 3 天、Maps 30 天、隐式缓存 24h；安全分类器标记的 prompt 可留 90 天；AI Studio 免费非 ZDR |
-| **AWS Bedrock** | 🟢 | 付费企业，默认较好 | `data_retention_mode` 可按账户 / 项目 / 区域设为 `none` 强制零留存，并阻断需留存数据的模型；默认 ZOA；EFS 用于 Anthropic；`store:false` 不等于 ZDR；CSAM 例外仍可留存 |
-| **Azure OpenAI（Microsoft）** | 🟡 | 企业 EA / MCA | 无自助；需 Limited Access + Modified Abuse Monitoring（`ContentLogging=false`）；2026-11-01 起发布的新模型将逐步撤销该豁免，至少提前 30 天通知；默认 30 天；有状态功能仍持久化 |
-| **Mistral** | 🟡 | 付费 API | 仅 pay-as-you-go 的 stateless 端点（chat / fim / embeddings / moderations / ocr / audio 等）；需书面申请，批准后在 Admin 隐私设置生效；Labs 模型与 agents / batch / 会话等有状态产品排除 |
-| **Cohere** | 🟢 / 🟡 | 企业 | Model Vault 默认 ZDR，已扩展至第三方开源模型，覆盖 US / EU / 加拿大（Encrypted 仅 US）；原生 API 仅企业协议；默认 30 天；用量数据仍保留 |
-| **xAI** | ✅ 自助 | 付费 / 团队 | Console 团队级 ZDR 开关；默认 30 天；SuperGrok 消费端无；开启前需清空 Files / Collections；ZDR 下禁用 Responses 历史、文件、Collections、Batch 等有状态功能，可用 `x-zero-data-retention` 响应头验证 |
-| **AI21 Labs** | 🟡 / ❓ | 企业 | 官方资料提到「Traceless Mode」为企业能力，但公开的端到端保留、日志和第三方子处理细节未完整检索；不可据此推定所有 Jamba API 默认 ZDR |
-| **DeepSeek** | ❌ | 全部 | 境内存储；网络日志 ≥ 6 个月（法定下限）；API 未公开留存时长、无「不训练」承诺；无 DPA、无 ZDR。**高风险** |
-| **智谱 Z.ai / bigmodel.cn** | 🟡 / ✅ | 企业 / 开发者 vs 免费 / 个人 | 2026-09 bigmodel.cn 上线「数据内容不留存」机制，企业 / 开发者控制台申请后 prompt / output 不落盘、不训练；`api.z.ai` 有企业级「不留存」选项；未开通时免费 / 个人仍可能训练；Batch / Files 与 30 天以上合规日志排除 |
-| **Moonshot Kimi** | 🟡 | 企业申请 | 官方 ZDR 文档已上线（platform.kimi.com / kimi.ai），按需向销售申请；Batch、文件上传、安全 / 计费日志、第三方模型排除；Kimi Code 消费端无 |
-| **MiniMax（含海螺 Hailuo）** | ❌ | 全部 | 无官方 ZDR；2026-11-24 官方博客承认安全日志抽取转发请求中的 URL / IP 并自动探测，OpenRouter 撤下其 ZDR 标签（报道称涉 125 个端点）。**高风险**。注：`MiniMax3.org`、`freeimagetovideo.ai` 的 BLACKFRIDAY 为第三方站、声明与 MiniMax 无关 |
-| **阿里百炼 / Model Studio（Qwen 通义）** | 🟡 | 国际站企业 | 官方 ZDR 仅国际版企业、非中国大陆区域（法兰克福 / 日本 / 香港 / 美东 / 新加坡）、workspace 级；默认 30 天；第三方模型 / batch / async / Agent / RAG / Playground 排除；国内 / 免费无 |
-| **火山方舟 / 字节 ByteDance（豆包、Seedance）** | 🟢 / 🟡 | 默认零留存 | 2026 安全白皮书重申 API 网关与方舟节点不存推理会话、第三方插件不留存；Responses / Context 加密缓存 TTL 最长 72h；但可选功能、日志、监控、Managed Agents 会存；Agent Plan 试用数据另有 7 天保留规则；非绝对 ZDR |
-| **百度千帆** | ❌ | 全部 | 无官方 ZDR；隐私政策提到复核短对话片段；`store` 有状态；私有化部署可绕开 |
-| **腾讯云混元** | 🟡 | 国际站企业 | 仅国际站支持 ZDR：Singapore / Silicon Valley 已上线，Frankfurt 计划 2026 Q4；未开 ZDR 默认留存约 30 天；国内站无 |
-| **商汤 SenseNova** | ❌ | 全部 | 无 ZDR；标准留存窗口；去标识化后的 prompt / output 可用于改进 / 开发模型；私有化部署是隔离路径 |
-| **阶跃星辰 / StepFun** | 🟡 / ❓ | 消费端有临时会话 | 平台隐私政策 2026-04-23 生效；阶跃 AI 消费端对话在加密、去标识化后可用于训练，可在「用户体验计划」关闭，另有临时会话不存不用；开放平台 API 的具体留存窗口未公开，未见 ZDR 术语，按 🟡 / ❓ 处理 |
-| **小米 / Xiaomi（MiMo）** | 🟡 / ❓ | API | 已上线 Xiaomi MiMo 平台隐私政策（privacy.mi.com/XiaomiMiMoPlatform）；API 输入 / 输出称仅临时处理、不存储不训练，API Key 哈希存储，但未给固定留存期、无 ZDR 术语 |
-| **SiliconFlow 硅基流动** | 🟡 | 默认不持久化 | 官方隐私政策：输入 / 输出仅在推理期处理、不长期存储、不用于预训练 / 微调；运维日志（IP、模型名、token、状态码）保留；内容安全审查为例外；无正式 ZDR、无 DPA |
-| **七牛云** | 🟡 / ❌ | 全部 | 无正式 ZDR；官方称不持久化存储原始 Prompt、只留请求元数据；2026 获信通院 Token 服务安全可信认证，但仍无明确零留存承诺 |
-| **Together AI** | 🟡 | 组织级 | 官方文档现称新组织默认开 ZDR（Prompt storage 关闭）；2026-06/07 发生存储 prompt 样本泄露事件（MiniMax M3 / GLM-5.2 / Kimi K2.6），说明默认存储风险；关闭 prompt storage 后 passthrough 模型不可用；元数据保留 |
-| **Fireworks AI** | 🟢 / 🟡 | 企业 | 开源模型默认 ZDR；企业可账户级开关（需联系开通，拒绝会持久化的请求）；Batch API 留至客户删除、Responses `store=True` 默认最多 30 天；Nexus 全档 ZDR；元数据记录；2026-11 Notion AI 事件见 §一 |
-| **Groq** | ✅ 自助 | 免费 + 付费 | Data Controls 可 opt-in ZDR（组织级，可全局 / 按功能）；默认保留 30 天可靠性 / 滥用日志；ZDR 下 batch / 微调不可用；美国存储 |
-| **Hugging Face** | 🟡 / ❓ | 仅路由层 | 路由层不存 request / response body；下游 provider 各自政策；debug 日志 30 天；无统一 ZDR 术语 |
-| **Ollama Cloud** | 🟢 | 云模型 | 官方定价页：所有云档（含免费 / Pro / Max / Team）均零数据留存、不记录、不训练；云模型托管于美国 / 欧洲（少量 Qwen 在新加坡）；本地模型不外发 |
+| **OpenAI** | ✅ 需审批 | 付费 / 企业 API | 默认不训练；滥用日志最多 30 天；ZDR 需审批并在组织 / 项目 Data controls 开启（Responses / Chat 强制 `store=false`）；排除 Files、Batches、Assistants / Vector Stores、fine-tuning、evals；ChatGPT 消费端不覆盖 |
+| **Anthropic** | ✅ 需审批 | 付费 / 企业 API | Legacy ZDR 需销售审批，响应后不存 prompt / response；排除 Console、Managed Agents、消费 / Teams 界面、Batch（29 天）、Files；covered models 需 30 天安全留存或 EFS；flagged / 法律留存最多 2 年 |
+| **Google Gemini / Vertex** | 🟡 | Vertex / 企业可配 | 非默认；需关闭滥用日志、请求日志与缓存；Search grounding 3 天、Maps 30 天不可关；Interactions `store` 默认 true；OpenAI 合作模型默认 30 天；Gemini Developer API 与 AI Studio 免费非 ZDR |
+| **AWS Bedrock** | 🟢 | 付费企业，默认较好 | `data_retention_mode=none` 时 AWS 与模型方均不写持久存储，Responses `store` 强制 false、background 不可用；`aws_review` 内容留 AWS 最多 30 天；Claude Fable 5 需 aws_review / 批准；CSAM 例外仍可留存 |
+| **Azure OpenAI（Microsoft）** | 🟡 | 企业 EA / MCA | 无自助；需 Limited Access + Modified Abuse Monitoring（`ContentLogging=false`）；2026-11-01 起新模型不再提供 MAM（至少提前 30 天通知），已有批准继续至撤销；默认 30 天；有状态功能仍持久化 |
+| **Mistral** | 🟡 | 付费 API | 仅 pay-as-you-go 的 stateless 端点；需书面申请，批准后在 Admin 隐私设置生效；覆盖 chat / fim / embeddings / moderations / OCR / audio；排除 Agents、Batch、Files、Conversations、Libraries、Labs |
+| **Cohere** | 🟢 / 🟡 | 企业 | Model Vault 默认 ZDR，不保留 prompt / response，覆盖 US / EU / 加拿大（Encrypted 仅 US）；原生 API 是否 ZDR 需企业协议；默认 30 天；用量数据仍保留 |
+| **xAI** | ✅ 自助 | 付费 / 团队 | 默认加密存 30 天用于滥用审计；团队 Settings 可自助开 ZDR，全 API key 生效；排除 Files / Collections、stateful Responses、Batch、图像 / 视频存储；响应头 `x-zero-data-retention` 可验 |
+| **AI21 Labs** | 🟡 / ❓ | 企业 | Jamba 私有 VPC / 本地部署称模型厂商 zero data visibility；托管 Studio API 未见 ZDR 或固定留存承诺；Traceless Mode 细节未取得官方原文 |
+| **DeepSeek** | ❌ | 全部 | 境内存储；开放平台隐私政策：经加密 / 去标识化的输入输出可能用于开发、训练、评估模型（另有书面约定除外）；网络日志 ≥ 6 个月（法定下限）；无 ZDR、无 DPA。**高风险** |
+| **智谱 Z.ai / bigmodel.cn** | 🟢 / 🟡 | 企业 API vs 国内平台 | Z.ai API DPA：客户及最终用户输入 / 生成内容实时处理、不存储于服务器（🟢）；bigmodel.cn：未经单独同意原则上不用于训练 / 优化，最短必要留存，但无 ZDR（🟡）；Batch / Files 与合规日志另行排除 |
+| **Moonshot Kimi** | 🟡 | 企业申请 | 官方 ZDR 文档：响应返回后即时清除请求与响应内容；企业数据不用于训练；排除 Batch API、文件上传（图 / 文 / 视频）、Hosted Agents、运营 / 安全 / 账单日志、第三方模型连接器；无固定留存天数；Kimi Code 消费端无 |
+| **MiniMax（含海螺 Hailuo）** | 🟡 | 国际站 B2B，申请制 | 2026-11-24 官方公告：B2B 客户可申请 ZDR，日志管道写入前剔除请求 / 响应体及内容类调试字段；仍保留计量 / 账单 / 运维记录；API 数据存美国；此前 URL 安全抓取事件已确认并整改 |
+| **阿里百炼 / Model Studio（Qwen 通义）** | 🟡 | 国际站企业 | 默认提示 / 响应 ≤ 30 天；ZDR 需客户经理评估、workspace 级，限法兰克福 / 日本 / 香港 / 美东 / 新加坡；排除 Agent、RAG / 知识库、Batch / 异步、Playground；违规内容 ≤ 2 年；加密缓存 ≤ 24h；国内 / 免费无 |
+| **火山方舟 / 字节 ByteDance（豆包、Seedance）** | 🟡 | 国内站，企业 / 个人 | 无 ZDR 术语、无公开留存期；「会话无痕」称明文仅在安全沙箱内存；但隐式上下文缓存默认启用且不可关闭，显式缓存 `expire_at` 上限 7 天；方舟推理口径不覆盖 Seedance 生成资产与云端素材库 |
+| **百度千帆** | ❌ | 全部 | 用户协议（2026-11-07）：输入 / 输出 / 知识文档不用于训练、不共享；但可为服务目的存储并用于性能优化、排障、风控；无 ZDR、无固定期限；私有化部署可绕开 |
+| **腾讯云混元** | ✅ | 国际站企业 | 仅国际站支持 ZDR：TokenHub / Token Plan 在新加坡、法兰克福、硅谷均可启用，启用后不存客户内容与生成内容；未启用默认 ≤ 30 天；国内站无；混元生 3D / 生文走另一 DPSA，无 ZDR、内容 ≤ 7 天 |
+| **商汤 SenseNova** | ❌ | 全部 | 无 ZDR；用户协议：服务期及约定期缓冲期内存储业务数据，期满删除含缓存 / 备份；另记录服务使用行为等支持数据；去标识化后的 prompt / output 可用于改进 / 开发模型；私有化部署是隔离路径 |
+| **阶跃星辰 / StepFun** | 🟡 | 国内开放平台 + 消费端 | 无 ZDR 术语；隐私政策境内存储、按「提供平台服务所必需期间」留存，匿名化信息可用于数据分析及商业化利用；Builder / Startup 等计划页承诺「数据不用于模型训练」 |
+| **小米 / Xiaomi（MiMo）** | 🟡 | 国内 API 平台 | 无 ZDR；API 隐私政策：未经事先同意不将文本用于训练或其他用途，按必要期间或法律要求留存，数据存境内；桌面端「体验优化计划」默认参与、可在设置关闭 |
+| **SiliconFlow 硅基流动** | 🟡 | 国内平台 | 隐私政策（2026-07-30）：输入 / 输出仅在当次推理期间处理、结束即销毁、不用于预训练 / 微调；但保留 IP、模型名、token 用量、状态码等日志，内容安全审查为例外；无正式 ZDR、无 DPA |
+| **七牛云** | ❌ | 全部 | 无 ZDR；用户协议 §4.8：AI 类服务留存期以官网届时公布的 AI 数据政策为准，未公布则不适用 30 天保留期、服务终止即删除；系统日志 / 账单等运营数据可用于改进服务 |
+| **Together AI** | 🟢 / 🟡 | 组织级 | 官方 ZDR 文档：新组织默认关闭 prompt storage（ZDR），老组织可手动关闭；ZDR 下 passthrough 模型不可用；fine-tune / batch 文件保留至删除；用量元数据仍保留；2026-06/07 曾发生 prompt 泄露事件 |
+| **Fireworks AI** | 🟢 / ✅ | 企业 | 开源模型默认不存 prompt / 生成；Enterprise 可账户级开启 ZDR（需联系开通），排除 `store=true`、Batch、微调、自定义模型；Responses `store=True` 默认最多 30 天；Nexus 全档 ZDR；元数据记录；2026-11 Notion AI 事件见 §一 |
+| **Groq** | ✅ 自助 | 免费 + 付费 | 默认不保留推理数据；Batch 30 天、微调至删除、可靠性 / 滥用日志最多 30 天；所有客户可在 Data Controls 自助开 ZDR，开启后不保留上述日志；用量元数据仍保留；美国存储 |
+| **Hugging Face** | 🟡 / ❓ | 平台 / 路由层 | 隐私政策（2023-03-28）仅按必要 / 法律 / 安全保留，无 ZDR 或固定天数；Inference / router 下游 provider 各自政策；debug 日志 30 天；数据主要存美国 |
+| **Ollama Cloud** | 🟢 | 云模型 | 官方定价页（2026-08-31）：所有云请求在美 / 欧专用算力运行，零数据留存、不记录 prompt、不训练；Free / Pro / Max / Team 均适用；本地模型不外发 |
+| **美团 CatPaw（妙手）** | 🟡 | 国内 Web / IDE / App | 官方隐私政策（2026-09-04 生效）：按目的必要期留存，网络日志 ≥ 6 个月；收集清单列输入 / 输出用于「模型训练和服务优化」，仅智能代码服务承诺不存储代码 / 不训练；无 ZDR |
+| **美团 LongCat（龙猫）** | ❌ | 国内站 | 官方隐私政策（2026-06-30）：去标识化后可将输入及生成回复用于模型训练，拒绝需联系客服、无自助开关；问答历史依法定期限保留；无 ZDR |
 
 ---
 
@@ -96,36 +100,36 @@
 
 > [!TIP]
 > **本类核心结论**
-> - **推理云普遍将 ZDR 作为默认卖点**：Cerebras、SambaNova、Baseten、Modal、Wafer、DeepInfra、Novita、Nebius、Hyperbolic、Parasail 均默认不留存 / 不训练，无需企业加购。
+> - **推理云普遍将 ZDR 作为默认卖点**：Cerebras、Baseten、Wafer、DeepInfra、Hyperbolic、Parasail 默认不留存 / 不训练；SambaNova、Modal、Novita 存在安全监控、Functions 或第三方模型例外，需逐产品确认。
 > - **Vercel Audited ZDR 是目前最强的第三方验证**：由独立审计检查源码、基础设施与实时流量，首批伙伴 Baseten、Modal、Wafer，比厂商自述更可信。
 > - **网关层 ZDR ≠ 全链路**：Cloudflare 仅覆盖 Unified Billing；Vercel 仅覆盖其路由到的 provider；Portkey 需企业配置。
 > - **GPU 云多为「短保留」而非 ZDR**：Replicate 默认 1 小时、fal.ai 默认 90 天、RunPod 无正式 ZDR、Lambda 需核实当前服务状态。
 
 | 服务商 | ZDR 标注 | 适用面 | 备注 / 风险 |
 | :--- | :---: | :--- | :--- |
-| **Cerebras** | 🟢 官方默认 | API | 不保留 prompt / completion；prompt cache 仅内存（约 5–60 分钟）；只留账号 / 计费 / 用量；美国基础设施 |
-| **SambaNova** | 🟢 官方 | 云 / 专属 / 本地 | 不存 prompt / completion、不训练；支持气隙部署；SOC2 / ISO27001 |
-| **Baseten** | 🟢 默认 | Model APIs / 同步 Dedicated | 默认 ZDR；异步推理会在存储中排队最多 24h；不训练客户数据；可拒绝第三方 / 政府调取内容 |
-| **Modal** | 🟢 默认 | Servers / Endpoints / Model APIs | 请求 / 响应不落盘；但 `stdout` / `stderr` 容器日志按套餐保留，需自行确保代码不打印 payload |
-| **Wafer** | 🟢 默认且不可关 | Serverless | 所有请求内容 ZDR；仅留元数据；prompt cache 只在 GPU 内存；无第三方 fallback；Vercel Audited ZDR 伙伴 |
-| **DeepInfra** | 🟢 / 🟡 | API | 内存处理、完成即删、不训练；第三方模型（Google / Anthropic）、批量推理、图像输出短暂保留为例外 |
-| **Novita AI** | 🟢 / 🟡 | 全部端点 | 默认 ZDR、不训练；但 ToS 明确不覆盖第三方 Model Provider；元数据 6 个月–2 年 |
-| **Nebius Token Factory** | ✅ 组织级 | 企业 | 账户设置开启 ZDR，覆盖组织内所有项目 / 端点；元数据与可观测数据不在 ZDR；区域固定 |
-| **Hyperbolic** | 🟢 | Serverless | 默认零留存、不训练；例外：用户点赞 / 点踩的对话会作为反馈保留 |
-| **Parasail** | 🟢 | Serverless / Dedicated | 不存储 / 不记录 Input；可检查 prompt 与用量元数据；法律保全例外 |
-| **fal.ai** | 🟡 需销售 | 推理 | 非默认；默认保留 90 天；可用 `X-Fal-Store-IO: 0` 或账户级关闭；CDN 文件、30 天日志需另行控制 |
-| **RunPod** | ❌ / 🟡 | GPU 云 | 无正式 ZDR 品牌；容器盘临时、主机不得查看；需 DPA 约定；SOC2 / HIPAA / ISO27001 |
-| **Replicate** | 🟡 | API | 默认 1 小时后删除，不是 ZDR；模型页有「not retained / not trained」徽章；Web UI 预测默认长期保留 |
-| **Lambda** | 🟢 / 🟡 | Inference API | 官方称不保留、不训练、完成即删；但有消息称服务将转向专属 GPU，需核实当前状态 |
-| **Lepton / NVIDIA DGX Cloud** | ❓ | — | ZDR 仅见第三方目录，官方未见明确 ZDR 条款；按未知处理 |
-| **Vercel AI Gateway** | ✅ / 🟢 | Pro / Enterprise | 默认 ZDR；团队级开关 + 请求级 flag；fallback 不会切到非 ZDR provider；Audited ZDR 首批 Baseten / Modal / Wafer，审计报告预计 2026-12-08 发布，并新增 canary ZDR 审计 |
-| **Cloudflare AI Gateway** | 🟡 | Unified Billing | Settings → Privacy → Zero Data Retention 可关闭 prompt / response 存储，但保留请求计数与成本；合作方 ZDR 名单未完整公开；BYOK 与 Unified Billing 互斥；网关日志默认开，需单独关 |
-| **Portkey** | 🟡 | 企业 | 提供 ZDR 选项与客户 VPC；无公开逐条 ZDR 政策；prompt caching 声称兼容 ZDR |
-| **DigitalOcean GenAI** | 🟢 / 🟡 | 平台 | 自托管模型不存输入 / 输出；OpenAI 走 OpenAI ZDR、Anthropic 默认 Zero Retention；Files API 有状态，不属 ZDR |
-| **OVHcloud AI Endpoints** | 🟢 | 欧洲 | 官方 ZDR，仅留计费数据；注意 OVHcloud AI Assistant 聊天会留最多 6 个月 |
-| **Scaleway Generative APIs** | 🟢 | 欧洲 | 默认 ZDR；batch 任务临时存最多 24h；滥用 / 故障调查可留完整 HTTP 内容最多 2 周 |
-| **STACKIT AI Model Serving** | 🟢 | 德国 / 奥地利 | 不存客户请求数据，仅计费；不训练；ISO27001；措辞是「不存储」而非 ZDR 标签 |
-| **GreenPT** | 🟢 / 🟡 | 欧盟 API | API / 语音输入仅内存处理 ZDR；Web 聊天保留至删除、最长 12 个月；EU 托管、可签 DPA |
+| **Cerebras** | 🟢 官方默认 | API | 同步推理不保留 prompt / completion；Batch 结果完成后保留 7 天自动删除；prompt cache 仅内存（约 5–60 分钟）；只留账号 / 计费 / 用量；美国基础设施 |
+| **SambaNova** | 🟡 | 云 / 专属 / 本地 | 营销称 ZDR，但 DPA 明确 prompt / 输入 / 补全为生成响应瞬态处理，仍为安全 / 反欺诈 / 滥用监控留存 ≤ 30 天；终止后备份删除 ≤ 90 天；支持气隙部署；SOC2 / ISO27001 |
+| **Baseten** | 🟢 默认 | Model APIs / 同步 Dedicated | 官方 Security Practices：实时推理不记录 / 存储输入输出；异步推理输入临时排队最多 72 小时，处理后删除，输出不存储；元数据另存；不训练客户数据；可拒绝第三方 / 政府调取内容 |
+| **Modal** | 🟡 | Servers / Endpoints / Model APIs | Servers / Endpoints / Model APIs 请求 / 响应不存储；Functions 输入输出最多 7 天；日志 Starter 1 天 / Team 30 天 / 企业可配；元数据随账户保留；需自行确保代码不打印 payload |
+| **Wafer** | 🟢 默认且不可关 | Serverless | Serverless 请求默认 ZDR，无需 header、无开关可关闭；推理边缘不写 request / response body 到日志或数据库；prompt prefix 仅留在内存缓存；元数据（模型、token、成本、延迟、状态、账户、IP）保留约 13 个月、计费 7 年；仅转发已批准后端；Vercel Audited ZDR 伙伴 |
+| **DeepInfra** | 🟢 / 🟡 | 标准同步 API | 标准同步输入仅内存、完成即删，输出发送后删除；批量可能加密落盘短期保存；图像输出短期留存；Google / Anthropic 等第三方模型适用其上游政策；不训练 |
+| **Novita AI** | 🟡 | 托管模型 | 托管模型默认 ZDR、不留存 API IO，元数据 6 个月；第三方 Model Provider 不覆盖；2026-05-28–11-11 曾将 MiniMax 请求误路由至官方 API，内容可能被第三方留存 |
+| **Nebius Token Factory** | ✅ 组织级 | 企业 | 账户设置开启 ZDR，覆盖组织内支持的 chat-completion 端点；请求 / 响应内容处理后不保留；请求元数据与可观测数据不在 ZDR；删除不保证清除已有备份副本；DPA 2026-11-18；区域固定 |
+| **Hyperbolic** | 🟢 | Serverless | 默认零留存、不训练；输入任务后即丢弃；例外：用户点赞 / 点踩的对话会作为反馈保留 |
+| **Parasail** | 🟢 | Serverless / Dedicated | 不存储 / 不记录 Input，仅为生成 / 交付 Output 短暂保留；Batch 输入直接落盘、输出一般 30 天；元数据保留；法律保全例外 |
+| **fal.ai** | 🟡 需销售 | Model APIs | 非默认；请求载荷默认保留 90 天；可用 `X-Fal-Store-IO: 0` 或账户级关闭，覆盖范围需销售确认；CDN 文件独立生命周期；日志 30 天 |
+| **RunPod** | ❌ / 🟡 | GPU 云 | 无正式 ZDR 条款；容器盘临时、卷终止删除；ToS 禁止主机查看 Pod 数据；SOC2 / HIPAA / ISO27001；DPA 仅约定请求时删除 / 返还 |
+| **Replicate** | 🟡 | API | 官方文档：API 创建的预测默认 1 小时后删除输入参数、输出值、输出文件与日志，不是 ZDR；Web UI 创建的预测无限期保留，可在面板手动删除 |
+| **Lambda** | ❓ | Inference API | 官方称 Inference API 正在下线并迁移至 NVIDIA GPU 实例；旧 data-privacy 链接失效，未找到现行 ZDR / 零留存条款 |
+| **Lepton / NVIDIA DGX Cloud** | ❓ | — | Lepton 文档跳转 NVIDIA 后 404、主站不可达；DGX Cloud 条款仅约定 POC 结束 90 天内清除（安全日志除外）、退出过渡期后 30 天取回再 90 天内删除；无 ZDR |
+| **Vercel AI Gateway** | ✅ / 🟢 | Pro / Enterprise | 默认 ZDR；Pro / Enterprise 或购 credits 可用；团队级开关 + 请求 `zeroDataRetention: true`；团队级 $0.10 / 千次；BYOK 默认跳过；Claude Fable 等例外；Audited ZDR 报告日期已不在官方 ZDR 页，v1.3 不再保留该日期承诺 |
+| **Cloudflare AI Gateway** | 🟡 | Unified Billing | 仅 Unified Billing + Cloudflare 托管凭据；网关 ZDR 开关或 `cf-aig-zdr: true`；日志默认开启另存；BYOK 不适用；合作方 ZDR 名单未完整公开 |
+| **Portkey** | 🟡 | 企业 | 仅企业版可自定留存、VPC / 私有化；日志 Dev 3 天 / Pro 30 天 / 企业自定义；无独立公开 ZDR 定义，集成页仅提 ZDR 选项 |
+| **DigitalOcean GenAI** | 🟡 | 托管模型 | 托管 Llama / Mistral / DeepSeek 默认不在 DO 侧存 IO；第三方沿用上游 ZDR；Claude Fable 5 强制 30 天；Files API 明确非 ZDR；Batch 输出文件 29–30 天 |
+| **OVHcloud AI Endpoints** | 🟢 | 欧洲 | 官方标注 Zero data retention，仅保留计费所需数据；EU 托管、不训练；未给固定留存天数 |
+| **Scaleway Generative APIs** | 🟢 | 欧洲 | 默认 ZDR；仅匿名用量元数据 ≤ 6 个月；Batch 输入处理期 24 小时；故障 / 滥用调查可临时保留完整 HTTP 内容 ≤ 2 周 |
+| **STACKIT AI Model Serving** | 🟢 | 德国 / 奥地利 | 不存客户请求数据，仅计费；不训练；ISO27001；措辞是「不存储」而非 ZDR 标签；无固定留存天数 |
+| **GreenPT** | 🟡 | 欧盟 API | API 载荷仅内存、不持久化；网页聊天最多 12 个月；用量日志 90 天；EU 默认、US 端点可选；无正式 ZDR 标签 |
 
 ---
 
@@ -133,33 +137,35 @@
 
 | 服务商 | ZDR 标注 | 适用面 | 备注 / 风险 |
 | :--- | :---: | :--- | :--- |
-| **OpenRouter** | ✅ 自助 | 账户 / 请求级 | 三档：ZDR / Safety Retention / Retention+Training；账户隐私设置、guardrails、请求 `provider.zdr:true`；2026-10-27 起所有请求（含 ZDR）在途筛查 CSAM，命中可留存供人工复核；ZDR 端点列表见 `/api/v1/endpoints/zdr`；未知 provider 默认按「留存 + 训练」处理；插件 / 工具不覆盖；元数据仍存 |
-| **Perplexity** | 🟡 | 企业协议 | 非默认；Embeddings API 默认 ZDR；ZDR 下 Batch 403；Agent API 持久化状态；免费非 ZDR |
-| **Poe** | 🟡 / ❓ | Enterprise | 消费端非默认 ZDR；Enterprise ZDR 说法来源冲突（有目录称支持，审计机构称 30 天留存且无公开 DPA）；第三方 bot 可能训练，看隐私盾图标 |
+| **OpenRouter** | ✅ 自助 | 账户 / 请求级 | `provider.zdr:true` 或账户隐私设置 + guardrail，可按模型组分别设 ZDR；2026-10-27 起所有请求（含 ZDR）在途筛查 CSAM，命中可留存供人工复核；Google 自 2026-10-18 经 Vertex 强制 Safety Retention，被标记 prompt 最长 90 天（不训练，非严格 ZDR）；未知 provider 按「留存 + 训练」处理；插件 / 工具不覆盖；元数据仍存 |
+| **Perplexity** | 🟡 | 企业协议 | 非默认；ZDR 需账户级配置 + 书面协议，非所有模型支持；Agent API 仅限 ZDR 模型；Embeddings API 默认零留存；部分上游要求有限留存；收 usage 元数据；SOC2 Type II |
+| **Poe** | 🟡 | 消费端 | 隐私中心两档隐私盾（全盾 / 半盾）；无公开企业 ZDR；上游自定保留（如 OpenAI / Anthropic 30 天）；删聊天即删，但 Memory 摘要可能残留；无 ZDR 术语 |
 | **AiHubMix** | ❓ | — | 未检索到该站官方 ZDR / 留存政策；仅见通用 ZDR 科普；按「未知」处理 |
-| **lmuai 灵眸AI** | 🟡 | 全站 | 官方隐私文档称 prompt / response 仅内存处理、不落盘、不训练；元数据 / 错误日志 90 天；账号数据保留至注销后 30 天；未使用 ZDR 术语 |
-| **PrimeRouter** | 🟡 | 全站 | 默认不持久化 prompt / completion；元数据 90 天；TEE / 加密会话；上游政策仍适用；非正式 ZDR 术语 |
-| **SCNet 国家超算互联网** | ❌ | 全部 | 有隐私政策 / 用户协议，但无 ZDR 标签或承诺；第三方导航站把它与 ZDR 平台并列，属混淆 |
-| **PoYo** | ❌ | 全部 | 保留个人数据、API 请求日志、生成历史；生成媒体仅临时保存；删除需联系 support，非默认 |
-| **HiAPI** | ❌ | 全部 | 反向案例：请求日志、输出默认保留 7 天；付费层反而持久化；无 ZDR |
-| **CometAPI** | 🟡 | 全站 | 官方称不存 / 不训练 prompt / completion；元数据日志；香港法域；无认证；未用正式 ZDR 术语 |
-| **APIXO** | ❌ | 全部 | 按需保留；第三方 provider；临时路由存储；部分 URL 保留 15 天 |
-| **LinkModel** | 🟡 | 默认自称 | 宣称 prompt / output 默认零留存；隐私政策称不训练、上传媒体限期自动删除；但保留使用日志；无独立验证 |
-| **Muapi** | ❌ | 全部 | 数据保留至账户生命周期 + 政策期；AWS S3；子处理商；细节不透明 |
-| **Autom** | ❌ | 全部 | 完整 API 请求日志保留 90 天；90 天后仍留元数据；无 ZDR |
-| **302.AI** | 🟡 | 部分 | FAQ 称机器人信息本地 / 不存服务器、有隐身模式；prompt 仍转发上游；账号数据保留；非正式 ZDR |
-| **GlobalGPT** | ❌ | 全部 | 无统一 ZDR；provider 级 ZDR 需审批；删号不保证彻底清除；「不训练」不等于零留存 |
-| **DMXAPI** | 🟡 | 全站 | 官方称不记录 / 不存储对话内容，仅 token 日志、不出售；账号日志保留；无正式 ZDR / 认证 |
-| **CodingPass** | 🟡 | 全站 | 声称 prompt / code / completion 永不存储、仅元数据；未用 ZDR 术语；上游 provider 政策仍叠加；转售商风险 |
-| **CommandCode** | ✅ 自助 | 全部套餐 | 显式开关 `CMD_ZDR=1` 或 `x-cmd-zdr:1`；99% 模型支持；无 ZDR provider 时返回 422 `cmd_zdr_no_providers`；默认 30 天 |
-| **Atlas Cloud** | 🟡 / ✅ | 企业审批 | 官方《Data Retention & Enterprise ZDR》2026-06 更新：标准服务仅短暂留存，企业 ZDR 需单独审批配置，并非全服务默认；企业协议 / DPA 优先；上游 provider 自定；非 HIPAA |
-| **Charm Hyper** | 🟡 | 按套餐 | Team 套餐 + 预付额度始终 ZDR；Business ZDR；**Personal 明确非 ZDR**；有 DPA。典型「付费 ZDR / 个人非 ZDR」 |
-| **OpenKodo** | 🟡 / ❓ | — | 第三方 listing 称不训练、请求体计量后丢弃、仅留计费元数据；未见官方政策原文；作为聚合器，上游政策仍叠加 |
-| **OpenDesign** | ❌ | 全部 | 官方隐私 FAQ 无零留存承诺：云模型 / 第三方请求受所选服务政策约束；删除仅轮换匿名 ID；本地优先 / BYOK |
-| **FreeBuff** | ❌ | 免费 | **严重**：广告支持；Prompt / 项目数据默认可用于广告与 AI 训练并可转授；生物特征最长留至最后交互后 3 年；删除后备份 / 训练数据残留；以数据换免费 |
-| **DeepAI** | ❌ | 全部 | 保留数据并与广告伙伴共享；删号后 7 天删除；无 ZDR |
-| **Swarms Cloud** | ❌ | 默认非 ZDR | 无正式 ZDR；Free / Pro / Premium / 按量全档默认将 Completions 用于训练 / 微调 / 评测；「No Data Tracking」需手动开启；有 `persistent_memory=False` / 本地选项 |
-| **OpenCode** | 🟡 | 按模型 | 有逐模型留存表：多数 0 天；GPT-5.6 Luna / Grok 4.5 / Claude Haiku 30 天；Grok 4.5 与 DeepSeek V4 Flash 的 ZDR 协议按月续签；Muse Spark Contributor 明确「Not ZDR」且训练；付费 Go 也非全模型 ZDR |
+| **lmuai 灵眸AI** | 🟡 | 全站 | 请求体 / 响应不持久化、转发后内存释放；调用元数据 90 天、错误日志（可含截断请求片段）90 天；账号注销后 30 天；企业档可开启审计日志留存请求 / 响应；无 ZDR 术语 |
+| **PrimeRouter** | 🟡 | 全站 | 默认不存 prompt / 回复，除非用户或管理员显式开日志；元数据默认 90 天清理、计费 ≥ 5 年、安全审计 1 年；删号后 30 天宽限；无 ZDR 术语；v1.2 的 TEE / 加密会话说法未在现行政策中找到 |
+| **SCNet 国家超算互联网** | ❌ / ❓ | 全部 | 用户协议第 4 条仅指向《隐私政策声明》，该声明页多次 404、无法引用；无零留存承诺；FAQ 称停用账号存储仍在、删户才删环境；按无 ZDR 处理 |
+| **PoYo** | ❌ | 全部 | 收集 Content Data（prompt / 图 / 视频 / 音乐 / chat）与 API Usage Data（key、请求日志、生成历史），为改进服务与支持保留；无固定天数；删除须邮件 support；无 ZDR |
+| **HiAPI** | ❌ | 全部 | 生成结果存其存储供下载：temp ≈ 7 天 / persistent 至删除 / static 永久；API 调用日志默认 90 天；不用请求 / 输出训练；无 ZDR |
+| **CometAPI** | 🟡 | 全站 | 官方政策：不收集、不存储、不记录任何 prompt / 输入 / 输出 / 对话内容；自动收集 IP / 浏览器 / 时间 / 页面 / OS（未给期）；request logging 由用户控制；无 ZDR 术语 |
+| **APIXO** | ❌ | 全部 | 收集 prompt、请求参数、输出、用量、运营 / 安全日志、cookie；按类别 / 账户 / 合规「必要」保留，无固定天数；仅称 MCP 内容不训练自有模型；v1.2 的「部分 URL 保留 15 天」未在现行政策中找到 |
+| **LinkModel** | 🟢 | 默认全站 | 官方 `llms.txt`：Zero Data Retention by default（prompts / outputs 处理完不存）；About 页「0 Days Data retention available」；隐私政策称上传媒体限期自动删、不训练；API 日志为计费 / 调试保留「合理期间」；无独立审计 |
+| **Muapi** | ❌ | 全部 | 子处理商含 AWS EC2 / RDS（账户 + 请求记录）、S3（上传 + 生成文件）、模型商（逐请求 prompt / 设置 / 文件）；保留期 = 账户存续 + 政策期；无 ZDR、无天数 |
+| **Autom** | ❌ | 全部 | autom.dev（WEBAPI GROUP SAS，法国，2026-10-24）：完整 API 请求日志保留 3 个月，之后仅留 method / URL / 响应时间至合同结束；内容仅 EU / EEA 处理；无 ZDR（tryautom.com 为另一公司） |
+| **302.AI** | 🟡 | 部分产品 | 政策仅在 `price.302.ai` 子域可取（2022-09-22），保留期「按需 / 法律 / 争议」无天数、无 ZDR；FAQ 称机器人信息存本地、服务端不留存；Studio 对话仅存本地浏览器、有无痕模式 |
+| **GlobalGPT** | ❌ | 全部 | 2026-11-25 生效：收集 User Content / 设备 / 日志，按「合理必要」保留无固定期；删号不自动清除，需邮件申请，备份可能残留；仅 Business 套餐承诺不训练；无 ZDR |
+| **DMXAPI** | 🟡 | 全站 | 2025-07-14 版：不收集 / 不保存 / 不记录 / 不出售用户与 AI 交流内容，不写入服务器或数据库；自动收 IP / 浏览器 / 时间 / OS（无期限）；用户协议保留法定留存义务；无 ZDR 术语 |
+| **CodingPass** | 🟡 | 全站 | 2026-11-18 版：提示词、代码、补全内容从不存储，请求体转发后丢弃、不入日志 / 库 / 备份；仅留逐请求元数据，用量元数据 13 个月；删号 30 天清除；无 ZDR 术语 |
+| **CommandCode** | ✅ 自助 | 全部套餐 | `CMD_ZDR=1` 或 `x-cmd-zdr: 1`；仅路由至有 ZDR + 不训练协议的上游，无则返回 422 `cmd_zdr_no_providers`、失败不降级；BYOK 需 `"zdr": true` 自担保；默认非 ZDR 时内容留 30 天；Claude Fable 5 / 5.1 永不支持 |
+| **Atlas Cloud** | 🟡 / ✅ | 企业审批 | 标准服务 Customer Content 临时留 ≤ 7 天；Enterprise ZDR 仅限合格企业客户 / 获批模型 / 专属环境，按单独 Addendum；运营元数据可留；不用客户内容训练自有模型；非 HIPAA |
+| **Charm Hyper** | ✅ 自助 | 套餐 / 额度级 | 官方套餐页：Personal 五档明确「not ZDR」；Team 各档与预付 Hypercredits（含自动充值）「always ZDR」；PAYG 含 ZDR 不限速；Enterprise 另有数据驻留 / 专属实例 / 请求日志；ZDR 套餐不存 prompt，账户数据删后 30 天 |
+| **OpenKodo** | 🟡 | 默认全站 | 官方政策（2026-11-30 生效）：计量后不存 prompt / completion 全文，不用客户数据训练；账户删后 90 天、用量元数据 24 个月、账单 7 年；无 ZDR 术语；上游政策仍叠加 |
+| **OpenDesign** | ❌ | 全部 | 官方隐私政策无 ZDR：Cloud 请求内容转交上游并适用其政策；分析事件 90 天；FAQ 明确不把 ZDR 简化为所有账户 / 日志 / 上游都不保存；本地 / BYOK 不经其服务器 |
+| **FreeBuff** | ❌ | 免费 / 广告支持 | 2026-12-26 生效：部分模型 / 功能默认收集 Prompt、项目代码与 agent traces 用于 AI 训练，可转授权 / 出售；留存「合理必要」，训练数据不可撤回；无 ZDR，仅企业合约可谈零留存 |
+| **DeepAI** | ❌ | 全部 | 收集 User Content 并用于训练模型，且可向第三方出售 Identifiers 与 User Content；可在 Your Privacy Choices 退出训练；留存「必要 + 法律 + 商业目的」无天数；无 ZDR；v1.2「删号后 7 天删除」未在现行政策中找到 |
+| **Swarms Cloud** | ❌ | 默认非 ZDR | 官方隐私政策（2026-11-30 版）：全档默认将 Agent 交互 / Completions 用于训练 / 微调 / 评测并可能转授；「No Data Tracking」或邮件退出仅影响新数据；有 `persistent_memory=False` / 本地选项 |
+| **OpenCode** | 🟡 | 按模型 / 托管 agent 例外 | 隐私政策（2026-11-09）：prompt 直通上游模型商、不存储，但 hosted agents 例外（会话 / 沙箱末活 30 天、邮件 90 天）；Connected Services 日志 ≤ 30 天；Go 控制台可设 workspace privacy 阻止训练型端点；逐模型留存见 §五 |
+| **xKiro** | 🟡 | 全球；xKCode | 官方隐私政策（2026-11-28）：正常运营不存聊天内容，但保留请求元数据 / IP / UA；失败请求副本 12 小时后删；图像 prompt / 上传图 / 生成图会存储且公开链接不自动删；无 ZDR |
+| **OpenStarry** | 🟡 | 全球；API 中转 | 官方协议：请求内容不持久化、转发后不留存、不用于训练；账号注销后 90 天删除；计费流水留 5 年；上游服务商可能留存；正文未用 ZDR 术语 |
 
 ---
 
@@ -167,22 +173,22 @@
 
 | 服务商 | ZDR 标注 | 适用面 | 备注 / 风险 |
 | :--- | :---: | :--- | :--- |
-| **GitHub Copilot** | 🟡 / 🟢 | 付费 vs 个人 | 与 OpenAI、Anthropic（部分 beta 例外）、xAI、Kimi 有 ZDR 协议；Claude Fable 5 / 5.1 / 5.2 默认不在 ZDR 内，企业可申请限时豁免至 2026 年底，之后走 EFS；个人计划可能训练，可 opt-out |
-| **Cursor** | ✅ 自助 | 免费 + Pro | Privacy Mode = 对所有 provider 的 ZDR 协议；免费 / Pro 都可开；团队强制；**默认关闭**；关闭时数据可能用于训练；非 ZDR 模型需管理员 opt-in |
-| **Windsurf / Codeium（Devin Desktop）** | 🟡 | 付费 vs 免费 | 付费档关闭训练后才启用供应商 ZDR；Teams / Enterprise 默认开；个人需 opt-in；免费默认非 ZDR；Bing 搜索不覆盖 |
-| **JetBrains AI** | 🟡 | AI Enterprise | AI Enterprise 宣称 ZDR，但官方支持文档说明目前仅对 OpenAI provider 生效；Google 等按各自政策；承诺不训练客户数据；详细数据 opt-in 且 ≤ 30 天 |
-| **Continue.dev** | 🟡 / ❓ | 取决于配置 | 无第一方推理；ZDR 取决于你配置的 provider；本地模型则数据不外发 |
-| **OpenCode** | 🟡 | 按模型 | 见上：逐模型留存表，部分模型非 ZDR |
-| **OpenClaw** | 🟡 / ❓ | 自托管（MIT） | 官方文档：开源、跑在自己硬件、**无中间托管服务**、默认无遥测（仅版本检查可关）；2026 已内置可选 OpenTelemetry 观测（自托管 OTLP）；但没有正式留存政策，会话数据落在本地、上游 provider 政策仍适用 |
-| **Tabnine** | 🟢 / 🟡 | 全部套餐 | 不训练、不保留客户代码，内存处理即丢弃；集群部署遥测最多 1 周；未使用 ZDR 术语；可 VPC / 本地 / 气隙 |
-| **Amazon Q Developer** | 🟡 | Pro vs Free | 无名为 ZDR 的开关；Pro 不训练、不用于服务改进；Free 默认采集用于改进，需按环境（Console / IDE / CLI）分别 opt-out；具体留存天数未公开；Bedrock 层可做 ZDR |
-| **Sourcegraph Cody** | 🟡 | 企业 | 对合作 LLM 有 Zero Retention 条款；但 Sourcegraph 自身仍可能存储输入 / 输出以提供功能 |
-| **Sourcegraph Amp** | 🟢 / 🟡 | Enterprise | Enterprise 强制 ZDR / MDR；MDR 例外：安全 / 滥用日志、部分模型 30 天、token cache（非原文）；BYOK 走上游政策 |
-| **Cline** | ❓ / 🟡 | BYOK | 客户端直连，无自有 ZDR 政策；ZDR 取决于所选上游；ClinePass 的 ZDR 仍在 issue 讨论中 |
-| **通义灵码 / Qoder CN** | 🟡 | 全部套餐 | 官方承诺各档不存储、不训练用户代码；企业专属版支持 VPC / 私有化，通过信通院 AI 代码大模型评估与 ISO/IEC 42001；未使用 ZDR 术语，云端遥测与日志仍需逐项核查 |
-| **文心快码 Comate** | 🟡 | 全部 | 官方隐私协议：不对代码做存储、分析、加工或训练；问答历史在法定期限内保留；私有化版数据不出私域；未使用 ZDR 术语 |
-| **腾讯 CodeBuddy** | 🟡 | 全部 | 官方 FAQ：不对代码存储 / 分析 / 训练、不与其他用户共享；DPSA 说明代码仅临时处理，但保留项目 ID、工作区名、文件操作、功能使用等日志；未使用 ZDR 术语 |
-| **字节 Trae / MarsCode** | 🟡 / ❓ | 国内 vs 国际 | 国内版：未开云功能时代码本地；代码索引嵌入后删明文、仅留向量与元数据；云端会话保留至用户删除；企业版称数据 100% 留客户服务器、审计日志 ≥ 180 天；国际版可能将输入共享给第三方模型并用于集团技术改进，需分别核查 |
+| **GitHub Copilot** | 🟡 / 🟢 | 付费 vs 个人 | OpenAI、xAI 及 Anthropic GA 有 ZDR 协议；Claude Fable 5 / 5.1 / 5.2 默认不在 ZDR，企业可申请限时豁免至 2026 年底，之后走 EFS；个人 Free / Pro / Pro+ / Max 自 2026-04-24 起可被用于训练，可在个人 Copilot 设置退出 |
+| **Cursor** | ✅ 自助 | 免费 + Pro | Privacy Mode 可自助开启（Free / Pro / 团队），开启后 Cursor 不训练且与所有模型商有 ZDR 协议；团队可强制；滥用检测与非 ZDR 模型例外；v1.2 的「默认关闭」未在现行官方页找到，v1.3 不写默认值 |
+| **Windsurf / Codeium（Devin Desktop）** | 🟡 | 付费 vs 免费 | 默认可能训练；付费版关闭训练后对模型商启用 ZDR，Teams 仅管理员；Enterprise 未经书面同意不训练；Free 无退出通道；DPA 写明终止后 30 天内删除；windsurf.com/privacy 已 404，法律页迁至 Cognition / docs.devin.ai |
+| **JetBrains AI** | 🟡 | AI Enterprise | 条款称不用输入 / 输出训练；官方服务商页（2026-09-29 更新）列 OpenAI、Google、AWS、Anthropic、SpaceXAI；AI Enterprise 由单一供应商供电；未使用 ZDR 术语；详细数据 opt-in 且 ≤ 30 天 |
+| **Continue.dev** | ❓ | 取决于配置 | 无第一方推理与 ZDR 条款；请求发往所配置模型商并适用其留存政策；官方隐私通知未承诺零留存；本地模型则数据不外发 |
+| **OpenCode** | 🟡 | 按模型 | 逐模型留存表：多数 0 天；Grok 4.7 / GPT 6 Luna / Claude Haiku 5.5 为 30 天；Gemini 4 Argon 55 天；Muse / Iceman Contributor 非 ZDR 且以训练许可换折扣；DeepSeek ZDR 协议有效至 2026-12-31；付费 Go 也非全模型 ZDR |
+| **OpenClaw** | 🟡 | 自托管（MIT） | 官方隐私政策：开源、跑在自己硬件、无中间托管服务、不接收网关数据；默认仅版本检查，匿名统计需主动开启；无 ZDR 术语，会话数据落本地、上游 provider 政策仍适用 |
+| **Tabnine** | 🟡 / 🟢 | 全部套餐 | 不训练、不保留客户代码（no-train-no-retain），代码仅推理期内存处理、输出即丢弃；集群指标 / 日志留 1 周；未使用 ZDR 术语；可 VPC / 本地 / 气隙 |
+| **Amazon Q Developer** | 🟡 | Pro vs Free | Pro 不用于改进或训练；Free 除非退出否则可被用于改进（含训练）；官方称存储提问 / 响应 / 代码，未给天数、无 ZDR 开关；按环境（Console / IDE / CLI）分别 opt-out |
+| **Sourcegraph Cody** | 🟡 | 企业 | 合作 LLM 对输入输出零留存（滥用检测除外）且不训练；Sourcegraph 自身仍按服务必要期限保存用户内容 |
+| **Sourcegraph Amp** | 🟢 | Enterprise | 符合条件模型强制 ZDR，否则 MDR；安全 / 滥用 / 法律例外、部分模型 30 天、KV 缓存不含原文；所有用户可用 MDR；BYOK 走上游政策 |
+| **Cline** | 🟡 | BYOK | 开源客户端直连，无自有 ZDR；转发第三方模型商，部分可训练除非退出；自建 VPC / 本地推理时 Cline 不见代码 |
+| **通义灵码 / Qoder CN** | 🟡 | 全部套餐 | 通义灵码入口已并入 Qoder CN 政策（2026-11-27 生效，控制者通义云启）；去标识内容可用于改进 / 优化，隐私模式可管理；未使用 ZDR 术语，按必要期限保留 |
+| **文心快码 Comate** | 🟡 | 全部 | 官方隐私协议：不对代码做存储、分析、加工或训练（除非显式授权）；问答历史 / 主题按法定期限保留；私有化版数据不出私域；未使用 ZDR 术语 |
+| **腾讯 CodeBuddy** | 🟡 | 全部 | 官方 DPSA：不对代码存储 / 分析 / 训练、不与其他用户共享；日志含项目 ID、工作区、文件操作，随功能存续、终止后 7 天删；账号注销后 30 天删；未使用 ZDR 术语 |
+| **字节 Trae / MarsCode** | 🟡 | 国内 vs 国际 | 隐私政策 2026-12-02 生效；仅本地且不开云功能时代码留本地；云端代码存服务器；索引嵌入后删明文、仅留向量与元数据；去标识数据可训练、用户可限制；MarsCode 未取得可读政策 |
 
 ---
 
@@ -191,40 +197,40 @@
 > [!NOTE]
 > **本类核心结论**
 > - **语音厂商的 ZDR 颗粒度最细**：Deepgram、AssemblyAI、Speechmatics、Gladia、Soniox、Cartesia 各有端点（实时 vs 预录 / 批量）、套餐、区域例外，必须逐项确认。
-> - **图像 / 视频工具整体偏弱**：Leonardo、Stability、Kling 无 ZDR；Black Forest Labs、HeyGen、ElevenLabs、Runway 仅企业合同或专属实例支持。
+> - **图像 / 视频工具整体偏弱**：Leonardo、Stability 无 ZDR；Runway、Higgsfield 标准条款允许训练；Black Forest Labs Managed API 明确零留存，HeyGen、ElevenLabs 仅企业合同或专属实例支持。
 
 ### 6.1 语音 / 音频
 
 | 服务商 | ZDR 标注 | 适用面 | 备注 / 风险 |
 | :--- | :---: | :--- | :--- |
-| **Deepgram** | ✅ / 🟡 | 语音 API | 请求加 `mip_opt_out=true` 或企业账户级开启 ZDR；元数据 / 用量日志保留 90 天；区域端点可限定处理地 |
-| **AssemblyAI** | 🟡 | 语音 + LLM Gateway | 流式 STT / 听写：退出训练即 ZDR；LLM Gateway 可按请求 / 项目开 ZDR；**预录音频无 ZDR**（音频 24–48h、转写 30 天） |
-| **Speechmatics** | 🟡 / 🟢 | 语音 API | 实时默认不存音频 / 转写 / 配置；批量默认 7 天，企业可谈 ZDR；医疗 Oak 模型默认 ZDR；本地部署最彻底 |
-| **Gladia** | 🟡 | 语音 API | ZDR 仅 Enterprise；处理完立即删除；只留计费元数据；`/v2/upload` 与轮询集成需改 webhook |
-| **Soniox** | 🟢 | 语音 API | 默认零留存；实时 API 全内存；Async API 存储 30 天后自动删除；不训练 |
-| **Cartesia** | 🟡 | TTS / STT | Enterprise 显式开启 ZDR；仅覆盖 TTS / STT 推理；声音克隆 / PVC / 声音创建不覆盖；元数据保留 |
-| **Rev AI** | 🟡 | 语音 API | 默认保留 30 天；可用 `delete_after_seconds` / 账户自动删除 / 手动删除；对外部 LLM 有 ZDR 政策，但 API 本身非默认 ZDR |
+| **Deepgram** | ✅ / 🟡 | 语音 API | 默认加入 MIP（模型改进计划）并留存；请求加 `mip_opt_out=true` 即零留存、响应后不存；账户级需联系开通；元数据 / 用量日志可查 90 天；区域端点 `api.{us,eu,au,in}.deepgram.com` 需配合 opt-out |
+| **AssemblyAI** | 🟡 | 语音 + LLM Gateway | 退出训练后流式 / Sync / Dictation / TTS 零留存；异步预录无 TTL 时音频 24–48h、转写 30 天，TTL 最短可设 1 小时，BAA 默认 72 小时；付费可在 Data Controls 自助退出，免费用户不可 |
+| **Speechmatics** | 🟢（实时）/ 🟡（批量） | 语音 API | 实时音频仅内存处理、不写持久存储、转写丢弃；批量音频 / 转写 / 配置存 7 天后自动删除；训练默认关闭、需显式 opt-in；语音模板会话后不留；本地部署最彻底 |
+| **Gladia** | 🟡 | 语音 API | 免费全量存 1 年；付费音频 + 转写 3 周、元数据 1 年；企业自定义「zero」为 24h 内删；独立 ZDR 仅 Enterprise、立即删除，禁用 `/v2/upload` 与轮询，需外链 `audio_url` + 回调 |
+| **Soniox** | 🟢 | 语音 API | 默认零留存；实时 API 全内存；Async API 音频 / 转写 30 天后自动删除；日志不含原始音频 / 转写，仅记用量元数据；不训练；SOC2 / ISO27001 / HIPAA |
+| **Cartesia** | 🟡 | TTS / STT | Enterprise 可开 ZDR（Playground 组织隐私开关，开启后对所有合规请求生效）；不保留内容、保留运营元数据；声音克隆 / PVC / 声音创建不覆盖 |
+| **Rev AI** | 🟡 | 语音 API | 作业最长保留 30 天，到期全部删除不可恢复；可账户自动删除、任务 `delete_after_seconds` 或手动 `/delete` 提前删；仅保留任务记录用于计费；API 本身非默认 ZDR |
 
 ### 6.2 创意 / 音视频 / 图像工具
 
 | 服务商 | ZDR 标注 | 适用面 | 备注 / 风险 |
 | :--- | :---: | :--- | :--- |
-| **ElevenLabs** | 🟡 | Enterprise | Zero Retention Mode 仅企业；API 端点覆盖，Web UI 不覆盖；可在 Privacy Settings 全局或按 Agent 开启；HIPAA BAA；Eleven Realtime v1 Max 仅 US / EU |
-| **Runway** | 🟡 | Enterprise | ZDR 通过企业合同协商；非默认；承诺不训练；API 可编程删除；SOC2 / ISO27001 |
-| **Adobe Firefly** | ❌ / 🟡 | 企业 | 不使用 ZDR 术语；不训练客户内容；prompt / output 存在 Creative Cloud 账户存储；管理员可设「非活跃内容保留策略」；商业记录可留 10 年 |
-| **Kling AI（可灵，快手 Kuaishou）** | ❌ | 全部 | 无 ZDR；隐私政策按「必要即留存」；ToS 称输入 / prompt / 生成媒体可用于训练，需邮件 support 才能 opt-out。**高风险** |
-| **HappyHorse** | ❓ | — | 1.0 / 1.1 系列视频模型（i2v / r2v / t2v / video-edit）见 OpenKodo 视频价目。11-28 检索：未找到厂商官网或 ZDR 说明，只有聚合站转售信息；按未知处理 |
-| **Magnific** | 🟡 | 全部 | 无 ZDR 术语；上传媒体生成后立即删除；子处理商最多 30 天；不训练；GDPR / Trust Center |
-| **Higgsfield** | 🟡 | 企业 vs 标准 | 企业 API 广告「each request 零留存」；标准 API 默认 7 天，可 DELETE 缩短；消费端可能用于训练；人脸 / 声纹即时销毁 |
-| **ImagineArt** | 🟢 / 🟡 | 全站 | 官网宣称「Zero data retention，内容不超出 workspace、不训练」，SOC2 Type II；但仅自述、无独立审计证据 |
-| **InVideo AI** | 🟡 | 企业协商 | 无默认 ZDR；隐私政策明确保留表：账号 + 30 天、内容 30 天、日志 12 个月、分析 24 个月、支付 7 年；ZDR 需 MSA + DPA 企业协议 |
-| **PixVerse** | ❓ | 全部 | 隐私政策说明会收集账号、设备、日志、输入内容及媒体；仅检索到生成用人脸数据处理完删除，未检索到独立 ZDR 承诺或保留期表 |
-| **Vidu / Shengshu AI** | ❓ | 全部 | 隐私政策允许收集、处理并保留提示词、上传内容、生成输出和账号数据；未检索到明确 ZDR / zero retention 页面；应按未知处理并核查账户删除及模型改进条款 |
-| **字节豆包 / 火山 Seedance** | 🟡 / ❓ | 企业 / API 视具体产品而定 | 火山方舟已有一定零留存措辞，但本名单中的 Seedance、豆包消费端和图像 / 视频生成端点仍需逐产品核查；不应把方舟推理口径直接套用到生成资产与云端素材库 |
-| **Black Forest Labs** | 🟡 | 企业 | 专属实例 + 网络隔离可 ZDR；标准 API 按「必要」保留；可邮件 `privacy@blackforestlabs.ai` opt-out 训练 |
-| **HeyGen** | 🟡 | Enterprise | ZDR 附加条款；保留期可配 24h–100 天；自定义 avatar、声音克隆、品牌包、模板等持久资产不覆盖 |
-| **Leonardo AI** | ❌ | 全部 | 无 ZDR；免费内容默认公开、可被搜索、可用于训练；Private Mode 仅付费档 |
-| **Stability AI** | ❌ | 全部 | 无 ZDR；按「合理必要」保留；企业级零留存需单独谈 |
+| **ElevenLabs** | 🟡 | Enterprise | Zero Retention Mode 仅 Enterprise、按请求加 `enable_logging=false`；覆盖 TTS、STS、STT、Music、SFX、ElevenAgents（仅 API 流量）；Web UI、图像 / 视频、声音克隆 / Dubbing / Studio 不覆盖；非 ZDR 备份最长 30 天 |
+| **Runway** | ❌ / 🟡 | 标准 vs 企业 | 标准 ToS §4.4 明确 Inputs / Outputs 可用于训练，无 ZDR；企业页仅称不训练、SOC2 / SSO、输出归客户，无 ZDR 术语与留存天数；API 可编程删除 |
+| **Adobe Firefly** | 🟡 | 标准 / 企业 | 官方称 Firefly 及合作模型不用 CC 订阅者个人内容训练；生成内容同步至 Creative Cloud 账户留存；未使用 ZDR 术语、无内容留存天数；企业 ZDR 未见官方说明 |
+| **Kling AI（可灵，快手 Kuaishou）** | 🟡 / ❓ | API vs 消费端 | API 隐私页称用户及最终用户个人信息不用于政策外目的（含模型训练），但正文 JS 渲染未直接取得、留存期未公开；消费端 ToS 口径需另行核查；无 ZDR |
+| **HappyHorse** | ❓ | — | 1.0 / 1.1 系列视频模型（i2v / r2v / t2v / video-edit）见聚合站转售；happyhorse.ai HTTPS 连接失败、http 仅空壳，未找到官方隐私 / ZDR 页；按未知处理 |
+| **Magnific** | 🟡 | 全部 | 上传图像 / 音频生成后立即删除；Prompts / Outputs 存续至合同期并保留至诉讼时效；第三方模型子处理商最长 30 天；官方称不用用户图像 / 声音训练；无 ZDR 术语 |
+| **Higgsfield** | ❌ / 🟡 | 标准 vs 企业 | 标准隐私政策 §2.3 可用 Inputs / Outputs 训练，删除内容在活跃服务器再留 30 天；企业版仅承诺不用企业数据训练、属保密信息，无 ZDR / 留存天数；人脸 / 声纹即时销毁 |
+| **ImagineArt** | 🟡 | 全站 | 官方称不用 prompts / 上传文件 / 生成内容训练任何模型；留存仅按必要期限，账户 / 计费记录在账户存续期保留；删除请求及时处理；无 ZDR 术语与固定天数 |
+| **InVideo AI** | 🟡 | 企业协商 | 官方保留表：账号 + 30 天、内容 / UGC 删除后 30 天、服务器日志 12 个月、分析 24 个月、支付 7 年、支持会话 36 个月、营销同意 3 年；非 EEA / UK 默认可训练（EEA / UK 需开启）；企业默认不训练；无 ZDR 条款 |
+| **PixVerse** | 🟡 | 全部 | 官方隐私政策：个人数据仅在必要期间保留；用户上传 / 生成 / 发布内容可以聚合 / 去标识化形式授权用于「模型训练与优化」（有 opt-out 时适用）；人脸照片临时提取的人脸数据不存储、处理完永久删除；无通用 ZDR 承诺 |
+| **Vidu / Shengshu AI** | 🟡 | 全部 | 官方隐私政策：会收集并保存提示词、上传内容、生成输出和账号数据；运营数据最大保留期不超过 **6 个月**（法律 / 诉讼需要除外）；账号删除后尽快匿名化；无 ZDR / zero retention 承诺 |
+| **字节豆包 / 火山 Seedance** | 🟡 / ❓ | 企业 / API 视具体产品而定 | 豆包个人版 2026-11-26 生效：可在「设置 - 隐私与权限 - 帮助模型改进效果」关训练，特定生图 / 分身不留面部声音；Seedance 仅总隐私政策「必要期保留」，无专属 ZDR 页；不应把方舟推理口径套用到生成资产 |
+| **Black Forest Labs** | 🟢 / 🟡 | 企业 | 官方企业页：Managed API 与 Co-development 专用实例标「Zero data retention」；未给生效日期；标准 API 留存 / 训练 opt-out 细节未披露，需单独确认 |
+| **HeyGen** | 🟡 | Enterprise | ZDR 附加条款：约定保留期后定时删除，24 小时–100 天，自最后使用起算；仅覆盖激活后 API content；Avatar / 声音克隆 / 品牌包 / 模板不覆盖；API 日志另存 12 个月 |
+| **Leonardo AI** | ❌ | 全部 | 无 ZDR；Private Mode 关闭即公开到 public feed，公开内容可被其他会员使用并授权 Leonardo 使用 / 改编 / 分发；Private Mode 仅付费档；隐私政策页 403，仅帮助中心可读 |
+| **Stability AI** | ❌ | 全部 | 2026-09-30 政策：Inputs / Outputs 用于训练 / 微调 / 评估，可在 Account Settings 退出；按「合理必要」保留；无 ZDR 术语；Trust Center 未检出零留存文本 |
 
 ---
 
@@ -238,15 +244,15 @@
 1. **OpenAI / Anthropic / Google / Azure / AWS / Mistral / Cohere / xAI / Perplexity**：ZDR 基本只给付费 / 企业 API；免费层、消费端 ChatGPT / Claude / Gemini、AI Studio 均非 ZDR。
 2. **GitHub Copilot**：付费企业 / 团队可拿供应商 ZDR 协议；个人计划可能用数据训练，只能 opt-out。
 3. **Windsurf**：付费档关闭训练才启用 ZDR；免费档默认非 ZDR。
-4. **Charm Hyper**：Team / Business / 预付 = ZDR；**Personal 明确非 ZDR**。
-5. **智谱**：2026-09 起 `bigmodel.cn` 企业 / 开发者可控制台申请「数据内容不留存」；`api.z.ai` 企业可「不留存」；未开通的免费 / 个人仍可能训练。
+4. **Charm Hyper**：Team / PAYG / 预付 Hypercredits = ZDR；**Personal 明确非 ZDR**；Enterprise 另议数据驻留 / 专属实例。
+5. **智谱**：`api.z.ai` 企业 API 的 DPA 称输入 / 生成内容不存储；`bigmodel.cn` 仅承诺未经单独同意原则上不训练，无 ZDR；未找到官方「数据内容不留存申请」页，勿把 Z.ai 口径套用到国内站。
 6. **Kimi**：企业可申请 ZDR；Kimi Code 消费端无。
 7. **阿里百炼**：国际站企业 ZDR；国内站 / 免费无。
-8. **OpenCode**：部分付费模型 0 天；Muse Spark Contributor 明确非 ZDR + 训练。
-9. **Higgsfield / InVideo / Poe / ElevenLabs / Runway**：企业合同 ZDR；标准 / 消费套餐按 7 天、30 天、12 个月等留存。
-10. **Cursor（例外）**：免费也能开 Privacy Mode，但**默认关闭**，不开就按非 ZDR 处理。
+8. **OpenCode**：多数模型 0 天；Grok 4.7 / GPT 6 Luna / Claude Haiku 5.5 为 30 天、Gemini 4 Argon 55 天；Muse / Iceman Contributor 明确非 ZDR + 训练。
+9. **Higgsfield / InVideo / Poe / ElevenLabs / Runway**：企业版通常仅承诺不训练、无 ZDR 术语；标准 / 消费套餐按 7 天、30 天、12 个月等留存，Runway / Higgsfield 标准条款允许训练。
+10. **Cursor（例外）**：免费也能开 Privacy Mode，可自助开启；不开就按非 ZDR 处理；滥用检测与非 ZDR 模型例外。
 11. **Atlas Cloud**：企业审批后才 ZDR；标准服务仅短暂留存，非全服务默认。
-12. **JetBrains AI**：AI Enterprise 宣称 ZDR，但官方支持文档说明当前仅对 OpenAI provider 生效，其他 provider 按其自身政策。
+12. **JetBrains AI**：官方服务商页列 OpenAI、Google、AWS、Anthropic、SpaceXAI，AI Enterprise 由单一供应商供电；条款仅承诺不训练，未使用 ZDR 术语。
 
 ### 7.2 采购时的 6 个核查问题
 
@@ -273,16 +279,14 @@
 <details>
 <summary><b>❓ 展开查看：未找到官方 ZDR 页的厂商，以及不适用 ZDR 判定的比价站 / 市场清单</b></summary>
 
-### 未找到官方 ZDR 页（2026-11-28 / 11-29 均已检索）
+### 未找到官方 ZDR 页（2026-11-30 复查）
 
 | 服务商 | 标注 | 最近检索情况 |
 | :--- | :---: | :--- |
-| **AtomCode** | ❓ 未知 | 未检索到官方站或隐私政策 |
-| **美团 CatPaw / LongCat（龙猫）** | ❓ 未知 | 未检索到 CatPaw 官方 ZDR / 隐私条款 |
-| **xKiro** | ❓ 未知 | 未检索到；疑为 Kiro（AWS）变体或第三方包装，需先确认主体 |
-| **OpenStarry** | ❓ 未知 | 未检索到官方站或政策 |
+| **AtomCode** | ❓ 未知 | 未检索到官方产品站或隐私政策（atomcode.com 403、atomcode.io Coming Soon） |
 
-> - **OpenClaw 已升级判定**：官方文档确认开源自托管（MIT）、无中间托管服务，已移至 §五（🟡 / ❓）。
+> - **已升级并移入正文（2026-11-30）**：美团 **CatPaw**（🟡，§二）、**LongCat**（❌，§二）、**xKiro**（🟡，§四）、**OpenStarry**（🟡，§四）。
+> - **OpenClaw 已升级判定**：官方隐私政策确认开源自托管（MIT）、无中间托管服务，已移至 §五（🟡）。
 > - 已在前文详述、此处不再重复：**OpenKodo**（§四）、**AiHubMix**（§四）、**通义灵码 / Qoder CN**、**文心快码 Comate**、**腾讯 CodeBuddy**、**字节 Trae / MarsCode**（§五）。
 > - **模型名 ≠ 厂商**：Beam 1.0、HungerG、Hy4、Iceman、Solar Pro 4 / Mini 4、LongCat、Muse Spark / Ember / Wonder / Glimmer、Ember-1、Space Bunny、Step 5 等是模型 / 版本名，按上游厂商判定。
 
@@ -305,12 +309,12 @@
 <details>
 <summary><b>🔗 展开查看：全部官方隐私 / ZDR 政策链接（按分类归档，方便定期巡检）</b></summary>
 
-- **基础模型与官方云**：[OpenAI Data controls](https://platform.openai.com/docs/guides/your-data) · [OpenAI 前沿模型 ZDR](https://openai.com/index/offering-zero-data-retention-for-frontier-models) · [Anthropic Privacy Center](https://privacy.anthropic.com) · [Anthropic EFS](https://www.anthropic.com/news/enterprise-frontier-safeguards) · [Google Vertex ZDR](https://cloud.google.com/vertex-ai/generative-ai/docs/zero-data-retention) · [AWS Bedrock data retention](https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html) · [Azure OpenAI 滥用监控](https://learn.microsoft.com/zh-cn/azure/ai-foundry/openai/concepts/abuse-monitoring) · [Azure Limited Access](https://learn.microsoft.com/zh-hk/azure/foundry/responsible-ai/openai/limited-access) · [Mistral ZDR](https://docs.mistral.ai/admin/monitor-comply/zero-data-retention) · [Cohere Model Vault](https://docs.cohere.com/changelog/model-vault-open-models) · [xAI docs](https://docs.x.ai/docs/models) · [AI21 Labs](https://www.ai21.com)
-- **国产模型与云平台**：[DeepSeek privacy](https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html) · [智谱隐私政策](https://docs.bigmodel.cn/cn/terms/privacy-policy) · [智谱 ZDR 上线](https://news.qq.com/rain/a/20260921A02XPL00) · [Z.ai docs](https://docs.z.ai) · [Moonshot ZDR](https://platform.kimi.com/docs/guide/zero-data-retention) · [MiniMax privacy](https://www.minimax.io/privacy-policy) · [MiniMax URL 事件说明](https://www.minimax.io/blog/update-on-url-access-in-forwarded-api-requests-20261124) · [Alibaba Model Studio](https://www.alibabacloud.com/help/zh/model-studio/data-retention-policy) · [Volcengine Ark / 火山方舟](https://www.volcengine.com/docs/82379) · [Baidu Qianfan](https://cloud.baidu.com/doc/WENXINWORKSHOP) · [Tencent 国际站 DPA](https://intl.cloud.tencent.com/zh/document/product/1300/78953) · [SenseTime privacy](https://www.sensetime.com/cn/privacy-policy) · [StepFun 隐私政策](https://platform.stepfun.com/legal/privacy-policy.html) · [SiliconFlow](https://docs.siliconflow.cn/cn/legals/privacy-policy) · [Qiniu](https://www.qiniu.com) · [Xiaomi MiMo 隐私政策](https://privacy.mi.com/XiaomiMiMoPlatform/zh_CN)
-- **推理云、GPU 云与网关**：[Together data retention](https://docs.together.ai/docs/data-retention) · [Together 泄露事件](https://www.together.ai/blog/security-event-prompt-leakage-for-requests-in-june-and-july-of-2026) · [Fireworks data retention](https://docs.fireworks.ai/guides/data-retention) · [Fireworks ZDR](https://docs.fireworks.ai/accounts/zero-data-retention) · [Groq privacy](https://groq.com/privacy-policy/) · [Hugging Face privacy](https://huggingface.co/privacy) · [Ollama Cloud](https://ollama.com/blog/transparent-pricing) · [Cerebras Data Retention FAQ](https://inference-faq.cerebras.ai/en/articles/11267868-does-cerebras-retain-my-data) · [Cerebras Privacy](https://cerebras.ai/privacy-policy) · [SambaNova Trust Center](https://trust.sambanova.ai/controls) · [Baseten Security Practices](https://www.baseten.co/security-practices) · [Baseten DPA](https://www.baseten.co/dpa) · [Modal Security & Privacy](https://modal.com/docs) · [Wafer](https://wafer.ai) · [Vercel AI Gateway ZDR](https://vercel.com/docs/ai-gateway/zero-data-retention) · [Vercel Audited ZDR](https://vercel.com/blog/introducing-audited-zdr-on-ai-gateway) · [Cloudflare AI Gateway](https://developers.cloudflare.com/ai-gateway/) · [Cloudflare Workers AI Data Usage](https://developers.cloudflare.com/workers-ai/platform/data-usage/) · [Portkey Security](https://portkey.ai/security) · [DeepInfra Data Privacy](https://deepinfra.com/docs/data-privacy) · [Novita Trust Center](https://novita.ai/trust-center) · [Nebius DPA](https://docs.nebius.com/legal/dpa) · [Hyperbolic Privacy FAQ](https://hyperbolic.ai/privacy-faq) · [Parasail Privacy](https://parasail.io/legal/privacy-policy) · [fal.ai Data Retention](https://fal.ai/docs) · [RunPod Privacy](https://www.runpod.io/privacy) · [Replicate Data Retention](https://replicate.com/docs/topics/predictions/data-retention) · [DigitalOcean AI Data Privacy](https://docs.digitalocean.com/products/ai/reference/privacy/) · [OVHcloud AI Endpoints](https://www.ovhcloud.com/en/public-cloud/ai-endpoints/) · [Scaleway Generative APIs Privacy](https://www.scaleway.com/en/docs/generative-apis/reference-content/data-privacy/) · [STACKIT AI Model Serving FAQ](https://docs.stackit.cloud/products/data-ai/ai-model-serving/faq/) · [GreenPT](https://greenpt.com)
-- **聚合器与中转**：[OpenRouter ZDR](https://openrouter.ai/docs/guides/features/zdr) · [OpenRouter Safety Retention](https://www.openrouter.ai/blog/announcements/introducing-safety-retention) · [Perplexity privacy](https://docs.perplexity.ai/docs/resources/privacy-security) · [Poe privacy](https://poe.com/privacy) · [lmuai privacy](https://docs.lmuai.com/cn/docs/guide/privacy) · [PrimeRouter privacy](https://primerouter.ai/privacy-policy) · [SCNet](https://www.scnet.cn) · [PoYo](https://poyo.ai) · [CometAPI](https://www.cometapi.com) · [CommandCode](https://commandcode.ai/docs/resources/zdr) · [Atlas Cloud ZDR](https://www.atlascloud.ai/zh/zero-data-retention) · [302.AI](https://302.ai) · [OpenDesign privacy](https://open-design.ai/zh/help/privacy) · [FreeBuff privacy](https://freebuff.com/privacy-policy) · [AppSumo](https://appsumo.com/)
-- **编程工具与订阅**：[GitHub Copilot docs](https://docs.github.com/en/copilot) · [Cursor security](https://cursor.com/security) · [Windsurf privacy](https://windsurf.com/privacy) · [JetBrains AI Enterprise](https://jetbrains.com/zh-cn/ide-services/ai-enterprise/) · [JetBrains privacy](https://www.jetbrains.com/legal/docs/privacy/privacy.html) · [Continue docs](https://docs.continue.dev) · [OpenCode docs](https://opencode.ai/docs) · [OpenClaw Docs](https://docs.openclaw.ai) · [Tabnine Code Privacy](https://docs.tabnine.com/main/welcome/readme/privacy) · [Amazon Q Developer Data Protection](https://docs.aws.amazon.com/amazonq/) · [Sourcegraph AI Terms](https://sourcegraph.com/terms/ai) · [Amp MDR](https://ampcode.com/docs/enterprise/mdr) · [Cline Privacy](https://cline.bot/privacy) · [通义灵码](https://lingma.aliyun.com/) · [文心快码 / Comate 隐私协议](https://comate.baidu.com/docs/%E9%9A%90%E7%A7%81%E5%8D%8F%E8%AE%AE/%E9%9A%90%E7%A7%81%E5%8D%8F%E8%AE%AE.html) · [腾讯 CodeBuddy DPSA](https://www.codebuddy.cn/document/dpsa) · [字节 Trae](https://www.trae.ai/) · [Trae 企业版隐私政策](https://docs.trae.cn/trae-enterprise_privacy-policy-for-trae-enterprise) · [MarsCode](https://marscode.com/)
-- **语音 / 音视频 / 图像**：[Deepgram Your Data](https://developers.deepgram.com/docs/your-data-at-deepgram) · [AssemblyAI Security](https://www.assemblyai.com/security) · [Speechmatics Realtime Limits](https://docs.speechmatics.com/limits-realtime) · [Speechmatics Batch Limits](https://docs.speechmatics.com/limits-batch) · [Gladia](https://docs.gladia.io) · [Soniox Docs](https://docs.soniox.com) · [Cartesia ZDR](https://docs.cartesia.ai) · [Rev AI Security & Privacy](https://docs.rev.ai/resources/security-and-privacy/) · [ElevenLabs ZRM](https://elevenlabs.io/docs/eleven-api/resources/zero-retention-mode) · [Runway Trust Center](https://trust.runwayml.com) · [Adobe Firefly FAQ](https://helpx.adobe.com/firefly/using/firefly-faq.html) · [Kling privacy](https://klingai.com/privacy-policy) · [Magnific privacy](https://www.magnific.com/privacy-policy) · [Higgsfield](https://higgsfield.ai) · [ImagineArt privacy](https://imagine.art/privacy) · [InVideo privacy](https://invideo.io/privacy-policy/) · [PixVerse Privacy Policy](https://pixverse.ai/en/privacy-policy) · [Vidu Privacy Policy](https://www.vidu.com/privacy) · [Black Forest Labs Enterprise](https://blackforestlabs.ai/enterprise) · [HeyGen Compliance](https://docs.heygen.com) · [Leonardo Privacy](https://leonardo.ai/privacy-policy) · [Stability Privacy](https://stability.ai/privacy-policy)
+- **基础模型与官方云**：[OpenAI Data controls](https://platform.openai.com/docs/guides/your-data) · [OpenAI 前沿模型 ZDR](https://openai.com/index/offering-zero-data-retention-for-frontier-models) · [Anthropic Privacy Center](https://privacy.anthropic.com) · [Anthropic EFS](https://www.anthropic.com/news/enterprise-frontier-safeguards) · [Google Vertex ZDR](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/vertex-ai-zero-data-retention) · [AWS Bedrock data retention](https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html) · [Azure OpenAI 滥用监控](https://learn.microsoft.com/zh-cn/azure/ai-foundry/openai/concepts/abuse-monitoring) · [Azure Limited Access](https://learn.microsoft.com/zh-hk/azure/foundry/responsible-ai/openai/limited-access) · [Mistral ZDR](https://docs.mistral.ai/admin/monitor-comply/zero-data-retention) · [Cohere Model Vault](https://docs.cohere.com/changelog/model-vault-open-models) · [xAI docs](https://docs.x.ai/docs/models) · [AI21 Labs](https://www.ai21.com)
+- **国产模型与云平台**：[DeepSeek privacy](https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html) · [智谱隐私政策](https://docs.bigmodel.cn/cn/terms/privacy-policy) · [Z.ai 隐私 / DPA](https://docs.z.ai/legal-agreement/privacy-policy.md) · [Z.ai docs](https://docs.z.ai) · [Moonshot ZDR](https://platform.kimi.com/docs/guide/zero-data-retention) · [MiniMax privacy](https://www.minimax.io/privacy-policy) · [MiniMax URL 事件说明](https://www.minimax.io/blog/update-on-url-access-in-forwarded-api-requests-20261124) · [Alibaba Model Studio](https://www.alibabacloud.com/help/zh/model-studio/data-retention-policy) · [Volcengine Ark / 火山方舟](https://www.volcengine.com/docs/82379) · [Baidu Qianfan](https://cloud.baidu.com/doc/WENXINWORKSHOP) · [Tencent 国际站 DPA](https://intl.cloud.tencent.com/zh/document/product/1300/78953) · [SenseTime 隐私条款](https://www.sensetime.com/cn/personal_clause) · [StepFun 隐私政策](https://platform.stepfun.com/legal/privacy-policy.html) · [SiliconFlow](https://docs.siliconflow.cn/cn/legals/privacy-policy) · [Qiniu 用户协议](https://www.qiniu.com/agreements/user-agreement) · [Xiaomi MiMo 隐私政策](https://privacy.mi.com/XiaomiMiMoPlatform/zh_CN) · [美团 CatPaw 隐私政策](https://catpaw-agreement.nocode.meituan.com/#/web/privacy-policy) · [LongCat 隐私政策](https://longcat.ai/privacy/zh/privacy-policy/)
+- **推理云、GPU 云与网关**：[Together ZDR](https://docs.together.ai/docs/zero-data-retention) · [Together 泄露事件](https://www.together.ai/blog/security-event-prompt-leakage-for-requests-in-june-and-july-of-2026) · [Fireworks data retention](https://docs.fireworks.ai/guides/data-retention) · [Fireworks ZDR](https://docs.fireworks.ai/accounts/zero-data-retention) · [Groq privacy](https://groq.com/privacy-policy/) · [Hugging Face privacy](https://huggingface.co/privacy) · [Ollama Cloud](https://ollama.com/blog/transparent-pricing) · [Cerebras Data Retention FAQ](https://inference-faq.cerebras.ai/en/articles/11267868-does-cerebras-retain-my-data) · [Cerebras Privacy](https://cerebras.ai/privacy-policy) · [SambaNova Trust Center](https://trust.sambanova.ai/controls) · [Baseten Security Practices](https://www.baseten.co/security-practices) · [Baseten DPA](https://www.baseten.co/dpa) · [Modal Security & Privacy](https://modal.com/docs) · [Wafer](https://wafer.ai) · [Vercel AI Gateway ZDR](https://vercel.com/docs/ai-gateway/zero-data-retention) · [Vercel Audited ZDR](https://vercel.com/blog/introducing-audited-zdr-on-ai-gateway) · [Cloudflare AI Gateway](https://developers.cloudflare.com/ai-gateway/) · [Cloudflare Workers AI Data Usage](https://developers.cloudflare.com/workers-ai/platform/data-usage/) · [Portkey Security](https://portkey.ai/security) · [DeepInfra Data Privacy](https://deepinfra.com/docs/data-privacy) · [Novita Trust Center](https://novita.ai/trust-center) · [Nebius DPA](https://docs.nebius.com/legal/dpa) · [Hyperbolic Privacy FAQ](https://hyperbolic.ai/privacy-faq) · [Parasail Privacy](https://parasail.io/legal/privacy-policy) · [fal.ai Data Retention](https://fal.ai/docs) · [RunPod Privacy](https://www.runpod.io/privacy) · [Replicate Data Retention](https://replicate.com/docs/topics/predictions/data-retention) · [DigitalOcean AI Data Privacy](https://docs.digitalocean.com/products/ai/reference/privacy/) · [OVHcloud AI Endpoints](https://www.ovhcloud.com/en/public-cloud/ai-endpoints/) · [Scaleway Generative APIs Privacy](https://www.scaleway.com/en/docs/generative-apis/reference-content/data-privacy/) · [STACKIT AI Model Serving FAQ](https://docs.stackit.cloud/products/data-ai/ai-model-serving/faq/) · [GreenPT](https://greenpt.com)
+- **聚合器与中转**：[OpenRouter ZDR](https://openrouter.ai/docs/guides/features/zdr) · [OpenRouter Safety Retention](https://www.openrouter.ai/blog/announcements/introducing-safety-retention) · [Perplexity privacy](https://docs.perplexity.ai/docs/resources/privacy-security) · [Poe privacy](https://poe.com/privacy) · [lmuai privacy](https://docs.lmuai.com/cn/docs/guide/privacy) · [PrimeRouter privacy](https://primerouter.ai/privacy-policy) · [SCNet 用户协议](https://www.scnet.cn/sso/registeragreement) · [PoYo](https://poyo.ai) · [Charm Hyper 套餐](https://hyper.charm.land/docs/plans-billing) · [LinkModel llms.txt](https://www.linkmodel.ai/llms.txt) · [xKiro privacy](https://xkiro.com/privacy) · [OpenStarry 协议](https://openstarry.com/openstarry-legal.html) · [CometAPI](https://www.cometapi.com) · [CommandCode](https://commandcode.ai/docs/resources/zdr) · [Atlas Cloud ZDR](https://www.atlascloud.ai/zh/zero-data-retention) · [302.AI](https://302.ai) · [OpenDesign privacy](https://open-design.ai/zh/help/privacy) · [FreeBuff privacy](https://freebuff.com/privacy-policy) · [AppSumo](https://appsumo.com/)
+- **编程工具与订阅**：[GitHub Copilot docs](https://docs.github.com/en/copilot) · [Cursor data use](https://cursor.com/data-use) · [Windsurf / Devin security](https://docs.devin.ai/admin/security) · [JetBrains AI Enterprise](https://jetbrains.com/zh-cn/ide-services/ai-enterprise/) · [JetBrains AI 服务商](https://www.jetbrains.com/legal/docs/terms/jetbrains-ai/service-providers/) · [Continue privacy](https://www.continue.dev/privacy) · [OpenCode docs](https://opencode.ai/docs) · [OpenClaw privacy](https://openclaw.ai/privacy) · [Tabnine Code Privacy](https://docs.tabnine.com/main/welcome/readme/privacy) · [Amazon Q Developer Data Protection](https://docs.aws.amazon.com/amazonq/) · [Sourcegraph model provider](https://sourcegraph.com/docs/model-provider) · [Amp security](https://ampcode.com/security) · [Cline Privacy](https://cline.bot/privacy) · [Qoder CN privacy](https://qoder.cn/privacy-policy) · [通义灵码](https://lingma.aliyun.com/) · [文心快码 / Comate 隐私协议](https://comate.baidu.com/docs/%E9%9A%90%E7%A7%81%E5%8D%8F%E8%AE%AE/%E9%9A%90%E7%A7%81%E5%8D%8F%E8%AE%AE.html) · [腾讯 CodeBuddy DPSA](https://www.codebuddy.cn/document/dpsa) · [字节 Trae](https://www.trae.ai/) · [Trae 企业版隐私政策](https://docs.trae.cn/trae-enterprise_privacy-policy-for-trae-enterprise) · [MarsCode](https://marscode.com/)
+- **语音 / 音视频 / 图像**：[Deepgram Your Data](https://developers.deepgram.com/docs/your-data-at-deepgram) · [AssemblyAI Security](https://www.assemblyai.com/security) · [Speechmatics Realtime Limits](https://docs.speechmatics.com/limits-realtime) · [Speechmatics Batch Limits](https://docs.speechmatics.com/limits-batch) · [Gladia](https://docs.gladia.io) · [Soniox Docs](https://docs.soniox.com) · [Cartesia ZDR](https://docs.cartesia.ai) · [Rev AI Security & Privacy](https://docs.rev.ai/resources/security-and-privacy/) · [ElevenLabs ZRM](https://elevenlabs.io/docs/eleven-api/resources/zero-retention-mode) · [Runway Trust Center](https://trust.runwayml.com) · [Adobe Firefly FAQ](https://helpx.adobe.com/firefly/using/firefly-faq.html) · [Kling API privacy](https://klingai.com/document-api/protocols/privacyPolicy) · [Magnific privacy](https://www.magnific.com/legal/privacy) · [Higgsfield privacy](https://higgsfield.ai/privacy-policy) · [ImagineArt privacy](https://www.imagine.art/privacy-policy) · [InVideo privacy](https://invideo.io/privacy-policy/) · [PixVerse Privacy Policy](https://pixverse.ai/en/privacy-policy) · [Vidu Privacy Policy](https://www.vidu.com/privacy) · [Black Forest Labs Enterprise](https://blackforestlabs.ai/enterprise) · [HeyGen Compliance](https://developers.heygen.com/docs/compliance) · [Leonardo Private / Public](https://intercom.help/leonardo-ai/en/articles/8044029-private-public-images) · [Stability Privacy](https://stability.ai/privacy-policy)
 
 > 搜索结果中不少是 `vertexaisearch.cloud.google.com` 重定向或第三方政策追踪站（AITermsTracker、TrustedRouter、VerifyWise 等）。上表已尽量只采用能追溯到官方域名的结论；标「据报 / 事件」的条目不是厂商当前成文政策。未检索到官方页面的服务商一律标 `❓`，不编造。
 
