@@ -175,11 +175,11 @@
 | 服务商 | ZDR 标注 | 适用面 | 备注 / 风险 |
 | :--- | :---: | :--- | :--- |
 | **GitHub Copilot** | 🟡 / 🟢 | 付费 vs 个人 | OpenAI、xAI 及 Anthropic GA 有 ZDR 协议；Claude Fable 5 / 5.1 / 5.2 默认不在 ZDR，企业可申请限时豁免至 2026 年底，之后走 EFS；个人 Free / Pro / Pro+ / Max 自 2026-04-24 起可被用于训练，可在个人 Copilot 设置退出 |
-| **Cursor** | ✅ 自助 | 免费 + Pro | Privacy Mode 可自助开启（Free / Pro / 团队），开启后 Cursor 不训练且与所有模型商有 ZDR 协议；团队可强制；滥用检测与非 ZDR 模型例外；v1.2 的「默认关闭」未在现行官方页找到，v1.3 不写默认值 |
+| **Grok Build（原 Cursor）** | ✅ 自助 | 免费 + Pro / 团队 | [Privacy Mode](https://docs.grok.com/build/agents-window/enterprise/privacy-and-data-governance) 防止覆盖内容用于训练；多数模型供应商有 ZDR 协议，少数模型与 BYOK 例外。单看供应商承诺不代表 Cloud Agent 不留存：[Cloud Agent](https://docs.grok.com/build/agents-window/cloud-agent/security-network) 会话状态（含提示词、响应、工具调用）默认无限期保留，Enterprise 可设 90 天；环境快照闲置 30 天后删除 |
 | **Windsurf / Codeium（Devin Desktop）** | 🟡 | 付费 vs 免费 | 默认可能训练；付费版关闭训练后对模型商启用 ZDR，Teams 仅管理员；Enterprise 未经书面同意不训练；Free 无退出通道；DPA 写明终止后 30 天内删除；windsurf.com/privacy 已 404，法律页迁至 Cognition / docs.devin.ai |
 | **JetBrains AI** | 🟡 | AI Enterprise | 条款称不用输入 / 输出训练；官方服务商页（2026-09-29 更新）列 OpenAI、Google、AWS、Anthropic、SpaceXAI；AI Enterprise 由单一供应商供电；未使用 ZDR 术语；详细数据 opt-in 且 ≤ 30 天 |
 | **Continue.dev** | ❓ | 取决于配置 | 无第一方推理与 ZDR 条款；请求发往所配置模型商并适用其留存政策；官方隐私通知未承诺零留存；本地模型则数据不外发 |
-| **OpenCode** | 🟡 | 按模型 | 逐模型留存表：多数 0 天；Grok 4.7 / GPT 6 Luna / Claude Haiku 5.5 为 30 天；Gemini 4 Argon 55 天；Muse / Iceman Contributor 非 ZDR 且以训练许可换折扣；DeepSeek ZDR 协议有效至 2026-12-31；付费 Go 也非全模型 ZDR |
+| **OpenCode** | 🟡 | 按模型 | 逐模型留存表：多数 0 天；Grok 4.7 / GPT 6 Luna / Claude Haiku 5.5 为 30 天；Gemini 4 Argon 55 天；Muse / Iceman Contributor 非 ZDR 且以训练许可换折扣；[Go 路由](https://opencode.ai/docs/console/go/#privacy)的 DeepSeek ZDR 协议有效至 2026-12-31，付费 Go 非全模型 ZDR；[Console 免费 DeepSeek V4.1 Flash / Hy4 flash](https://opencode.ai/docs/console/models/#free-models)仅有这两款的模型供应商零留存、不训练承诺，不推及网关或其他模型 |
 | **OpenClaw** | 🟡 | 自托管（MIT） | 官方隐私政策：开源、跑在自己硬件、无中间托管服务、不接收网关数据；默认仅版本检查，匿名统计需主动开启；无 ZDR 术语，会话数据落本地、上游 provider 政策仍适用 |
 | **Tabnine** | 🟡 / 🟢 | 全部套餐 | 不训练、不保留客户代码（no-train-no-retain），代码仅推理期内存处理、输出即丢弃；集群指标 / 日志留 1 周；未使用 ZDR 术语；可 VPC / 本地 / 气隙 |
 | **Amazon Q Developer** | 🟡 | Pro vs Free | Pro 不用于改进或训练；Free 除非退出否则可被用于改进（含训练）；官方称存储提问 / 响应 / 代码，未给天数、无 ZDR 开关；按环境（Console / IDE / CLI）分别 opt-out |
@@ -251,7 +251,7 @@
 7. **阿里百炼**：国际站企业 ZDR；国内站 / 免费无。
 8. **OpenCode**：多数模型 0 天；Grok 4.7 / GPT 6 Luna / Claude Haiku 5.5 为 30 天、Gemini 4 Argon 55 天；Muse / Iceman Contributor 明确非 ZDR + 训练。
 9. **Higgsfield / InVideo / Poe / ElevenLabs / Runway**：企业版通常仅承诺不训练、无 ZDR 术语；标准 / 消费套餐按 7 天、30 天、12 个月等留存，Runway / Higgsfield 标准条款允许训练。
-10. **Cursor（例外）**：免费也能开 Privacy Mode，可自助开启；不开就按非 ZDR 处理；滥用检测与非 ZDR 模型例外。
+10. **Grok Build（原 Cursor，例外）**：可开启 Privacy Mode；模型供应商 ZDR 与云端会话留存是两层。Cloud Agent 会话默认无限期保留，Enterprise 可设 90 天；模型及 BYOK 例外见上表。
 11. **Atlas Cloud**：企业审批后才 ZDR；标准服务仅短暂留存，非全服务默认。
 12. **JetBrains AI**：官方服务商页列 OpenAI、Google、AWS、Anthropic、SpaceXAI，AI Enterprise 由单一供应商供电；条款仅承诺不训练，未使用 ZDR 术语。
 
