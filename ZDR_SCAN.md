@@ -123,8 +123,8 @@
 | **Replicate** | 🟡 | API | 官方文档：API 创建的预测默认 1 小时后删除输入参数、输出值、输出文件与日志，不是 ZDR；Web UI 创建的预测无限期保留，可在面板手动删除 |
 | **Lambda** | ❓ | Inference API | 官方称 Inference API 正在下线并迁移至 NVIDIA GPU 实例；旧 data-privacy 链接失效，未找到现行 ZDR / 零留存条款 |
 | **Lepton / NVIDIA DGX Cloud** | ❓ | — | Lepton 文档跳转 NVIDIA 后 404、主站不可达；DGX Cloud 条款仅约定 POC 结束 90 天内清除（安全日志除外）、退出过渡期后 30 天取回再 90 天内删除；无 ZDR |
-| **Vercel AI Gateway** | ✅ / 🟢 | Pro / Enterprise | 默认 ZDR；Pro / Enterprise 或购 credits 可用；团队级开关 + 请求 `zeroDataRetention: true`；团队级 $0.10 / 千次；BYOK 默认跳过；Claude Fable 等例外；2026-11-23 官宣 Audited ZDR 档：独立安全公司审源码 / 基础设施 / 实时流量并发布报告，团队级开关只路由有公开审计报告的 provider，首发 Baseten / Modal / Wafer，报告预计 2026-12-08 发布 |
-| **Cloudflare AI Gateway** | 🟡 | Unified Billing | 仅 Unified Billing + Cloudflare 托管凭据；网关 ZDR 开关或 `cf-aig-zdr: true`；日志默认开启另存；BYOK 不适用；合作方 ZDR 名单未完整公开 |
+| **Vercel AI Gateway** | ✅ / 🟢 | Pro / Enterprise | [网关本身默认不留请求与响应正文；上游 ZDR 需启用团队策略或逐请求 `zeroDataRetention: true`](https://vercel.com/i/secure-ai-gateway)；团队级 $0.10 / 千次；BYOK 默认跳过；Claude Fable 等例外；[Token Pass 路由为 ZDR](https://vercel.com/changelog/token-pass-credit-now-applies-automatically-across-ai-gateway)，额度耗尽后专用 Key 停止，普通 Key / OIDC 回退按团队留存设置；2026-11-23 官宣 Audited ZDR 档：独立安全公司审源码 / 基础设施 / 实时流量并发布报告，团队级开关只路由有公开审计报告的 provider，首发 Baseten / Modal / Wafer，报告预计 2026-12-08 发布 |
+| **Cloudflare AI Gateway** | 🟡 | Unified Billing | 仅 Unified Billing + Cloudflare 托管凭据；网关 ZDR 开关或 `cf-aig-zdr: true`；网关日志默认开启；[Unified Billing / x402 关日志仍记元数据和账单信息，不含正文](https://developers.cloudflare.com/ai-gateway/observability/logging/)；另行启用的 [Logpush 任务](https://developers.cloudflare.com/ai-gateway/observability/logging/logpush/) 仍可导出加密的请求与响应正文；BYOK 不适用；合作方 ZDR 名单未完整公开 |
 | **Portkey** | 🟡 | 企业 | 仅企业版可自定留存、VPC / 私有化；日志 Dev 3 天 / Pro 30 天 / 企业自定义；无独立公开 ZDR 定义，集成页仅提 ZDR 选项 |
 | **DigitalOcean GenAI** | 🟡 | 托管模型 | 托管 Llama / Mistral / DeepSeek 默认不在 DO 侧存 IO；第三方沿用上游 ZDR；Claude Fable 5 强制 30 天；Files API 明确非 ZDR；Batch 输出文件 29–30 天 |
 | **OVHcloud AI Endpoints** | 🟢 | 欧洲 | 官方标注 Zero data retention，仅保留计费所需数据；EU 托管、不训练；未给固定留存天数 |
