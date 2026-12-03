@@ -17,6 +17,7 @@
 <details>
 <summary><b>🕒 查看版本变更日志（Changelog）</b></summary>
 
+- **2026-12-03（`v1.6` 补记）**：补充 Bedrock OpenAI PSP 预览的安全留存边界、Perplexity Orchestrator 的 Ergo 路由限制，以及 OpenCode Go 两款模型留存。
 - **2026-12-03 (`v1.6`)**：增补 Google Cloud OpenAI 旗舰模型项目级 ZDR、Bedrock 推理与 Claude Managed Agents 会话的留存边界，新增 Fortytwo 付费 / 免费端点对照。
 - **2026-12-03 (`v1.5` 本地并行版本)**：定向复核官方原始材料，修正 FreeBuff 条款适用范围、DeepSeek API 训练与日志证据区分、Bedrock `none` 配置要求、Azure MAM 终止时间、Anthropic 具体型号 / EFS 口径、Together 部分样本泄露范围、Modal 审计产品范围、Vercel 审计状态、MiniMax URL 处理与 B2B ZDR、OpenRouter 公告时点数量、OpenAI ZDR 审批 / 端点例外、Google Cloud 服务与模型范围、阿里百炼留存和有状态功能表述；§九 补充官方来源。本次为定向复核，不代表全表逐项复核；其他记录未变更不等于已重新验证。
 - **2026-12-02 (`v1.5` 远端并行版本)**：细化 Fireworks 账户级推理 ZDR、Vercel BYOK 密钥回退及 CodingPass 网关与上游留存边界。风险等级不变；保留远端原始记录日期，不并入 2026-12-03 本地记录。
@@ -72,7 +73,7 @@
 | **OpenAI** | ✅ 需审批 | API 已批准的组织 / 项目与受支持端点 | [官方数据控制文档](https://developers.openai.com/api/docs/guides/your-data)：API 默认不用于训练；默认滥用监控日志最多 30 天，ZDR / MAM 均需事先批准并遵守端点 / 功能限制；获批项目须启用相应 Data controls，Responses / Chat 的存储参数与其他端点覆盖范围需逐项确认；Files、Batches、Assistants / Vector Stores、fine-tuning、evals 与 application state 不能一概视为 ZDR 覆盖。ChatGPT 消费端不适用此 API 控制 |
 | **Anthropic** | ✅ 需审批 | Claude Platform API / 符合条件的组织与功能 | [API 留存文档](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention)：Legacy ZDR 需组织逐一申请；Covered Models（含 Fable / Mythos 5.x）通常要求 30 天留存，须获 Anthropic 明确授权或符合 EFS ZDR 条件才可例外。EFS 仍为 beta；其可用平台、型号和资格按文档及合同逐项确认，不外推为所有云平台或账号均可用。Console、Claude Managed Agents（状态数据持续至删除）、消费 / Teams 界面、Batch、Files 等另有留存规则，不由 API ZDR 一概覆盖 |
 | **Google Gemini / Vertex** | 🟡 | Google Cloud 具体服务 / 模型 | [Google Cloud ZDR 文档](https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/zero-data-retention) 按服务、模型和功能分别列出所需动作；如 Search grounding 最多留 3 天、Maps grounding 30 天且不可关闭，Interactions API 的 `store` 默认 `true`，Gemini Live 会话续接、缓存或沙盒快照也可能持久化。Google Cloud Agent Platform 上 OpenAI 旗舰模型另有项目级 ZDR：默认最多留 30 天，须经 Google Cloud 客户团队申请 / 获批并按项目配置；传播后核对控制台状态。直连 OpenAI 的 ZDR 批准不能替代该流程。不得外推到所有 Vertex / Agent Platform 模型、Gemini Developer API 或 AI Studio；按产品、模型、端点核验 |
-| **AWS Bedrock** | ✅ 配置级 | 按 Region、账户 / 项目、模型 | [Bedrock 数据留存文档](https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html)：设置按 Region / 账户或项目生效，未配置 Region 保持 `inherit` 并回退到模型默认；显式设为 `none` 才表达零留存，此模式下 AWS 不将请求 / 响应写入持久存储或分享给模型提供方，Responses `store` 默认 `false` 且拒绝 `true`，background 不可用。须核对模型 `allowed_modes`；要求 `aws_review` 的模型在模式不足时不可调用，`aws_review` 与安全审查等例外另有留存，不要把 Bedrock 描述为默认 ZDR。Claude Managed Agents 是另一层状态服务：会话记录 / 事件 / 记忆等按其服务规则保存，模型调用的 `none` 不覆盖该层；按 Region、模型、功能分别核对。 |
+| **AWS Bedrock** | ✅ 配置级 | 按 Region、账户 / 项目、模型 | [Bedrock 数据留存文档](https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html)：设置按 Region / 账户或项目生效，未配置 Region 保持 `inherit` 并回退到模型默认；显式设为 `none` 才表达零留存，此模式下 AWS 不将请求 / 响应写入持久存储或分享给模型提供方，Responses `store` 默认 `false` 且拒绝 `true`，background 不可用。须核对模型 `allowed_modes`；要求 `aws_review` 的模型在模式不足时不可调用，`aws_review` 与安全审查等例外另有留存，不要把 Bedrock 描述为默认 ZDR。Claude Managed Agents 是另一层状态服务：会话记录 / 事件 / 记忆等按其服务规则保存，模型调用的 `none` 不覆盖该层；按 Region、模型、功能分别核对。12/01 起 [OpenAI Private Safety Processing](https://docs.aws.amazon.com/bedrock/latest/userguide/openai-private-safety-processing.html) 在 `bedrock-runtime` 预览，适用请求被安全系统标记后，输入 / 输出留 30 天供自动审查，按配置写客户 S3 / KMS 或 AWS 管理桶；OpenAI 仅获安全标签和标识符，不获审查正文。客户自有桶不等于零留存，`store:false` 只影响 Responses 状态、不关闭安全留存；已获 ZDR 的其他模型按其原有安全留存资格处理。 |
 | **Azure OpenAI（Microsoft）** | 🟡 | 企业 EA / MCA；按模型资格 | Limited Access 与 Modified Abuse Monitoring（MAM）需申请 / 批准。微软说明：2026-11-01 起新上线的 Foundry 模型不再提供 MAM，具体停止日期将另行公布并至少提前 30 天通知；不是 2026-11-01 当日统一停止。已获批的既有模型按当前通知与配置核对；默认日志和有状态功能仍需分别评估。[微软官方说明](https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/openai/limited-access) |
 | **Mistral** | 🟡 | 付费 API | 仅 pay-as-you-go 的 stateless 端点；需书面申请，批准后在 Admin 隐私设置生效；覆盖 chat / fim / embeddings / moderations / OCR / audio；排除 Agents、Batch、Files、Conversations、Libraries、Labs |
 | **Cohere** | 🟢 / 🟡 | 企业 | Model Vault 默认 ZDR，不保留 prompt / response，覆盖 US / EU / 加拿大（Encrypted 仅 US）；原生 API 是否 ZDR 需企业协议；默认 30 天；用量数据仍保留 |
@@ -144,7 +145,7 @@
 | 服务商 | ZDR 标注 | 适用面 | 备注 / 风险 |
 | :--- | :---: | :--- | :--- |
 | **OpenRouter** | ✅ 自助 | 账户 / 请求级 | `provider.zdr: true` 遵循账户隐私设置与 guardrail，可按模型组设置；未显式选择时，自助账户默认允许 Safety Retention，企业账户默认仅 ZDR；要排除 Safety Retention，应在对应模型组选择 [ZDR only](https://openrouter.ai/docs/guides/features/zdr#allowing-or-excluding-safety-retention)；[2026-11-22 公告](https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/)称 canary 测试发现部分推理商未落实数据政策，公告当时撤除 125 个端点的 ZDR 资格（含预防性撤除）并下架 3 家服务商、通知可能受影响客户；该数量不是当前名单；恢复 ZDR 须保证与验证，改用持续 canary 检查与网络路径技术核验；2026-10-27 起所有请求（含 ZDR）在途筛查 CSAM，命中可留存供人工复核；Google 经 Vertex 的 Safety Retention 路由中，被标记 prompt 最长 90 天（不训练，非严格 ZDR）；未知 provider 按「留存 + 训练」处理；插件 / 工具不覆盖；元数据仍存 |
-| **Perplexity** | 🟡 | 企业协议 | 非默认；ZDR 需账户级配置 + 书面协议，非所有模型支持；Agent API 仅限 ZDR 模型；Embeddings API 默认零留存；部分上游要求有限留存；收 usage 元数据；SOC2 Type II |
+| **Perplexity** | 🟡 | 企业协议 | 非默认；[官方隐私说明](https://docs.perplexity.ai/docs/resources/privacy-security)：Orchestrator ZDR 需符合资格、签书面协议并完成账户级配置；[模型目录](https://docs.perplexity.ai/docs/orchestrator/models)明确 `amazon/ergo-1.0` 对启用 ZDR 的组织不可用，不能沿用 Bedrock 直连承诺；Agent API 仅限 ZDR 模型；Embeddings API 默认零留存；部分上游要求有限留存；收 usage 元数据；SOC2 Type II |
 | **Poe** | 🟡 | 消费端 | 隐私中心两档隐私盾（全盾 / 半盾）；无公开企业 ZDR；上游自定保留（如 OpenAI / Anthropic 30 天）；删聊天即删，但 Memory 摘要可能残留；无 ZDR 术语 |
 | **AiHubMix** | ❓ | — | 未检索到该站官方 ZDR / 留存政策；仅见通用 ZDR 科普；按「未知」处理 |
 | **lmuai 灵眸AI** | 🟡 | 全站 | 请求体 / 响应不持久化、转发后内存释放；调用元数据 90 天、错误日志（可含截断请求片段）90 天；账号注销后 30 天；企业档可开启审计日志留存请求 / 响应；无 ZDR 术语 |
@@ -184,7 +185,7 @@
 | **Windsurf / Codeium（Devin Desktop）** | 🟡 | 付费 vs 免费 | 默认可能训练；付费版关闭训练后对模型商启用 ZDR，Teams 仅管理员；Enterprise 未经书面同意不训练；Free 无退出通道；DPA 写明终止后 30 天内删除；windsurf.com/privacy 已 404，法律页迁至 Cognition / docs.devin.ai |
 | **JetBrains AI** | 🟡 | AI Enterprise | 条款称不用输入 / 输出训练；官方服务商页（2026-09-29 更新）列 OpenAI、Google、AWS、Anthropic、SpaceXAI；AI Enterprise 由单一供应商供电；未使用 ZDR 术语；详细数据 opt-in 且 ≤ 30 天 |
 | **Continue.dev** | ❓ | 取决于配置 | 无第一方推理与 ZDR 条款；请求发往所配置模型商并适用其留存政策；官方隐私通知未承诺零留存；本地模型则数据不外发 |
-| **OpenCode** | 🟡 | 按模型 | 逐模型留存表：多数 0 天；Grok 4.7 / GPT 6 Luna / Claude Haiku 5.5 为 30 天；Gemini 4 Argon 55 天；Muse / Iceman Contributor 非 ZDR 且以训练许可换折扣；[Go 路由](https://opencode.ai/docs/console/go/#privacy)的 DeepSeek ZDR 协议有效至 2026-12-31，付费 Go 非全模型 ZDR；[Console 免费 DeepSeek V4.1 Flash / Hy4 flash](https://opencode.ai/docs/console/models/#free-models)仅有这两款的模型供应商零留存、不训练承诺，不推及网关或其他模型 |
+| **OpenCode** | 🟡 | 按模型 | 逐模型留存表：多数 0 天；Grok 4.7 / Claude Haiku 5.5 为 30 天，GPT 6 Luna / GPT 5.6 Luna 的滥用监控日志最多留 30 天；Gemini 4 Argon 55 天；Muse / Iceman Contributor 非 ZDR、涉及训练许可；Beam Contributor 留 30 天，免费以允许用提示词和补全训练为条件；[Go 路由](https://opencode.ai/docs/console/go/#privacy)的 DeepSeek ZDR 协议有效至 2026-12-31，付费 Go 非全模型 ZDR；[Console 免费 DeepSeek V4.1 Flash / Hy4 flash](https://opencode.ai/docs/console/models/#free-models)仅有这两款的模型供应商零留存、不训练承诺，不推及网关或其他模型 |
 | **OpenClaw** | 🟡 | 自托管（MIT） | 官方隐私政策：开源、跑在自己硬件、无中间托管服务、不接收网关数据；默认仅版本检查，匿名统计需主动开启；无 ZDR 术语，会话数据落本地、上游 provider 政策仍适用 |
 | **Tabnine** | 🟡 / 🟢 | 全部套餐 | 不训练、不保留客户代码（no-train-no-retain），代码仅推理期内存处理、输出即丢弃；集群指标 / 日志留 1 周；未使用 ZDR 术语；可 VPC / 本地 / 气隙 |
 | **Amazon Q Developer** | 🟡 | Pro vs Free | Pro 不用于改进或训练；Free 除非退出否则可被用于改进（含训练）；官方称存储提问 / 响应 / 代码，未给天数、无 ZDR 开关；按环境（Console / IDE / CLI）分别 opt-out |
@@ -254,7 +255,7 @@
 5. **智谱**：`api.z.ai` 企业 API 的 DPA 称输入 / 生成内容不存储；`bigmodel.cn` 仅承诺未经单独同意原则上不训练，无 ZDR；未找到官方「数据内容不留存申请」页，勿把 Z.ai 口径套用到国内站。
 6. **Kimi**：企业可申请 ZDR；Kimi Code 消费端无。
 7. **阿里百炼**：国际站企业 ZDR；国内站 / 免费无。
-8. **OpenCode**：多数模型 0 天；Grok 4.7 / GPT 6 Luna / Claude Haiku 5.5 为 30 天、Gemini 4 Argon 55 天；Muse / Iceman Contributor 明确非 ZDR + 训练。
+8. **OpenCode**：多数模型 0 天；Grok 4.7 / Claude Haiku 5.5 为 30 天，GPT 6 Luna / GPT 5.6 Luna 的滥用监控日志最多留 30 天；Gemini 4 Argon 55 天；Muse / Iceman Contributor 非 ZDR、涉及训练许可；Beam Contributor 留 30 天，免费以允许训练为条件。见 [Go 逐模型留存表](https://opencode.ai/docs/console/go/#privacy)。
 9. **Higgsfield / InVideo / Poe / ElevenLabs / Runway**：企业版通常仅承诺不训练、无 ZDR 术语；标准 / 消费套餐按 7 天、30 天、12 个月等留存，Runway / Higgsfield 标准条款允许训练。
 10. **Grok Build（原 Cursor，例外）**：可开启 Privacy Mode；模型供应商 ZDR 与云端会话留存是两层。Cloud Agent 会话默认无限期保留，Enterprise 可设 90 天；模型及 BYOK 例外见上表。
 11. **Atlas Cloud**：企业审批后才 ZDR；标准服务仅短暂留存，非全服务默认。
