@@ -1,6 +1,6 @@
 # 🚨 AI 服务定价、订阅与 ZDR（零数据留存）合规预警库
 
-![Last Updated](https://img.shields.io/badge/最后更新-2026--12--03-blue)
+![Last Updated](https://img.shields.io/badge/最后更新-2026--12--04-blue)
 ![Update Cadence](https://img.shields.io/badge/更新周期-定期复核-brightgreen)
 ![ZDR Risks and Notices](https://img.shields.io/badge/风险与提示-12%20条-red)
 ![PRs Welcome](https://img.shields.io/badge/社区纠错-PR%20%2F%20Issue%20Welcome-orange)
@@ -20,6 +20,7 @@
 
 ## 📌 最近更新（Changelog）
 
+- **2026-12-04（`v1.6` 补记）**：补充 Straitly 的 Responses 会话与错误日志例外，以及 OpenScale 账户级 ZDR 的既有记录删除影响。
 - **2026-12-03（`v1.6` 补记）**：补充 Bedrock OpenAI PSP 预览的安全留存边界、Perplexity Orchestrator 的 Ergo 路由限制，以及 OpenCode Go 两款模型留存。
 - **2026-12-03 (`v1.6`)**：增补 Google Cloud OpenAI 旗舰模型项目级 ZDR、Bedrock 推理与 Claude Managed Agents 会话留存边界，以及 Fortytwo 付费 / 免费端点对照。
 - **2026-12-03 (`v1.5` 并行版本)**：本地定向复核 FreeBuff、DeepSeek 开放平台 API、Bedrock、Azure、Anthropic、Together、Modal、Vercel、MiniMax、OpenRouter、OpenAI、Google Cloud 与阿里百炼的官方材料；更正政策适用范围、配置前提、事件时点及审计状态。此次不是全量复核；未逐项复核的条目保留既有记录并标注为待复核。
