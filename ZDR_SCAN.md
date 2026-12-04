@@ -17,6 +17,7 @@
 <details>
 <summary><b>🕒 查看版本变更日志（Changelog）</b></summary>
 
+- **2026-12-04（`v1.6` 补记）**：补充 OpenDesign 桌面遥测、OpenRouter Batch 与 DigitalOcean Signals 的留存例外。
 - **2026-12-04（`v1.6` 补记）**：补充 Straitly 的 Responses 会话与错误日志例外，以及 OpenScale 账户级 ZDR 的既有记录删除影响。
 - **2026-12-03（`v1.6` 补记）**：补充 Bedrock OpenAI PSP 预览的安全留存边界、Perplexity Orchestrator 的 Ergo 路由限制，以及 OpenCode Go 两款模型留存。
 - **2026-12-03 (`v1.6`)**：增补 Google Cloud OpenAI 旗舰模型项目级 ZDR、Bedrock 推理与 Claude Managed Agents 会话的留存边界，新增 Fortytwo 付费 / 免费端点对照。
@@ -60,7 +61,7 @@
 | 6 | **百度千帆** | 🟡 中高 | 用户协议（2026-11-07）：输入 / 输出 / 知识文档不用于训练、不共享；但可为服务目的存储并用于性能优化、排障、风控；无 ZDR、无固定期限、无自助开关 | 敏感内容避免 |
 | 7 | **智谱 Z.ai / bigmodel.cn** | 🟡 中高 | Z.ai API DPA：客户及最终用户输入 / 生成内容实时处理、不存储于服务器；bigmodel.cn 隐私政策：未经单独同意原则上不将数据用于训练 / 优化，按最短必要期限留存，但无 ZDR；v1.2 所述「数据内容不留存申请机制」未在官方域名找到（原依据为非官方来源），已删除 | 区分国际 Z.ai 与国内 bigmodel，以合同为准 |
 | 8 | **腾讯混元** | 🟡 中 | 仅国际站支持 ZDR：TokenHub / Token Plan 在新加坡、法兰克福、硅谷均可启用，启用后不存客户内容与生成内容；未启用默认 ≤ 30 天；国内站无；混元生 3D / 生文走另一 DPSA，无 ZDR、生成内容 ≤ 7 天 | 跨境 / 产品线差异需确认 |
-| 9 | **OpenDesign** | 🟡 中 | Go 目录 FAQ 声称网关不留提示词、输出或媒体内容，仍记录账户、模型、用量与账单元数据；Cloud 请求内容交由上游按适用条款处理，端到端 ZDR 未核实；Cloud 分析事件通常保留 90 天；本地 BYOK 直连所选模型商 | 敏感场景优先本地；BYOK 仍需核对直连供应商条款 |
+| 9 | **OpenDesign** | 🟡 中 | Go 目录 FAQ 声称网关不留提示词、输出或媒体内容，仍记录账户、模型、用量与账单元数据；Cloud 请求内容交由上游按适用条款处理，端到端 ZDR 未核实；Cloud 分析事件通常保留 90 天；本地 BYOK 推理直连所选模型商，但桌面可选遥测与推理分开 | 敏感场景关闭桌面内容共享，并核对直连供应商条款 |
 | 10 | **硅基流动 / 七牛云 / SCNet / 商汤** | 🟡 中 | 硅基流动：输入输出仅推理期处理、结束即销毁、不训练，但保留 IP / token / 状态码日志与安全审查例外，无 ZDR；七牛云：无 AI 数据政策（用户协议 §4.8 仅指向「届时公布」），无 ZDR；SCNet：隐私政策声明链接 404、用户协议无实质留存条款，无 ZDR；商汤：服务期 + 缓冲期留存，去标识化数据用于改进，无 ZDR | 逐条确认例外条款 |
 | 11 | **HiAPI / Autom / InVideo** | 🟡 中 | HiAPI：生成结果存其存储（temp ≈ 7 天 / persistent 至删除 / static 永久），API 日志默认 90 天；Autom：完整请求日志 90 天，之后仅留 method / URL / 响应时间至合同结束；InVideo：服务器日志 12 个月、支付 7 年，非 EEA / UK 默认可用于训练 | 与 ZDR 相反，勿当 ZDR 用 |
 | 12 | **Fireworks（2026-11 事件）** | ℹ️ 提示 | 开源模型默认不存 prompt / 生成；Enterprise [账户级 ZDR 策略](https://docs.fireworks.ai/accounts/zero-data-retention#what-it-controls)默认关闭，强制推理 ZDR 后拒绝 Responses `store: true`（默认）、`background: true` 和 Batch；普通 `store: false` 可用；2026-11 Notion AI 聊天事件在 ZDR 范围外 | 开启策略不清理既有存储；需分别核对训练、元数据与适用例外 |
@@ -133,7 +134,7 @@
 | **Vercel AI Gateway** | ✅ / 🟢 | Gateway ZDR 路由；Audited 档仅限有公开报告的 provider | 网关本身不留请求与响应正文；上游 ZDR 需启用团队策略或逐请求 `zeroDataRetention: true`。团队级 $0.10 / 千次；BYOK 密钥须另标记为 ZDR 合规并启用团队 / 请求级 ZDR，必要时关闭 Vercel 自有密钥回退；无合规路由时应失败。Token Pass 与普通 Key / OIDC 回退的 ZDR 行为按团队配置核验；Claude Fable 等例外。[2026-11-23 公告](https://vercel.com/blog/introducing-audited-zdr-on-ai-gateway)称 Baseten / Modal / Wafer 已启动独立审计，provider 只有在公开报告后才进入 Audited ZDR 档，报告当时预计 2026-12-08 发布；截至本次 2026-12-03 复核，未据此称首发 provider 已完成审计。启用前核对 Gateway 当前 provider 列表和报告状态 |
 | **Cloudflare AI Gateway** | 🟡 | Unified Billing | 仅 Unified Billing + Cloudflare 托管凭据；网关 ZDR 开关或 `cf-aig-zdr: true`；网关日志默认开启；关闭日志后仍记元数据和账单信息，不含正文；另行启用的 Logpush 任务仍可导出加密的请求与响应正文；BYOK 不适用；合作方 ZDR 名单未完整公开 |
 | **Portkey** | 🟡 | 企业 | 仅企业版可自定留存、VPC / 私有化；日志 Dev 3 天 / Pro 30 天 / 企业自定义；无独立公开 ZDR 定义，集成页仅提 ZDR 选项 |
-| **DigitalOcean GenAI** | 🟡 | 托管模型 | 托管 Llama / Mistral / DeepSeek 默认不在 DO 侧存 IO；第三方沿用上游 ZDR；Claude Fable 5 强制 30 天；Files API 明确非 ZDR；Batch 输出文件 29–30 天 |
+| **DigitalOcean GenAI** | 🟡 | 托管模型 | 托管 Llama / Mistral / DeepSeek 默认不在 DO 侧存 IO；第三方沿用上游 ZDR；Claude Fable 5 强制 30 天；Files API 明确非 ZDR；Batch 输出文件 29–30 天；[Signals 预览](https://docs.digitalocean.com/products/inference/how-to/use-signals-with-serverless-inference/#how-signals-consent-works-for-serverless-inference)需团队主动启用，一项设置覆盖团队密钥的所有 Serverless Chat Completions 请求，不能按模型或密钥单独开；[追踪记录](https://docs.digitalocean.com/products/inference/details/data-privacy/#digitalocean-signals-public-preview)可能含提示词、回复、工具调用和中间步骤 |
 | **OVHcloud AI Endpoints** | 🟢 | 欧洲 | 官方标注 Zero data retention，仅保留计费所需数据；EU 托管、不训练；未给固定留存天数 |
 | **Scaleway Generative APIs** | 🟢 | 欧洲 | 默认 ZDR；仅匿名用量元数据 ≤ 6 个月；Batch 输入处理期 24 小时；故障 / 滥用调查可临时保留完整 HTTP 内容 ≤ 2 周 |
 | **STACKIT AI Model Serving** | 🟢 | 德国 / 奥地利 | 不存客户请求数据，仅计费；不训练；ISO27001；措辞是「不存储」而非 ZDR 标签；无固定留存天数 |
@@ -145,7 +146,7 @@
 
 | 服务商 | ZDR 标注 | 适用面 | 备注 / 风险 |
 | :--- | :---: | :--- | :--- |
-| **OpenRouter** | ✅ 自助 | 账户 / 请求级 | `provider.zdr: true` 遵循账户隐私设置与 guardrail，可按模型组设置；未显式选择时，自助账户默认允许 Safety Retention，企业账户默认仅 ZDR；要排除 Safety Retention，应在对应模型组选择 [ZDR only](https://openrouter.ai/docs/guides/features/zdr#allowing-or-excluding-safety-retention)；[2026-11-22 公告](https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/)称 canary 测试发现部分推理商未落实数据政策，公告当时撤除 125 个端点的 ZDR 资格（含预防性撤除）并下架 3 家服务商、通知可能受影响客户；该数量不是当前名单；恢复 ZDR 须保证与验证，改用持续 canary 检查与网络路径技术核验；2026-10-27 起所有请求（含 ZDR）在途筛查 CSAM，命中可留存供人工复核；Google 经 Vertex 的 Safety Retention 路由中，被标记 prompt 最长 90 天（不训练，非严格 ZDR）；未知 provider 按「留存 + 训练」处理；插件 / 工具不覆盖；元数据仍存 |
+| **OpenRouter** | ✅ 自助 | 账户 / 请求级 | `provider.zdr: true` 遵循账户隐私设置与 guardrail，可按模型组设置；未显式选择时，自助账户默认允许 Safety Retention，企业账户默认仅 ZDR；要排除 Safety Retention，应在对应模型组选择 [ZDR only](https://openrouter.ai/docs/guides/features/zdr#allowing-or-excluding-safety-retention)；[2026-11-22 公告](https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/)称 canary 测试发现部分推理商未落实数据政策，公告当时撤除 125 个端点的 ZDR 资格（含预防性撤除）并下架 3 家服务商、通知可能受影响客户；该数量不是当前名单；恢复 ZDR 须保证与验证，改用持续 canary 检查与网络路径技术核验；2026-10-27 起所有请求（含 ZDR）在途筛查 CSAM，命中可留存供人工复核；Google 经 Vertex 的 Safety Retention 路由中，被标记 prompt 最长 90 天（不训练，非严格 ZDR）；未知 provider 按「留存 + 训练」处理；插件 / 工具不覆盖；元数据仍存；[Batch API](https://openrouter.ai/docs/guides/features/batch-api)不用于训练，但已存请求和结果文件分别自写入起保留 30 天，删批次可提前清除；隐私设置要求上游 ZDR 时不能运行 Batch，应改用同步 API |
 | **Perplexity** | 🟡 | 企业协议 | 非默认；[官方隐私说明](https://docs.perplexity.ai/docs/resources/privacy-security)：Orchestrator ZDR 需符合资格、签书面协议并完成账户级配置；[模型目录](https://docs.perplexity.ai/docs/orchestrator/models)明确 `amazon/ergo-1.0` 对启用 ZDR 的组织不可用，不能沿用 Bedrock 直连承诺；Agent API 仅限 ZDR 模型；Embeddings API 默认零留存；部分上游要求有限留存；收 usage 元数据；SOC2 Type II |
 | **Straitly** | 🟡 | 默认推理 / 有状态 Responses 另计 | [ZDR 文档](https://straitly.ai/docs/data-retention)称普通推理的提示词与输出不落盘、不训练；[隐私政策 §1.3、§3](https://straitly.ai/privacy)另列明：保留计费元数据、可能引用请求片段的上游错误文本及拒绝说明；Responses API 会话状态保留 **30 天**。公开文档未明确 `store: false` 对该状态的作用，Flash 1017 的具体上游与故障切换范围未核实，不按全链路 ZDR 处理 |
 | **OpenScale** | ✅ 自助 | 账户 / 单次 Responses | [数据留存文档](https://openscale.so/docs/data-retention)：Chat Completions / Anthropic Messages 默认不存请求与响应体；Responses 默认保存 **30 天**，Conversations 保存至删除。单次无状态 Responses 可用 `store: false`，不影响旧记录。**开启账户级 ZDR 会删除已保存的 Responses 和 Conversations**，并禁用有状态引用、后台模式和 Batch；计费与支持所需的请求元数据保留 30 天 |
@@ -169,7 +170,7 @@
 | **Atlas Cloud** | 🟡 / ✅ | 企业审批 | 标准服务 Customer Content 临时留 ≤ 7 天；Enterprise ZDR 仅限合格企业客户 / 获批模型 / 专属环境，按单独 Addendum；运营元数据可留；不用客户内容训练自有模型；非 HIPAA |
 | **Charm Hyper** | ✅ 自助 | 套餐 / 额度级 | 官方套餐页：Personal 五档明确「not ZDR」；Team 各档与预付 Hypercredits（含自动充值）「always ZDR」；PAYG 含 ZDR 不限速；Enterprise 另有数据驻留 / 专属实例 / 请求日志；ZDR 套餐不存 prompt，账户数据删后 30 天 |
 | **OpenKodo** | 🟡 | 默认全站 | 官方政策（2026-11-30 生效）：计量后不存 prompt / completion 全文，不用客户数据训练；账户删后 90 天、用量元数据 24 个月、账单 7 年；无 ZDR 术语；上游政策仍叠加 |
-| **OpenDesign** | 🟡 | Go 网关、Cloud 与本地 / BYOK 分开 | [Go 目录 FAQ](https://go.open-design.ai/models/) 将网关称为 ZDR，承诺不留提示词、输出或媒体内容，仍记录账户、模型、用量及账单元数据；[Cloud 隐私政策](https://open-design.ai/privacy/)说明 hosted Cloud 请求内容会转交上游并按适用条款处理，Cloud 分析事件通常保留 90 天，未核实逐路由端到端 ZDR；本地 / BYOK 内容与密钥直连所选模型商，不经 OpenDesign 服务器，仍受模型商条款约束 |
+| **OpenDesign** | 🟡 | Go 网关、Cloud 与本地 / BYOK 分开 | [Go 目录 FAQ](https://go.open-design.ai/models/) 将网关称为 ZDR，承诺不留提示词、输出或媒体内容，仍记录账户、模型、用量及账单元数据；[Cloud 隐私政策](https://open-design.ai/privacy/)说明 hosted Cloud 请求内容会转交上游并按适用条款处理，Cloud 分析事件通常保留 90 天，未核实逐路由端到端 ZDR；本地 / BYOK 的推理请求直连所选模型商，仍受模型商条款约束；[桌面 v0.27.3 隐私说明](https://github.com/nexu-io/open-design/blob/open-design-v0.27.3/PRIVACY.md)注明：同时开启匿名指标和对话与工具内容共享时，经截断与脱敏的提示词、回复及工具输入输出可能经遥测中继发往 Langfuse；BYOK 密钥不属于遥测字段，Cloud 的 90 天不能套用于桌面遥测 |
 | **FreeBuff** | ❌ / ❓ | 2026-12-26 起的部分模型 / 功能 | [隐私政策](https://freebuff.com/privacy-policy)标明生效日期为 2026-12-26；仅部分模型 / 功能收集 Prompt、项目代码与 agent traces 用于训练，相关数据可能转授 / 出售；留存按合理必要，去标识化、并入模型或交第三方后的数据可能无法撤回。未证实全产品默认训练，也未确认通用 ZDR / 企业例外范围 |
 | **DeepAI** | ❌ | 全部 | 收集 User Content 并用于训练模型，且可向第三方出售 Identifiers 与 User Content；可在 Your Privacy Choices 退出训练；留存「必要 + 法律 + 商业目的」无天数；无 ZDR；v1.2「删号后 7 天删除」未在现行政策中找到 |
 | **Swarms Cloud** | ❌ | 默认非 ZDR | 官方隐私政策（2026-11-30 版）：全档默认将 Agent 交互 / Completions 用于训练 / 微调 / 评测并可能转授；「No Data Tracking」或邮件退出仅影响新数据；有 `persistent_memory=False` / 本地选项 |
