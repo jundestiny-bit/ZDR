@@ -1,7 +1,7 @@
 # 🛡️ ZDR（Zero Data Retention）服务商合规扫描
 
 ![Version](https://img.shields.io/badge/版本-v1.6%20增量复核-blue)
-![Scan Date](https://img.shields.io/badge/扫描日期-2026--12--04-informational)
+![Scan Date](https://img.shields.io/badge/扫描日期-2026--12--05-informational)
 ![Risks and Notices](https://img.shields.io/badge/风险与提示项-12-red)
 ![PRs Welcome](https://img.shields.io/badge/社区纠错-PR%20%2F%20Issue%20Welcome-orange)
 
@@ -17,6 +17,7 @@
 <details>
 <summary><b>🕒 查看版本变更日志（Changelog）</b></summary>
 
+- **2026-12-05（`v1.6` 补记）**：补充 Google Cloud Deferred 异步调用的 7 天状态留存与 ZDR 例外。
 - **2026-12-04（`v1.6` 补记）**：补充 OpenDesign 桌面遥测、OpenRouter Batch 与 DigitalOcean Signals 的留存例外。
 - **2026-12-04（`v1.6` 补记）**：补充 Straitly 的 Responses 会话与错误日志例外，以及 OpenScale 账户级 ZDR 的既有记录删除影响。
 - **2026-12-03（`v1.6` 补记）**：补充 Bedrock OpenAI PSP 预览的安全留存边界、Perplexity Orchestrator 的 Ergo 路由限制，以及 OpenCode Go 两款模型留存。
@@ -74,7 +75,7 @@
 | :--- | :---: | :--- | :--- |
 | **OpenAI** | ✅ 需审批 | API 已批准的组织 / 项目与受支持端点 | [官方数据控制文档](https://developers.openai.com/api/docs/guides/your-data)：API 默认不用于训练；默认滥用监控日志最多 30 天，ZDR / MAM 均需事先批准并遵守端点 / 功能限制；获批项目须启用相应 Data controls，Responses / Chat 的存储参数与其他端点覆盖范围需逐项确认；Files、Batches、Assistants / Vector Stores、fine-tuning、evals 与 application state 不能一概视为 ZDR 覆盖。ChatGPT 消费端不适用此 API 控制 |
 | **Anthropic** | ✅ 需审批 | Claude Platform API / 符合条件的组织与功能 | [API 留存文档](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention)：Legacy ZDR 需组织逐一申请；Covered Models（含 Fable / Mythos 5.x）通常要求 30 天留存，须获 Anthropic 明确授权或符合 EFS ZDR 条件才可例外。EFS 仍为 beta；其可用平台、型号和资格按文档及合同逐项确认，不外推为所有云平台或账号均可用。Console、Claude Managed Agents（状态数据持续至删除）、消费 / Teams 界面、Batch、Files 等另有留存规则，不由 API ZDR 一概覆盖 |
-| **Google Gemini / Vertex** | 🟡 | Google Cloud 具体服务 / 模型 | [Google Cloud ZDR 文档](https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/zero-data-retention) 按服务、模型和功能分别列出所需动作；如 Search grounding 最多留 3 天、Maps grounding 30 天且不可关闭，Interactions API 的 `store` 默认 `true`，Gemini Live 会话续接、缓存或沙盒快照也可能持久化。Google Cloud Agent Platform 上 OpenAI 旗舰模型另有项目级 ZDR：默认最多留 30 天，须经 Google Cloud 客户团队申请 / 获批并按项目配置；传播后核对控制台状态。直连 OpenAI 的 ZDR 批准不能替代该流程。不得外推到所有 Vertex / Agent Platform 模型、Gemini Developer API 或 AI Studio；按产品、模型、端点核验 |
+| **Google Gemini / Vertex** | 🟡 | Google Cloud 具体服务 / 模型 | [Google Cloud ZDR 文档](https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/zero-data-retention) 按服务、模型和功能分别列出所需动作；如 Search grounding 最多留 3 天、Maps grounding 30 天且不可关闭，Interactions API 的 `store` 默认 `true`，Gemini Live 会话续接、缓存或沙盒快照也可能持久化。[Deferred 档](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/deferred-tier) 是全球异步 Interactions：强制保留交互状态 **7 天**，`store=false` 或组织禁用 API 存储时返回 HTTP `400`，因此不支持 ZDR，不能套用普通 Interactions 的关闭存储选项。Google Cloud Agent Platform 上 OpenAI 旗舰模型另有项目级 ZDR：默认最多留 30 天，须经 Google Cloud 客户团队申请 / 获批并按项目配置；传播后核对控制台状态。直连 OpenAI 的 ZDR 批准不能替代该流程。不得外推到所有 Vertex / Agent Platform 模型、Gemini Developer API 或 AI Studio；按产品、模型、端点核验 |
 | **AWS Bedrock** | ✅ 配置级 | 按 Region、账户 / 项目、模型 | [Bedrock 数据留存文档](https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html)：设置按 Region / 账户或项目生效，未配置 Region 保持 `inherit` 并回退到模型默认；显式设为 `none` 才表达零留存，此模式下 AWS 不将请求 / 响应写入持久存储或分享给模型提供方，Responses `store` 默认 `false` 且拒绝 `true`，background 不可用。须核对模型 `allowed_modes`；要求 `aws_review` 的模型在模式不足时不可调用，`aws_review` 与安全审查等例外另有留存，不要把 Bedrock 描述为默认 ZDR。Claude Managed Agents 是另一层状态服务：会话记录 / 事件 / 记忆等按其服务规则保存，模型调用的 `none` 不覆盖该层；按 Region、模型、功能分别核对。12/01 起 [OpenAI Private Safety Processing](https://docs.aws.amazon.com/bedrock/latest/userguide/openai-private-safety-processing.html) 在 `bedrock-runtime` 预览，适用请求被安全系统标记后，输入 / 输出留 30 天供自动审查，按配置写客户 S3 / KMS 或 AWS 管理桶；OpenAI 仅获安全标签和标识符，不获审查正文。客户自有桶不等于零留存，`store:false` 只影响 Responses 状态、不关闭安全留存；已获 ZDR 的其他模型按其原有安全留存资格处理。 |
 | **Azure OpenAI（Microsoft）** | 🟡 | 企业 EA / MCA；按模型资格 | Limited Access 与 Modified Abuse Monitoring（MAM）需申请 / 批准。微软说明：2026-11-01 起新上线的 Foundry 模型不再提供 MAM，具体停止日期将另行公布并至少提前 30 天通知；不是 2026-11-01 当日统一停止。已获批的既有模型按当前通知与配置核对；默认日志和有状态功能仍需分别评估。[微软官方说明](https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/openai/limited-access) |
 | **Mistral** | 🟡 | 付费 API | 仅 pay-as-you-go 的 stateless 端点；需书面申请，批准后在 Admin 隐私设置生效；覆盖 chat / fim / embeddings / moderations / OCR / audio；排除 Agents、Batch、Files、Conversations、Libraries、Labs |
