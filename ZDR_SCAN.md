@@ -1,7 +1,7 @@
 # 🛡️ ZDR（Zero Data Retention）服务商合规扫描
 
 ![Version](https://img.shields.io/badge/版本-v1.6%20增量复核-blue)
-![Scan Date](https://img.shields.io/badge/扫描日期-2026--12--05-informational)
+![Scan Date](https://img.shields.io/badge/扫描日期-2026--12--06-informational)
 ![Risks and Notices](https://img.shields.io/badge/风险与提示项-12-red)
 ![PRs Welcome](https://img.shields.io/badge/社区纠错-PR%20%2F%20Issue%20Welcome-orange)
 
@@ -17,6 +17,7 @@
 <details>
 <summary><b>🕒 查看版本变更日志（Changelog）</b></summary>
 
+- **2026-12-06（`v1.6` 补记）**：补充阿里百炼国内个人 / 团队套餐的数据使用边界，以及 GitHub Copilot Actions 与云沙箱的会话留存 / 可见性差异。
 - **2026-12-05（`v1.6` 补记）**：补充 Google Cloud Deferred 异步调用的 7 天状态留存与 ZDR 例外。
 - **2026-12-04（`v1.6` 补记）**：补充 OpenDesign 桌面遥测、OpenRouter Batch 与 DigitalOcean Signals 的留存例外。
 - **2026-12-04（`v1.6` 补记）**：补充 Straitly 的 Responses 会话与错误日志例外，以及 OpenScale 账户级 ZDR 的既有记录删除影响。
@@ -86,7 +87,7 @@
 | **智谱 Z.ai / bigmodel.cn** | 🟢 / 🟡 | 企业 API vs 国内平台 | Z.ai API DPA：客户及最终用户输入 / 生成内容实时处理、不存储于服务器（🟢）；bigmodel.cn：未经单独同意原则上不用于训练 / 优化，最短必要留存，但无 ZDR（🟡）；Batch / Files 与合规日志另行排除 |
 | **Moonshot Kimi** | 🟡 | 企业申请 | 官方 ZDR 文档：响应返回后即时清除请求与响应内容；企业数据不用于训练；排除 Batch API、文件上传（图 / 文 / 视频）、Hosted Agents、运营 / 安全 / 账单日志、第三方模型连接器；无固定留存天数；Kimi Code 消费端无 |
 | **MiniMax（含海螺 Hailuo）** | 🟡 | 国际站 B2B，申请制 | 2026-11-24 官方公告：B2B 客户可申请 ZDR，日志管道写入前剔除请求 / 响应体及内容类调试字段；仍保留计量 / 账单 / 运维记录；API 数据存美国；此前 URL 安全抓取事件已确认并整改 |
-| **阿里百炼 / Model Studio（Qwen 通义）** | 🟡 | 国际站 API 企业；按模型 / 功能 | [当前官方政策](https://www.alibabacloud.com/help/en/model-studio/data-retention-policy.md)：默认推理 prompt / response 最长 30 天（法律 / 安全例外）；企业可对受支持模型启用 workspace 级 ZDR，内容仅在单次推理所需的加密缓存窗口暂存。文件、图像等有状态功能用户未删除时可保留，或在 48 小时内删除。适用区域、模型及其他功能例外以政策 / 控制台为准；本次无法证实旧文所称政策更新日期及所有排除功能 |
+| **阿里百炼 / Model Studio（Qwen 通义）** | 🟡 | 国际站 API 企业；按模型 / 功能 | [当前官方政策](https://www.alibabacloud.com/help/en/model-studio/data-retention-policy.md)：默认推理 prompt / response 最长 30 天（法律 / 安全例外）；企业可对受支持模型启用 workspace 级 ZDR，内容仅在单次推理所需的加密缓存窗口暂存。文件、图像等有状态功能用户未删除时可保留，或在 48 小时内删除。适用区域、模型及其他功能例外以政策 / 控制台为准；本次无法证实旧文所称政策更新日期及所有排除功能<br>**国内订阅另计**：[服务协议 §5.2.2](https://terms.alicdn.com/legal-agreement/terms/common_platform_service/20230728213935489/20230728213935489.html)明确授权阿里云及关联方存储并使用 Token Plan 个人版、Coding Plan 的模型输入 / 输出，用于服务改进与模型优化；停用只终止后续授权，不涵盖已授权数据。[Token Plan 团队版](https://help.aliyun.com/zh/model-studio/token-plan-permissions-and-usage)承诺不使用对话训练模型，但该条款未承诺 ZDR 或固定留存期限。 |
 | **火山方舟 / 字节 ByteDance（豆包、Seedance）** | 🟡 | 国内站，企业 / 个人 | 无 ZDR 术语、无公开留存期；「会话无痕」称明文仅在安全沙箱内存；但隐式上下文缓存默认启用且不可关闭，显式缓存 `expire_at` 上限 7 天；方舟推理口径不覆盖 Seedance 生成资产与云端素材库 |
 | **百度千帆** | ❌ | 全部 | 用户协议（2026-11-07）：输入 / 输出 / 知识文档不用于训练、不共享；但可为服务目的存储并用于性能优化、排障、风控；无 ZDR、无固定期限；私有化部署可绕开 |
 | **腾讯云混元** | ✅ | 国际站企业 | 仅国际站支持 ZDR：TokenHub / Token Plan 在新加坡、法兰克福、硅谷均可启用，启用后不存客户内容与生成内容；未启用默认 ≤ 30 天；国内站无；混元生 3D / 生文走另一 DPSA，无 ZDR、内容 ≤ 7 天 |
@@ -185,7 +186,7 @@
 
 | 服务商 | ZDR 标注 | 适用面 | 备注 / 风险 |
 | :--- | :---: | :--- | :--- |
-| **GitHub Copilot** | 🟡 / 🟢 | 付费 vs 个人 | OpenAI、xAI 及 Anthropic GA 有 ZDR 协议；Claude Fable 5 / 5.1 / 5.2 默认不在 ZDR，企业可申请限时豁免至 2026 年底，之后走 EFS；个人 Free / Pro / Pro+ / Max 自 2026-04-24 起可被用于训练，可在个人 Copilot 设置退出 |
+| **GitHub Copilot** | 🟡 / 🟢 | 付费 vs 个人 | OpenAI、xAI 及 Anthropic GA 有 ZDR 协议；Claude Fable 5 / 5.1 / 5.2 默认不在 ZDR，企业可申请限时豁免至 2026 年底，之后走 EFS；个人 Free / Pro / Pro+ / Max 自 2026-04-24 起可被用于训练，可在个人 Copilot 设置退出<br>**GitHub 托管会话另计**：[Actions 会话与云沙箱](https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github#comparison-of-github-actions-based-sessions-and-cloud-sandboxes)的聊天数据分别留存 **28 天**与**账户生命周期**；[默认可见性](https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/session-data)分别是仓库读者可见与不共享。以上不等同于模型供应商 ZDR，亦不适用于云沙箱快照的留存期限。 |
 | **Grok Build（原 Cursor）** | ✅ 自助 | 免费 + Pro / 团队 | [Privacy Mode](https://docs.grok.com/build/agents-window/enterprise/privacy-and-data-governance) 防止覆盖内容用于训练；多数模型供应商有 ZDR 协议，少数模型与 BYOK 例外。单看供应商承诺不代表 Cloud Agent 不留存：[Cloud Agent](https://docs.grok.com/build/agents-window/cloud-agent/security-network) 会话状态（含提示词、响应、工具调用）默认无限期保留，Enterprise 可设 90 天；环境快照闲置 30 天后删除 |
 | **Windsurf / Codeium（Devin Desktop）** | 🟡 | 付费 vs 免费 | 默认可能训练；付费版关闭训练后对模型商启用 ZDR，Teams 仅管理员；Enterprise 未经书面同意不训练；Free 无退出通道；DPA 写明终止后 30 天内删除；windsurf.com/privacy 已 404，法律页迁至 Cognition / docs.devin.ai |
 | **JetBrains AI** | 🟡 | AI Enterprise | 条款称不用输入 / 输出训练；官方服务商页（2026-09-29 更新）列 OpenAI、Google、AWS、Anthropic、SpaceXAI；AI Enterprise 由单一供应商供电；未使用 ZDR 术语；详细数据 opt-in 且 ≤ 30 天 |
@@ -254,12 +255,12 @@
 > 以下厂商存在**同一品牌两套隐私口径**，切勿把企业 API 的 ZDR 承诺套用到个人 / 免费 / 国内版套餐上：
 
 1. **OpenAI / Anthropic / Google / Azure / AWS / Mistral / Cohere / xAI / Perplexity**：ZDR 基本只给付费 / 企业 API；免费层、消费端 ChatGPT / Claude / Gemini、AI Studio 均非 ZDR。
-2. **GitHub Copilot**：付费企业 / 团队可拿供应商 ZDR 协议；个人计划可能用数据训练，只能 opt-out。
+2. **GitHub Copilot**：付费企业 / 团队的供应商 ZDR 与 GitHub 托管会话留存是两层；个人计划可能用数据训练，可 opt-out。
 3. **Windsurf**：付费档关闭训练才启用 ZDR；免费档默认非 ZDR。
 4. **Charm Hyper**：Team / PAYG / 预付 Hypercredits = ZDR；**Personal 明确非 ZDR**；Enterprise 另议数据驻留 / 专属实例。
 5. **智谱**：`api.z.ai` 企业 API 的 DPA 称输入 / 生成内容不存储；`bigmodel.cn` 仅承诺未经单独同意原则上不训练，无 ZDR；未找到官方「数据内容不留存申请」页，勿把 Z.ai 口径套用到国内站。
 6. **Kimi**：企业可申请 ZDR；Kimi Code 消费端无。
-7. **阿里百炼**：国际站企业 ZDR；国内站 / 免费无。
+7. **阿里百炼**：国际站企业 ZDR 按模型 / 功能；国内 Token Plan 个人版及 Coding Plan 授权存储和优化，团队版不训练不等于 ZDR。
 8. **OpenCode**：多数模型 0 天；Grok 4.7 / Claude Haiku 5.5 为 30 天，GPT 6 Luna / GPT 5.6 Luna 的滥用监控日志最多留 30 天；Gemini 4 Argon 55 天；Muse / Iceman Contributor 非 ZDR、涉及训练许可；Beam Contributor 留 30 天，免费以允许训练为条件。见 [Go 逐模型留存表](https://opencode.ai/docs/console/go/#privacy)。
 9. **Higgsfield / InVideo / Poe / ElevenLabs / Runway**：企业版通常仅承诺不训练、无 ZDR 术语；标准 / 消费套餐按 7 天、30 天、12 个月等留存，Runway / Higgsfield 标准条款允许训练。
 10. **Grok Build（原 Cursor，例外）**：可开启 Privacy Mode；模型供应商 ZDR 与云端会话留存是两层。Cloud Agent 会话默认无限期保留，Enterprise 可设 90 天；模型及 BYOK 例外见上表。
