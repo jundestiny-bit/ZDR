@@ -17,6 +17,7 @@
 <details>
 <summary><b>🕒 查看版本变更日志（Changelog）</b></summary>
 
+- **2026-12-07（`v1.6` 补记）**：新增 SubQ 直连 API 的会话与文件留存边界；补充 GitHub Copilot 的 Gemini 缓存留存。
 - **2026-12-06（`v1.6` 补记）**：补充阿里百炼国内个人 / 团队套餐的数据使用边界，以及 GitHub Copilot Actions 与云沙箱的会话留存 / 可见性差异。
 - **2026-12-06（`v1.6` 补记）**：补充 Gemini Developer API 的 Gemini 4 隐式缓存落盘及 ZDR 例外，更新 OpenCode 第三方登录和托管邮件留存边界。
 - **2026-12-05（`v1.6` 补记）**：补充 Google Cloud Deferred 异步调用的 7 天状态留存与 ZDR 例外。
@@ -84,6 +85,7 @@
 | **Cohere** | 🟢 / 🟡 | 企业 | Model Vault 默认 ZDR，不保留 prompt / response，覆盖 US / EU / 加拿大（Encrypted 仅 US）；原生 API 是否 ZDR 需企业协议；默认 30 天；用量数据仍保留 |
 | **xAI** | ✅ 自助 | 付费 / 团队 | 默认加密存 30 天用于滥用审计；团队 Settings 可自助开 ZDR，全 API key 生效；排除 Files / Collections、stateful Responses、Batch、图像 / 视频存储；响应头 `x-zero-data-retention` 可验 |
 | **AI21 Labs** | 🟡 / ❓ | 企业 | Jamba 私有 VPC / 本地部署称模型厂商 zero data visibility；托管 Studio API 未见 ZDR 或固定留存承诺；Traceless Mode 细节未取得官方原文 |
+| **SubQ（Subquadratic）** | ✅ 需申请 | 直连 API / 获批组织，文件单独管理 | [官方留存文档](https://docs.subq.ai/using-the-api/data-retention/)：默认 Chat Completions / Decisions 的输入输出在 **60 天内**删除；已保存的 Responses 回合无自动过期，可删除所属会话；Files API 上传无自动过期，可手动删除。Chat Completions 内联 `file_data` 的 PDF / Word 无自动过期，**无法经 API 删除**。组织开启 ZDR 后 Responses 无状态、Conversations 不可用、拒绝内联 PDF / Word；如果另行上传 Files API 并引用 `file_id`，文件仍按独立生命周期管理。以上仅指直连，不外推至 OpenCode / 其他网关 |
 | **DeepSeek 开放平台 API** | 🟡 / ❓ | 中国境内开放平台；按业务数据 / 个人信息区分 | [开放平台隐私政策](https://cdn.deepseek.com/policies/zh-CN/deepseek-open-platform-privacy-policy.html) 适用于境内开放平台 API（不含另有政策的 Chat / Harness）；特定客户业务数据经加密及去标识化后可能用于模型训练，除非另有书面约定。政策未核实日志至少保留 6 个月、DPA 状态或 ZDR 能力；这些项目均待单独核实。**高风险：避免提交受限数据，先确认合同与控制项** |
 | **智谱 Z.ai / bigmodel.cn** | 🟢 / 🟡 | 企业 API vs 国内平台 | Z.ai API DPA：客户及最终用户输入 / 生成内容实时处理、不存储于服务器（🟢）；bigmodel.cn：未经单独同意原则上不用于训练 / 优化，最短必要留存，但无 ZDR（🟡）；Batch / Files 与合规日志另行排除 |
 | **Moonshot Kimi** | 🟡 | 企业申请 | 官方 ZDR 文档：响应返回后即时清除请求与响应内容；企业数据不用于训练；排除 Batch API、文件上传（图 / 文 / 视频）、Hosted Agents、运营 / 安全 / 账单日志、第三方模型连接器；无固定留存天数；Kimi Code 消费端无 |
@@ -187,7 +189,7 @@
 
 | 服务商 | ZDR 标注 | 适用面 | 备注 / 风险 |
 | :--- | :---: | :--- | :--- |
-| **GitHub Copilot** | 🟡 / 🟢 | 付费 vs 个人 | OpenAI、xAI 及 Anthropic GA 有 ZDR 协议；Claude Fable 5 / 5.1 / 5.2 默认不在 ZDR，企业可申请限时豁免至 2026 年底，之后走 EFS；个人 Free / Pro / Pro+ / Max 自 2026-04-24 起可被用于训练，可在个人 Copilot 设置退出<br>**GitHub 托管会话另计**：[Actions 会话与云沙箱](https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github#comparison-of-github-actions-based-sessions-and-cloud-sandboxes)的聊天数据分别留存 **28 天**与**账户生命周期**；[默认可见性](https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/session-data)分别是仓库读者可见与不共享。以上不等同于模型供应商 ZDR，亦不适用于云沙箱快照的留存期限。 |
+| **GitHub Copilot** | 🟡 / 🟢 | 付费 vs 个人 | OpenAI、xAI 及 Anthropic GA 有 ZDR 协议；Claude Fable 5 / 5.1 / 5.2 默认不在 ZDR，企业可申请限时豁免至 2026 年底，之后走 EFS；个人 Free / Pro / Pro+ / Max 自 2026-04-24 起可被用于训练，可在个人 Copilot 设置退出<br>**GitHub 托管会话另计**：[Actions 会话与云沙箱](https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github#comparison-of-github-actions-based-sessions-and-cloud-sandboxes)的聊天数据分别留存 **28 天**与**账户生命周期**；[默认可见性](https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/session-data)分别是仓库读者可见与不共享。以上不等同于模型供应商 ZDR，亦不适用于云沙箱快照的留存期限。<br>**Gemini 路线另计**：[GitHub 模型托管文档](https://docs.github.com/en/copilot/reference/ai-models/model-hosting#google-models)说明该路线在 Google Cloud 使用 Durable Caching，加密缓存最多保留 **24 小时**，不用于训练或微调；不外推到其他模型或托管会话。 |
 | **Grok Build（原 Cursor）** | ✅ 自助 | 免费 + Pro / 团队 | [Privacy Mode](https://docs.grok.com/build/agents-window/enterprise/privacy-and-data-governance) 防止覆盖内容用于训练；多数模型供应商有 ZDR 协议，少数模型与 BYOK 例外。单看供应商承诺不代表 Cloud Agent 不留存：[Cloud Agent](https://docs.grok.com/build/agents-window/cloud-agent/security-network) 会话状态（含提示词、响应、工具调用）默认无限期保留，Enterprise 可设 90 天；环境快照闲置 30 天后删除 |
 | **Windsurf / Codeium（Devin Desktop）** | 🟡 | 付费 vs 免费 | 默认可能训练；付费版关闭训练后对模型商启用 ZDR，Teams 仅管理员；Enterprise 未经书面同意不训练；Free 无退出通道；DPA 写明终止后 30 天内删除；windsurf.com/privacy 已 404，法律页迁至 Cognition / docs.devin.ai |
 | **JetBrains AI** | 🟡 | AI Enterprise | 条款称不用输入 / 输出训练；官方服务商页（2026-09-29 更新）列 OpenAI、Google、AWS、Anthropic、SpaceXAI；AI Enterprise 由单一供应商供电；未使用 ZDR 术语；详细数据 opt-in 且 ≤ 30 天 |
