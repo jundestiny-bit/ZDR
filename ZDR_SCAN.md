@@ -17,6 +17,7 @@
 <details>
 <summary><b>🕒 查看版本变更日志（Changelog）</b></summary>
 
+- **2026-12-07（`v1.6` 补记）**：补充 Kimi Hosted Agents 的记忆历史与删除边界，以及 Nebius ZDR 下的 Serverless / 专用端点缓存差异。
 - **2026-12-07（`v1.6` 补记）**：新增 SubQ 直连 API 的会话与文件留存边界；补充 GitHub Copilot 的 Gemini 缓存留存。
 - **2026-12-06（`v1.6` 补记）**：补充阿里百炼国内个人 / 团队套餐的数据使用边界，以及 GitHub Copilot Actions 与云沙箱的会话留存 / 可见性差异。
 - **2026-12-06（`v1.6` 补记）**：补充 Gemini Developer API 的 Gemini 4 隐式缓存落盘及 ZDR 例外，更新 OpenCode 第三方登录和托管邮件留存边界。
@@ -88,7 +89,7 @@
 | **SubQ（Subquadratic）** | ✅ 需申请 | 直连 API / 获批组织，文件单独管理 | [官方留存文档](https://docs.subq.ai/using-the-api/data-retention/)：默认 Chat Completions / Decisions 的输入输出在 **60 天内**删除；已保存的 Responses 回合无自动过期，可删除所属会话；Files API 上传无自动过期，可手动删除。Chat Completions 内联 `file_data` 的 PDF / Word 无自动过期，**无法经 API 删除**。组织开启 ZDR 后 Responses 无状态、Conversations 不可用、拒绝内联 PDF / Word；如果另行上传 Files API 并引用 `file_id`，文件仍按独立生命周期管理。以上仅指直连，不外推至 OpenCode / 其他网关 |
 | **DeepSeek 开放平台 API** | 🟡 / ❓ | 中国境内开放平台；按业务数据 / 个人信息区分 | [开放平台隐私政策](https://cdn.deepseek.com/policies/zh-CN/deepseek-open-platform-privacy-policy.html) 适用于境内开放平台 API（不含另有政策的 Chat / Harness）；特定客户业务数据经加密及去标识化后可能用于模型训练，除非另有书面约定。政策未核实日志至少保留 6 个月、DPA 状态或 ZDR 能力；这些项目均待单独核实。**高风险：避免提交受限数据，先确认合同与控制项** |
 | **智谱 Z.ai / bigmodel.cn** | 🟢 / 🟡 | 企业 API vs 国内平台 | Z.ai API DPA：客户及最终用户输入 / 生成内容实时处理、不存储于服务器（🟢）；bigmodel.cn：未经单独同意原则上不用于训练 / 优化，最短必要留存，但无 ZDR（🟡）；Batch / Files 与合规日志另行排除 |
-| **Moonshot Kimi** | 🟡 | 企业申请 | 官方 ZDR 文档：响应返回后即时清除请求与响应内容；企业数据不用于训练；排除 Batch API、文件上传（图 / 文 / 视频）、Hosted Agents、运营 / 安全 / 账单日志、第三方模型连接器；无固定留存天数；Kimi Code 消费端无 |
+| **Moonshot Kimi** | 🟡 | 企业申请 | 官方 ZDR 文档：响应返回后即时清除请求与响应内容；企业数据不用于训练；排除 Batch API、文件上传（图 / 文 / 视频）、Hosted Agents、运营 / 安全 / 账单日志、第三方模型连接器；无固定留存天数；Kimi Code 消费端无<br>**Hosted Agents 另计**：[记忆指南](https://platform.kimi.com/docs/hosted-agents/memory)：删除记忆文件只移除当前条目，旧版本仍可读；Redact 仅清除历史版本正文，保留元数据。删除已归档且未绑定会话的记忆库才移除全部文件与版本历史；Dreams 运行记录仍保留。[会话归档](https://platform.kimi.com/docs/hosted-agents/session-operations)后仍能查看事件及下载文件，需另行删除会话。 |
 | **MiniMax（含海螺 Hailuo）** | 🟡 | 国际站 B2B，申请制 | 2026-11-24 官方公告：B2B 客户可申请 ZDR，日志管道写入前剔除请求 / 响应体及内容类调试字段；仍保留计量 / 账单 / 运维记录；API 数据存美国；此前 URL 安全抓取事件已确认并整改 |
 | **阿里百炼 / Model Studio（Qwen 通义）** | 🟡 | 国际站 API 企业；按模型 / 功能 | [当前官方政策](https://www.alibabacloud.com/help/en/model-studio/data-retention-policy.md)：默认推理 prompt / response 最长 30 天（法律 / 安全例外）；企业可对受支持模型启用 workspace 级 ZDR，内容仅在单次推理所需的加密缓存窗口暂存。文件、图像等有状态功能用户未删除时可保留，或在 48 小时内删除。适用区域、模型及其他功能例外以政策 / 控制台为准；本次无法证实旧文所称政策更新日期及所有排除功能<br>**国内订阅另计**：[服务协议 §5.2.2](https://terms.alicdn.com/legal-agreement/terms/common_platform_service/20230728213935489/20230728213935489.html)明确授权阿里云及关联方存储并使用 Token Plan 个人版、Coding Plan 的模型输入 / 输出，用于服务改进与模型优化；停用只终止后续授权，不涵盖已授权数据。[Token Plan 团队版](https://help.aliyun.com/zh/model-studio/token-plan-permissions-and-usage)承诺不使用对话训练模型，但该条款未承诺 ZDR 或固定留存期限。 |
 | **火山方舟 / 字节 ByteDance（豆包、Seedance）** | 🟡 | 国内站，企业 / 个人 | 无 ZDR 术语、无公开留存期；「会话无痕」称明文仅在安全沙箱内存；但隐式上下文缓存默认启用且不可关闭，显式缓存 `expire_at` 上限 7 天；方舟推理口径不覆盖 Seedance 生成资产与云端素材库 |
@@ -128,7 +129,7 @@
 | **Wafer** | 🟢 默认且不可关 | Serverless | Serverless 请求默认 ZDR，无需 header、无开关可关闭；推理边缘不写 request / response body 到日志或数据库；prompt prefix 仅留在内存缓存；元数据（模型、token、成本、延迟、状态、账户、IP）保留约 13 个月、计费 7 年；仅转发已批准后端；Vercel Audited ZDR 已启动审计的合作方，报告发布前不等于已进入审计档 |
 | **DeepInfra** | 🟢 / 🟡 | 标准同步 API | 标准同步输入仅内存、完成即删，输出发送后删除；批量可能加密落盘短期保存；图像输出短期留存；Google / Anthropic 等第三方模型适用其上游政策；不训练 |
 | **Novita AI** | 🟡 | 托管模型 | 托管模型默认 ZDR、不留存 API IO，元数据 6 个月；第三方 Model Provider 不覆盖；2026-05-28–11-11 曾将 MiniMax 请求误路由至官方 API，内容可能被第三方留存 |
-| **Nebius Token Factory** | ✅ 组织级 | 企业 | 账户设置开启 ZDR，覆盖组织内支持的 chat-completion 端点；请求 / 响应内容处理后不保留；请求元数据与可观测数据不在 ZDR；删除不保证清除已有备份副本；DPA 2026-11-18；区域固定 |
+| **Nebius Token Factory** | ✅ 组织级 | 企业 | 账户设置开启 ZDR，覆盖组织内支持的 chat-completion 端点；请求 / 响应内容处理后不保留；请求元数据与可观测数据不在 ZDR；删除不保证清除已有备份副本；DPA 2026-11-18；区域固定<br>**[前缀缓存](https://docs.tokenfactory.nebius.com/cached-tokens.md#data-privacy-and-cache-scope)**：ZDR 不关闭临时计算状态缓存；不保存提示词或响应原文，缓存无承诺 TTL。Serverless 同模型跨组织 / 项目 / Key 共享（含 OpenRouter 流量），专用端点按客户隔离；计费仍保留请求级 token 数及缓存命中占比。 |
 | **Hyperbolic** | 🟢 | Serverless | 默认零留存、不训练；输入任务后即丢弃；例外：用户点赞 / 点踩的对话会作为反馈保留 |
 | **Parasail** | 🟢 | Serverless / Dedicated | 不存储 / 不记录 Input，仅为生成 / 交付 Output 短暂保留；Batch 输入直接落盘、输出一般 30 天；元数据保留；法律保全例外 |
 | **fal.ai** | 🟡 需销售 | Model APIs | 非默认；请求载荷默认保留 90 天；可用 `X-Fal-Store-IO: 0` 或账户级关闭，覆盖范围需销售确认；CDN 文件独立生命周期；日志 30 天 |
