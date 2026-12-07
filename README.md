@@ -1,6 +1,6 @@
 # 🚨 AI 服务定价、订阅与 ZDR（零数据留存）合规预警库
 
-![Last Updated](https://img.shields.io/badge/最后更新-2026--12--05-blue)
+![Last Updated](https://img.shields.io/badge/最后更新-2026--12--07-blue)
 ![Update Cadence](https://img.shields.io/badge/更新周期-定期复核-brightgreen)
 ![ZDR Risks and Notices](https://img.shields.io/badge/风险与提示-12%20条-red)
 ![PRs Welcome](https://img.shields.io/badge/社区纠错-PR%20%2F%20Issue%20Welcome-orange)
@@ -8,18 +8,22 @@
 本仓库持续追踪主流 AI 模型厂商、Coding 订阅计划、推理云及第三方中转站的 **ZDR（零数据留存）合规状态**、**真实定价**与**促销避坑信息**，旨在为开发者与团队提供快速排雷参考。
 
 > [!CAUTION]
-> **本期重点复核与增补（2026-12-03；v1.5–v1.6）**
+> **本期重点复核与增补（2026-12-07；v1.6 补记）**
 > - **核心铁律**：「不用于训练」≠「零数据留存（ZDR）」，消费级/免费版套餐普遍不在 ZDR 保护范围内。
 > - **极高风险**：**FreeBuff**（2026-12-26 起，特定模型 / 功能的数据可用于训练并可能转授或出售；不代表所有功能默认训练）、**DeepSeek 开放平台 API**（特定业务数据经加密与去标识化后可能用于模型训练；现行政策未证实「日志 ≥ 6 个月」或「无 DPA」）。
 > - **高风险 / 链路隐患**：**MiniMax**（ZDR 仅 B2B 申请，计量 / 账单 / 运维日志仍保留）、**Swarms Cloud**（全档默认可能训练）、**Kling AI**（API 无 ZDR，消费端训练条款需核查）。
 > - **本次核对**：OpenRouter 2026-11-22 公告所列处置量为下架 3 家 provider、移除 125 个端点的 ZDR 资格；这是公告时点的数量，不据此推断当前名单。Vercel Audited ZDR 合作方报告截至本次复核仍预计 12-08 发布，未据此标记为已审计。其余条目未在本次全量复核，不应理解为状态已确认无变化。
-> - **增补核对**：新增 Google Cloud OpenAI 旗舰模型项目级 ZDR、Bedrock 推理与 Claude Managed Agents 会话留存边界，以及 Fortytwo 付费 / 免费端点对照；具体范围与来源见扫描表。本次仍为定向复核，未复核条目不代表状态已确认无变化。
+> - **增补核对**：最新补记覆盖 LLM Gateway 托管版 Responses / Batch、Kimi Hosted Agents、Nebius 缓存、SubQ 文件、GitHub Copilot 缓存及 Gemini Developer API 隐式缓存；此前已增补 Google Cloud Deferred、Bedrock、Claude Managed Agents 和 Fortytwo 对照。具体范围与来源见扫描表。
 > - 12 条风险与留存提示及全量扫描表（本次仅复核部分事项，详见范围说明）见 👉 **[ZDR 服务商全量扫描](./ZDR_SCAN.md)**
 
 ---
 
 ## 📌 最近更新（Changelog）
 
+- **2026-12-07（`v1.6` 补记）**：全网复核 Leonardo Private Mode、Kimi 文件排除范围、Rev AI 现行安全页、LLM Gateway 标记内容例外与 Nebius 缓存边界。
+- **2026-12-07（`v1.6` 补记）**：新增 LLM Gateway 托管版的 Responses、Batch 与企业 ZDR 留存边界。
+- **2026-12-07（`v1.6` 补记）**：补充 Kimi Hosted Agents 的记忆历史与删除边界，以及 Nebius ZDR 下的 Serverless / 专用端点缓存差异。
+- **2026-12-07（`v1.6` 补记）**：新增 SubQ 直连 API 的会话与文件留存边界；补充 GitHub Copilot 的 Gemini 缓存留存。
 - **2026-12-05（`v1.6` 补记）**：补充 Google Cloud Deferred 异步调用的 7 天状态留存与 ZDR 例外。
 - **2026-12-04（`v1.6` 补记）**：补充 OpenDesign 桌面遥测、OpenRouter Batch 与 DigitalOcean Signals 的留存例外。
 - **2026-12-04（`v1.6` 补记）**：补充 Straitly 的 Responses 会话与错误日志例外，以及 OpenScale 账户级 ZDR 的既有记录删除影响。
@@ -42,7 +46,7 @@
 
 | 文档 | 状态 / 复核日期 | 核心内容 | 适用场景 |
 |---|---|---|---|
-| **[ZDR_SCAN.md](./ZDR_SCAN.md)** | `v1.6` · 2026-12-03（含两条 v1.5 并行记录） | ZDR 判定图例、12 条风险与留存提示、全行业服务商分表、采购 6 问 | 合规排雷、安全评估、企业采购 |
+| **[ZDR_SCAN.md](./ZDR_SCAN.md)** | `v1.6` · 2026-12-07（含两条 v1.5 并行记录） | ZDR 判定图例、12 条风险与留存提示、全行业服务商分表、采购 6 问 | 合规排雷、安全评估、企业采购 |
 ---
 
 ## 🧭 按问题快速直达
