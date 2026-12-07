@@ -17,6 +17,7 @@
 <details>
 <summary><b>🕒 查看版本变更日志（Changelog）</b></summary>
 
+- **2026-12-07（`v1.6` 补记）**：新增 LLM Gateway 托管版的 Responses、Batch 与企业 ZDR 留存边界。
 - **2026-12-07（`v1.6` 补记）**：补充 Kimi Hosted Agents 的记忆历史与删除边界，以及 Nebius ZDR 下的 Serverless / 专用端点缓存差异。
 - **2026-12-07（`v1.6` 补记）**：新增 SubQ 直连 API 的会话与文件留存边界；补充 GitHub Copilot 的 Gemini 缓存留存。
 - **2026-12-06（`v1.6` 补记）**：补充阿里百炼国内个人 / 团队套餐的数据使用边界，以及 GitHub Copilot Actions 与云沙箱的会话留存 / 可见性差异。
@@ -138,6 +139,7 @@
 | **Lambda** | ❓ | Inference API | 官方称 Inference API 正在下线并迁移至 NVIDIA GPU 实例；旧 data-privacy 链接失效，未找到现行 ZDR / 零留存条款 |
 | **Lepton / NVIDIA DGX Cloud** | ❓ | — | Lepton 文档跳转 NVIDIA 后 404、主站不可达；DGX Cloud 条款仅约定 POC 结束 90 天内清除（安全日志除外）、退出过渡期后 30 天取回再 90 天内删除；无 ZDR |
 | **Vercel AI Gateway** | ✅ / 🟢 | Gateway ZDR 路由；Audited 档仅限有公开报告的 provider | 网关本身不留请求与响应正文；上游 ZDR 需启用团队策略或逐请求 `zeroDataRetention: true`。团队级 $0.10 / 千次；BYOK 密钥须另标记为 ZDR 合规并启用团队 / 请求级 ZDR，必要时关闭 Vercel 自有密钥回退；无合规路由时应失败。Token Pass 与普通 Key / OIDC 回退的 ZDR 行为按团队配置核验；Claude Fable 等例外。[2026-11-23 公告](https://vercel.com/blog/introducing-audited-zdr-on-ai-gateway)称 Baseten / Modal / Wafer 已启动独立审计，provider 只有在公开报告后才进入 Audited ZDR 档，报告当时预计 2026-12-08 发布；截至本次 2026-12-03 复核，未据此称首发 provider 已完成审计。启用前核对 Gateway 当前 provider 列表和报告状态 |
+| **LLM Gateway（托管版）** | 🟡 | 企业 ZDR；默认仅元数据不等于 ZDR | [留存文档](https://docs.llmgateway.io/features/data-retention)：Metadata Only 不覆盖独立的 Responses 存储；已保存的输入 / 输出项目最多保留 30 天，提前删除响应也不提前清除这些项目。发起时设置 `store: false` 可不保存。Batch 输入 / 输出 / 错误文件保留 30 天或手动删除。企业组织级 ZDR 要求 Responses 使用 `store: false`，停用压缩状态及网关响应缓存，拒绝新 Batch 和上传；密钥级只影响该密钥，不能等同整个组织。儿童安全标记内容仍可能留存，不能将网关政策外推为上游承诺。 |
 | **Cloudflare AI Gateway** | 🟡 | Unified Billing | 仅 Unified Billing + Cloudflare 托管凭据；网关 ZDR 开关或 `cf-aig-zdr: true`；网关日志默认开启；关闭日志后仍记元数据和账单信息，不含正文；另行启用的 Logpush 任务仍可导出加密的请求与响应正文；BYOK 不适用；合作方 ZDR 名单未完整公开 |
 | **Portkey** | 🟡 | 企业 | 仅企业版可自定留存、VPC / 私有化；日志 Dev 3 天 / Pro 30 天 / 企业自定义；无独立公开 ZDR 定义，集成页仅提 ZDR 选项 |
 | **DigitalOcean GenAI** | 🟡 | 托管模型 | 托管 Llama / Mistral / DeepSeek 默认不在 DO 侧存 IO；第三方沿用上游 ZDR；Claude Fable 5 强制 30 天；Files API 明确非 ZDR；Batch 输出文件 29–30 天；[Signals 预览](https://docs.digitalocean.com/products/inference/how-to/use-signals-with-serverless-inference/#how-signals-consent-works-for-serverless-inference)需团队主动启用，一项设置覆盖团队密钥的所有 Serverless Chat Completions 请求，不能按模型或密钥单独开；[追踪记录](https://docs.digitalocean.com/products/inference/details/data-privacy/#digitalocean-signals-public-preview)可能含提示词、回复、工具调用和中间步骤 |
