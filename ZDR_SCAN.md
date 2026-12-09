@@ -277,7 +277,7 @@
 6. **Kimi**：企业可申请 ZDR；Kimi Code 消费端无。
 7. **阿里百炼**：国际站企业 ZDR 按模型 / 功能；国内 Token Plan 个人版及 Coding Plan 授权存储和优化，团队版不训练不等于 ZDR。
 8. **OpenCode**：多数模型 0 天；Grok 4.7 / Claude Haiku 5.5 为 30 天，GPT 6 Luna / GPT 5.6 Luna 的滥用监控日志最多留 30 天；Gemini 4 Argon 55 天；Muse / Iceman Contributor 非 ZDR、涉及训练许可；Beam Contributor 留 30 天，免费以允许训练为条件。另见 [Console 免费模型](https://opencode.ai/docs/console/models/#privacy)中 Muse Ember 1.1 Free 不用于训练、留存 30 天；SubQ Savant 1.4 Free 不用于训练，但上游可留存并审查滥用，未载固定期限；均非 ZDR。见 [Go 逐模型留存表](https://opencode.ai/docs/console/go/#privacy)。 12-09 补充：Go 逐模型留存表与 Console 免费模型页面核对一致；Batch 请求即使在常规请求为零留存的模型上也约保留 30 天；部分免费模型（如 Big Pickle、Tidepool、Seaglass、Iceman Free、Flint 40B Free）免费期内数据可用于改进模型，使用前需逐模型核对 Privacy 页。
-9. **Higgsfield / InVideo / Poe / ElevenLabs / Runway**：企业版通常仅承诺不训练、无 ZDR 术语；标准 / 消费套餐按 7 天、30 天、12 个月等留存，Runway / Higgsfield 标准条款允许训练。
+9. **Higgsfield / InVideo / Poe / ElevenLabs / Runway**：企业版通常仅承诺不训练、无 ZDR 术语；标准 / 消费套餐按 7 天、30 天、12 个月等留存。已核实：Runway 服务条款（2026-10-23 更新）第 4.4 条与 Higgsfield 隐私政策（2026-10-31 更新）第 2.3 条均允许将输入 / 输出用于训练和改进模型。
 10. **Grok Build（原 Cursor，例外）**：可开启 Privacy Mode；模型供应商 ZDR 与云端会话留存是两层。Cloud Agent 会话默认无限期保留，Enterprise 可设 90 天；模型及 BYOK 例外见上表。
 11. **Atlas Cloud**：企业审批后才 ZDR；标准服务仅短暂留存，非全服务默认。
 12. **JetBrains AI**：官方服务商页列 OpenAI、Google、AWS、Anthropic、SpaceXAI，AI Enterprise 由单一供应商供电；条款仅承诺不训练，未使用 ZDR 术语。
