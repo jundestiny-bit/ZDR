@@ -18,7 +18,7 @@
 <summary><b>🕒 查看版本变更日志（Changelog）</b></summary>
 
 - **2026-12-09（`v1.6` 补记）**：补充 Google Cloud 托管 Claude 的分模型留存、OpenCode Console 免费模型与 Batch 留存，并复核 Modal 独立审计与 Vercel 审计档的区别。
-- **2026-12-09（`v1.6` 补记 · 第四节续）**：第四节补充核对：lmuai、OpenStarry、CodingPass、OpenKodo 所引页面与文档基本一致；PrimeRouter、OpenDesign 本次无法核实，待复核；CometAPI 不存储声明来自首页 FAQ。其余条目未复核。
+- **2026-12-09（`v1.6` 补记 · 第四节续）**：第四节补充核对：lmuai、OpenStarry、CodingPass、OpenKodo 的留存期限已补入表格（依据为各官方页面）；PrimeRouter、OpenDesign 本次无法核实，待复核；CometAPI 不存储声明来自首页 FAQ。其余条目未复核。
 - **2026-12-09（`v1.6` 补记 · 第六节）**：抽核 AssemblyAI、Rev AI、ElevenLabs、HeyGen、Black Forest Labs 官方页面，与表中范围限定一致；Deepgram、Runway、Kling 官方页面本次无法读取，维持待复核。其余条目未复核。
 - **2026-12-09（`v1.6` 补记 · 第五节）**：Amp 的 🟢 标注为“符合条件模型”，其余走最低留存（MDR）；Devin 官方安全页本次无法读取，待复核。其余条目未复核。
 - **2026-12-09（`v1.6` 补记 · 第四节）**：补充 OpenRouter 的 CSAM 扫描与 Google Safety Retention 90 天留存说明；Poe 本次无法核实，待复核。
@@ -170,7 +170,7 @@
 | **OpenScale** | ✅ 自助 | 账户 / 单次 Responses | [数据留存文档](https://openscale.so/docs/data-retention)：Chat Completions / Anthropic Messages 默认不存请求与响应体；Responses 默认保存 **30 天**，Conversations 保存至删除。单次无状态 Responses 可用 `store: false`，不影响旧记录。**开启账户级 ZDR 会删除已保存的 Responses 和 Conversations**，并禁用有状态引用、后台模式和 Batch；计费与支持所需的请求元数据保留 30 天 |
 | **Poe** | 🟡 | 消费端 | 隐私中心两档隐私盾（全盾 / 半盾）；无公开企业 ZDR；上游自定保留（如 OpenAI / Anthropic 30 天）；删聊天即删，但 Memory 摘要可能残留；无 ZDR 术语<br>12-09 复核：官方隐私页本次不可抓取，上述说明无法核实，待复核 |
 | **AiHubMix** | ❓ | — | 未检索到该站官方 ZDR / 留存政策；仅见通用 ZDR 科普；按「未知」处理 |
-| **lmuai 灵眸AI** | 🟡 | 全站 | 请求体 / 响应不持久化、转发后内存释放；调用元数据 90 天、错误日志（可含截断请求片段）90 天；账号注销后 30 天；企业档可开启审计日志留存请求 / 响应；无 ZDR 术语 |
+| **lmuai 灵眸AI** | 🟡 | 全站 | 请求体 / 响应不持久化、转发后内存释放；调用元数据 90 天、错误日志（可含截断请求片段）90 天；账号注销后 30 天；企业档可开启审计日志留存请求 / 响应；无 ZDR 术语<br>12-09 补充：调用元数据与错误日志各 90 天（错误日志可含截断请求片段）；账户数据仅存中国境内 |
 | **PrimeRouter** | 🟡 | 全站 | 默认不存 prompt / 回复，除非用户或管理员显式开日志；元数据默认 90 天清理、计费 ≥ 5 年、安全审计 1 年；删号后 30 天宽限；无 ZDR 术语；v1.2 的 TEE / 加密会话说法未在现行政策中找到<br>12-09 复核：官方隐私页本次返回空内容，无法核实，待复核 |
 | **SCNet 国家超算互联网** | ❌ / ❓ | 全部 | 用户协议第 4 条仅指向《隐私政策声明》，该声明页多次 404、无法引用；无零留存承诺；FAQ 称停用账号存储仍在、删户才删环境；按无 ZDR 处理 |
 | **PoYo** | ❌ | 全部 | 收集 Content Data（prompt / 图 / 视频 / 音乐 / chat）与 API Usage Data（key、请求日志、生成历史），为改进服务与支持保留；无固定天数；删除须邮件 support；无 ZDR |
@@ -183,18 +183,18 @@
 | **302.AI** | 🟡 | 部分产品 | 政策仅在 `price.302.ai` 子域可取（2022-09-22），保留期「按需 / 法律 / 争议」无天数、无 ZDR；FAQ 称机器人信息存本地、服务端不留存；Studio 对话仅存本地浏览器、有无痕模式 |
 | **GlobalGPT** | ❌ | 全部 | 2026-11-25 生效：收集 User Content / 设备 / 日志，按「合理必要」保留无固定期；删号不自动清除，需邮件申请，备份可能残留；仅 Business 套餐承诺不训练；无 ZDR |
 | **DMXAPI** | 🟡 | 全站 | 2025-07-14 版：不收集 / 不保存 / 不记录 / 不出售用户与 AI 交流内容，不写入服务器或数据库；自动收 IP / 浏览器 / 时间 / OS（无期限）；用户协议保留法定留存义务；无 ZDR 术语 |
-| **CodingPass** | 🟡 | 网关 | [隐私政策](https://codingpass.ai/privacy)（2026-12-08 版）及[服务条款 §13](https://codingpass.ai/terms)：常规不保存提示词、代码 / 文件、输出、工具调用及结果；安全 / 滥用调查或账单争议可临时记录、审阅相关请求，结案删除，未公布固定上限。用量元数据 13 个月；删号 30 天后清除账户资料，发票与税务记录依法保留；上游按各自 API 条款处理，不视为端到端 ZDR |
+| **CodingPass** | 🟡 | 网关 | [隐私政策](https://codingpass.ai/privacy)（2026-12-08 版）及[服务条款 §13](https://codingpass.ai/terms)：常规不保存提示词、代码 / 文件、输出、工具调用及结果；安全 / 滥用调查或账单争议可临时记录、审阅相关请求，结案删除，未公布固定上限。用量元数据 13 个月；删号 30 天后清除账户资料，发票与税务记录依法保留；上游按各自 API 条款处理，不视为端到端 ZDR<br>12-09 补充：隐私政策称请求内容常规不落盘，仅在安全 / 滥用调查或计费争议时临时保留；使用元数据保留 13 个月 |
 | **CommandCode** | ✅ 自助 | 全部套餐 | `CMD_ZDR=1` 或 `x-cmd-zdr: 1`；仅路由至有 ZDR + 不训练协议的上游，无则返回 422 `cmd_zdr_no_providers`、失败不降级；BYOK 需 `"zdr": true` 自担保；默认非 ZDR 时内容留 30 天；Claude Fable 5 / 5.1 永不支持 |
 | **Atlas Cloud** | 🟡 / ✅ | 企业审批 | 标准服务 Customer Content 临时留 ≤ 7 天；Enterprise ZDR 仅限合格企业客户 / 获批模型 / 专属环境，按单独 Addendum；运营元数据可留；不用客户内容训练自有模型；非 HIPAA |
 | **Charm Hyper** | ✅ 自助 | 套餐 / 额度级 | 官方套餐页：Personal 五档明确「not ZDR」；Team 各档与预付 Hypercredits（含自动充值）「always ZDR」；PAYG 含 ZDR 不限速；Enterprise 另有数据驻留 / 专属实例 / 请求日志；ZDR 套餐不存 prompt，账户数据删后 30 天 |
-| **OpenKodo** | 🟡 | 网关 / 指定上游 | [官方留存表](https://openkodo.dev/docs/privacy)：网关计量后丢弃提示词与回复、不训练；上游 DeepSeek V4.1 Flash 1017 / Eco、V4 Pro 0813、GLM-5.3 / Flash / FlashX、Hunyuan 4 / 4 Flash、MiniMax M4 为 0 天；Claude Haiku 5.5 / 旗舰 Claude 的安全审查请求、旗舰 GPT 滥用日志可留至 30 天。生成媒体由上游保存，期限未公布。[隐私政策](https://openkodo.dev/legal/privacy)：删号后账户资料留 90 天、用量元数据最长 24 个月，账单依法可留 7 年；不可将网关声明外推至所有上游 |
+| **OpenKodo** | 🟡 | 网关 / 指定上游 | [官方留存表](https://openkodo.dev/docs/privacy)：网关计量后丢弃提示词与回复、不训练；上游 DeepSeek V4.1 Flash 1017 / Eco、V4 Pro 0813、GLM-5.3 / Flash / FlashX、Hunyuan 4 / 4 Flash、MiniMax M4 为 0 天；Claude Haiku 5.5 / 旗舰 Claude 的安全审查请求、旗舰 GPT 滥用日志可留至 30 天。生成媒体由上游保存，期限未公布。[隐私政策](https://openkodo.dev/legal/privacy)：删号后账户资料留 90 天、用量元数据最长 24 个月，账单依法可留 7 年；不可将网关声明外推至所有上游<br>12-09 补充：官方表显示上游 DeepSeek V4.1 Flash 1017 / Eco、V4 Pro 0813、GLM-5.3 系列、Hunyuan 4 系列、MiniMax M4 为 0 天，Claude 系列与 GPT 系列为 30 天（安全 / 滥用监控） |
 | **OpenDesign** | 🟡 | Go 网关、Cloud 与本地 / BYOK 分开 | [Go 目录 FAQ](https://go.open-design.ai/models/) 将网关称为 ZDR，承诺不留提示词、输出或媒体内容，仍记录账户、模型、用量及账单元数据；[Cloud 隐私政策](https://open-design.ai/privacy/)说明 hosted Cloud 请求内容会转交上游并按适用条款处理，Cloud 分析事件通常保留 90 天，未核实逐路由端到端 ZDR；本地 / BYOK 的推理请求直连所选模型商，仍受模型商条款约束；[桌面 v0.27.3 隐私说明](https://github.com/nexu-io/open-design/blob/open-design-v0.27.3/PRIVACY.md)注明：同时开启匿名指标和对话与工具内容共享时，经截断与脱敏的提示词、回复及工具输入输出可能经遥测中继发往 Langfuse；BYOK 密钥不属于遥测字段，Cloud 的 90 天不能套用于桌面遥测<br>12-09 复核：Go 目录页未见“ZDR”措辞，网关 ZDR 称谓本次未能核实，待复核 |
 | **FreeBuff** | ❌ / ❓ | 2026-12-26 起的部分模型 / 功能 | [隐私政策](https://freebuff.com/privacy-policy)标明生效日期为 2026-12-26；仅部分模型 / 功能收集 Prompt、项目代码与 agent traces 用于训练，相关数据可能转授 / 出售；留存按合理必要，去标识化、并入模型或交第三方后的数据可能无法撤回。未证实全产品默认训练，也未确认通用 ZDR / 企业例外范围 |
 | **DeepAI** | ❌ | 全部 | 收集 User Content 并用于训练模型，且可向第三方出售 Identifiers 与 User Content；可在 Your Privacy Choices 退出训练；留存「必要 + 法律 + 商业目的」无天数；无 ZDR；v1.2「删号后 7 天删除」未在现行政策中找到 |
 | **Swarms Cloud** | ❌ | 默认非 ZDR | 官方隐私政策（2026-11-30 版）：全档默认将 Agent 交互 / Completions 用于训练 / 微调 / 评测并可能转授；「No Data Tracking」或邮件退出仅影响新数据；有 `persistent_memory=False` / 本地选项 |
 | **OpenCode** | 🟡 | 按模型 / 托管 agent 例外 | [隐私政策（2026-12-01）](https://opencode.ai/legal/privacy-policy)：在 OpenCode App 用第三方账号登录时，令牌存本机，提示词 / 代码 / 文件从设备直发模型供应商，不经 Anomaly 服务器；其中 **Google AI 订阅登录**按 Gemini API 的未付费服务处理，内容可能用于产品改进及人工审核，不等同付费 API 或 OpenCode Go。托管 Agent 会话 / 沙箱末活 30 天；邮件正文 90 天或更早随断开 / 删除工作区清除，发件人、收件人、主题、最多 200 字符预览及草稿 / 回复 / 备注在审核队列存至断开或删除工作区。Connected Services 日志 ≤ 30 天；Go 控制台 workspace privacy 可阻止训练型端点；逐模型留存见 §五；[Console Batch](https://opencode.ai/docs/console/api/batches#data-retention) 不存批次请求和结果正文，上游 Anthropic 留 29 天，OpenAI / xAI / Gemini 约 30 天；删除已结束批次可提前清除上游副本，xAI 除外（留到到期）。合规义务工作区不能使用，非 ZDR |
 | **xKiro** | 🟡 | 全球；xKCode | 官方隐私政策（2026-11-28）：正常运营不存聊天内容，但保留请求元数据 / IP / UA；失败请求副本 12 小时后删；图像 prompt / 上传图 / 生成图会存储且公开链接不自动删；无 ZDR |
-| **OpenStarry** | 🟡 | 全球；API 中转 | 官方协议：请求内容不持久化、转发后不留存、不用于训练；账号注销后 90 天删除；计费流水留 5 年；上游服务商可能留存；正文未用 ZDR 术语 |
+| **OpenStarry** | 🟡 | 全球；API 中转 | 官方协议：请求内容不持久化、转发后不留存、不用于训练；账号注销后 90 天删除；计费流水留 5 年；上游服务商可能留存；正文未用 ZDR 术语<br>12-09 补充：API 元数据保留 30 天、计费流水 5 年、注销后账号数据 90 天；上游服务商可能留存 |
 
 ---
 
