@@ -18,6 +18,7 @@
 <summary><b>🕒 查看版本变更日志（Changelog）</b></summary>
 
 - **2026-12-09（`v1.6` 补记）**：补充 Google Cloud 托管 Claude 的分模型留存、OpenCode Console 免费模型与 Batch 留存，并复核 Modal 独立审计与 Vercel 审计档的区别。
+- **2026-12-09（`v1.6` 补记 · 核实）**：第三节部分官方链接复核：Groq、RunPod 所引页面不支持表中结论，Cerebras、DeepInfra、DigitalOcean、Cloudflare 页面本次无法读取，均改为待复核；Fireworks、Baseten、Replicate、Nebius 与文档一致。其余条目未复核。
 - **2026-12-09（`v1.6` 补记 · 修正）**：修正阿里百炼政策日期与 ZDR 范围、DeepSeek 训练表述，并将 Google 隐式缓存“最多 12 小时”标为待复核；其余条目沿用远端版本。
 - **2026-12-08（`v1.6` 补记）**：核实 CodingPass 网关调查留存例外、OpenKodo 分路由上游留存及 Cloudflare AI Gateway 新建网关多上游路由默认值。
 - **2026-12-07（`v1.6` 补记）**：全网复核 Leonardo Private Mode、Kimi 文件排除范围、Rev AI 现行安全页、LLM Gateway 标记内容例外与 Nebius 缓存边界。
@@ -107,7 +108,7 @@
 | **七牛云** | ❌ | 全部 | 无 ZDR；用户协议 §4.8：AI 类服务留存期以官网届时公布的 AI 数据政策为准，未公布则不适用 30 天保留期、服务终止即删除；系统日志 / 账单等运营数据可用于改进服务 |
 | **Together AI** | 🟢 / 🟡 | 组织级 | [ZDR 文档](https://docs.together.ai/docs/zero-data-retention)：新组织默认关闭 prompt storage（即启用 ZDR）；既有组织应在 Organization Settings 核实并关闭 prompt storage。ZDR 下 passthrough 不可用；fine-tune / batch 上传文件保留至删除，用量元数据仍保留，启用 ZDR 不会自动删除此前存储的数据。[2026-06/07 事件公告](https://www.together.ai/blog/security-event-prompt-leakage-for-requests-in-june-and-july-of-2026) 称未授权者下载了部分经授权用于测试的 prompt 样本，受影响样本和客户范围仍在调查；不应概括为所有客户请求泄露 |
 | **Fireworks AI** | 🟢 / ✅ | 企业 | 开源模型默认不存 prompt / 生成；Enterprise 可联系开通[账户级 ZDR 策略](https://docs.fireworks.ai/accounts/zero-data-retention#what-it-controls)，Inference 与 Training 可分别强制；推理强制后拒绝默认 `store: true`、`background: true` 和 Batch，普通 `store: false` 可用。不清理既存数据；未启用时 Responses `store: true` 默认最长 30 天。Nexus 全档 ZDR；元数据、法定或防滥用留存例外仍适用；2026-11 Notion AI 事件见 §一 |
-| **Groq** | ✅ 自助 | 免费 + 付费 | 默认不保留推理数据；Batch 30 天、微调至删除、可靠性 / 滥用日志最多 30 天；所有客户可在 Data Controls 自助开 ZDR，开启后不保留上述日志；用量元数据仍保留；美国存储 |
+| **Groq** | ✅ 自助 | 免费 + 付费 | 默认不保留推理数据；Batch 30 天、微调至删除、可靠性 / 滥用日志最多 30 天；所有客户可在 Data Controls 自助开 ZDR，开启后不保留上述日志；用量元数据仍保留；美国存储<br>12-09 复核：所引官方链接为网站隐私政策，明确不适用于 GroqCloud 等云服务的客户数据（由 DPA 管辖），本次未能证实上表所述 Data Controls 留存结论 |
 | **Hugging Face** | 🟡 / ❓ | 平台 / 路由层 | 隐私政策（2023-03-28）仅按必要 / 法律 / 安全保留，无 ZDR 或固定天数；Inference / router 下游 provider 各自政策；debug 日志 30 天；数据主要存美国 |
 | **Ollama Cloud** | 🟢 | 云模型 | 官方定价页（2026-08-31）：所有云请求在美 / 欧专用算力运行，零数据留存、不记录 prompt、不训练；Free / Pro / Max / Team 均适用；本地模型不外发 |
 | **美团 CatPaw（妙手）** | 🟡 | 国内 Web / IDE / App | 官方隐私政策（2026-09-04 生效）：按目的必要期留存，网络日志 ≥ 6 个月；收集清单列输入 / 输出用于「模型训练和服务优化」，仅智能代码服务承诺不存储代码 / 不训练；无 ZDR |
@@ -126,27 +127,27 @@
 
 | 服务商 | ZDR 标注 | 适用面 | 备注 / 风险 |
 | :--- | :---: | :--- | :--- |
-| **Cerebras** | 🟢 官方默认 | API | 同步推理不保留 prompt / completion；Batch 结果完成后保留 7 天自动删除；prompt cache 仅内存（约 5–60 分钟）；只留账号 / 计费 / 用量；美国基础设施 |
+| **Cerebras** | 🟢 官方默认 | API | 同步推理不保留 prompt / completion；Batch 结果完成后保留 7 天自动删除；prompt cache 仅内存（约 5–60 分钟）；只留账号 / 计费 / 用量；美国基础设施<br>12-09 复核：所引 FAQ 页本次返回空内容，无法核实，待复核 |
 | **Fortytwo** | 🟢 / ❌ | 付费 API / 免费模型分别判定 | [DeepSeek V4.1 Flash 1017](https://docs.fortytwo.network/docs/models#free-models) 付费 ID `deepseek/deepseek-v4.1-flash-1017` 默认内容 ZDR、不训练；提示词缓存仅内存，复用后最多 15 分钟；显式同意贡献、依法留存和被标记的严重违规例外（通常最多 30 天，特定调查或法定义务可延长）。直连 `deepseek/deepseek-v4.1-flash-1017:free` 无论贡献开关均收集提示词及输出，可用于训练；关联账户最长 2 年，之后删除或去标识化，后者无期限。经第三方路由仅在双方约定且路由商事前披露时收集。见 [Fortytwo 数据处理](https://docs.fortytwo.network/docs/data-handling) |
 | **SambaNova** | 🟡 | 云 / 专属 / 本地 | 营销称 ZDR，但 DPA 明确 prompt / 输入 / 补全为生成响应瞬态处理，仍为安全 / 反欺诈 / 滥用监控留存 ≤ 30 天；终止后备份删除 ≤ 90 天；支持气隙部署；SOC2 / ISO27001 |
 | **Baseten** | 🟢 默认 | Model APIs / 同步 Dedicated | 官方 Security Practices：实时推理不记录 / 存储输入输出；异步推理输入临时排队最多 72 小时，处理后删除，输出不存储；元数据另存；不训练客户数据；可拒绝第三方 / 政府调取内容 |
 | **Modal** | 🟡 / 🟢 已审计范围 | Model APIs（独立审计）；其他 Modal 服务另核 | [Modal 自身的审计说明](https://modal.com/zdr)（2026-11-30）称 Doyensec 独立审计范围为 Model APIs，[Doyensec 摘要](https://modal-cdn.com/zdr/Doyensec_Modal_ZDR_SAS_Q42026.pdf) 可公开下载，完整报告须申请；受审生产环境中提示词与路由缓存仅驻留内存；逐请求显式开启 mirroring 时请求 / 响应正文可能另行持久化，Shared Endpoints 不支持该功能。此项不等同于进入 Vercel Audited ZDR；截至 2026-12-09，[Vercel Modal 目录](https://vercel.com/ai-gateway/models/providers/modal) 标注自报 ZDR。不能外推至 Servers、Endpoints、Functions、日志平台或所有 Modal 服务；其他产品留存期须按各自官方文档核实 |
 | **Wafer** | 🟢 默认且不可关 | Serverless | Serverless 请求默认 ZDR，无需 header、无开关可关闭；推理边缘不写 request / response body 到日志或数据库；prompt prefix 仅留在内存缓存；元数据（模型、token、成本、延迟、状态、账户、IP）保留约 13 个月、计费 7 年；仅转发已批准后端；Vercel Audited ZDR 已启动审计的合作方，报告发布前不等于已进入审计档 |
-| **DeepInfra** | 🟢 / 🟡 | 标准同步 API | 标准同步输入仅内存、完成即删，输出发送后删除；批量可能加密落盘短期保存；图像输出短期留存；Google / Anthropic 等第三方模型适用其上游政策；不训练 |
+| **DeepInfra** | 🟢 / 🟡 | 标准同步 API | 标准同步输入仅内存、完成即删，输出发送后删除；批量可能加密落盘短期保存；图像输出短期留存；Google / Anthropic 等第三方模型适用其上游政策；不训练<br>12-09 复核：所引隐私页本次返回空内容，无法核实，待复核 |
 | **Novita AI** | 🟡 | 托管模型 | 托管模型默认 ZDR、不留存 API IO，元数据 6 个月；第三方 Model Provider 不覆盖；2026-05-28–11-11 曾将 MiniMax 请求误路由至官方 API，内容可能被第三方留存 |
 | **Nebius Token Factory** | ✅ 组织级 | 企业 | 账户设置开启 ZDR，覆盖组织内支持的 chat-completion 端点；请求 / 响应内容处理后不保留；请求元数据与可观测数据不在 ZDR；删除不保证清除已有备份副本；DPA 2026-11-18；区域固定<br>**[前缀缓存](https://docs.tokenfactory.nebius.com/cached-tokens.md#data-privacy-and-cache-scope)**：ZDR 不关闭临时计算状态缓存；不保存提示词或响应原文，缓存无承诺 TTL。Serverless 同模型跨组织 / 项目 / Key 共享（含 OpenRouter 流量），专用端点按客户隔离；计费仍保留请求级 token 数及缓存命中占比。 |
 | **Hyperbolic** | 🟢 | Serverless | 默认零留存、不训练；输入任务后即丢弃；例外：用户点赞 / 点踩的对话会作为反馈保留 |
 | **Parasail** | 🟢 | Serverless / Dedicated | 不存储 / 不记录 Input，仅为生成 / 交付 Output 短暂保留；Batch 输入直接落盘、输出一般 30 天；元数据保留；法律保全例外 |
 | **fal.ai** | 🟡 需销售 | Model APIs | 非默认；请求载荷默认保留 90 天；可用 `X-Fal-Store-IO: 0` 或账户级关闭，覆盖范围需销售确认；CDN 文件独立生命周期；日志 30 天 |
-| **RunPod** | ❌ / 🟡 | GPU 云 | 无正式 ZDR 条款；容器盘临时、卷终止删除；ToS 禁止主机查看 Pod 数据；SOC2 / HIPAA / ISO27001；DPA 仅约定请求时删除 / 返还 |
+| **RunPod** | ❌ / 🟡 | GPU 云 | 无正式 ZDR 条款；容器盘临时、卷终止删除；ToS 禁止主机查看 Pod 数据；SOC2 / HIPAA / ISO27001；DPA 仅约定请求时删除 / 返还<br>12-09 复核：所引链接为 2025-08-07 网站隐私政策，不涉及 GPU 推理数据留存；无官方 ZDR 条款可证实，本条维持待复核 |
 | **Replicate** | 🟡 | API | 官方文档：API 创建的预测默认 1 小时后删除输入参数、输出值、输出文件与日志，不是 ZDR；Web UI 创建的预测无限期保留，可在面板手动删除 |
 | **Lambda** | ❓ | Inference API | 官方称 Inference API 正在下线并迁移至 NVIDIA GPU 实例；旧 data-privacy 链接失效，未找到现行 ZDR / 零留存条款 |
 | **Lepton / NVIDIA DGX Cloud** | ❓ | — | Lepton 文档跳转 NVIDIA 后 404、主站不可达；DGX Cloud 条款仅约定 POC 结束 90 天内清除（安全日志除外）、退出过渡期后 30 天取回再 90 天内删除；无 ZDR |
 | **Vercel AI Gateway** | ✅ / 🟢 | Gateway ZDR 路由；Audited 档仅限有公开报告的 provider | 网关本身不留请求与响应正文；上游 ZDR 需启用团队策略或逐请求 `zeroDataRetention: true`。团队级 $0.10 / 千次；BYOK 密钥须另标记为 ZDR 合规并启用团队 / 请求级 ZDR，必要时关闭 Vercel 自有密钥回退；无合规路由时应失败。Token Pass 与普通 Key / OIDC 回退的 ZDR 行为按团队配置核验；Claude Fable 等例外。[2026-11-23 公告](https://vercel.com/blog/introducing-audited-zdr-on-ai-gateway)称 Baseten / Modal / Wafer 已启动独立审计，provider 只有在公开报告后才进入 Audited ZDR 档，报告当时预计 2026-12-08 发布；截至 2026-12-09 未核实三家已进入 Vercel 审计档，不以预计日期推断实际准入。启用前核对 Gateway 当前 provider 列表和报告状态 |
 | **LLM Gateway（托管版）** | 🟡 | 企业 ZDR；默认仅元数据不等于 ZDR | [留存文档](https://docs.llmgateway.io/features/data-retention)：Metadata Only 不覆盖独立的 Responses 存储；已保存的输入 / 输出项目最多保留 30 天，提前删除响应也不提前清除这些项目。发起时设置 `store: false` 可不保存。Batch 输入 / 输出 / 错误文件保留 30 天或手动删除。企业组织级 ZDR 要求 Responses 使用 `store: false`，停用压缩状态及网关响应缓存，拒绝新 Batch 和上传；密钥级只影响该密钥，不能等同整个组织。儿童安全标记内容除 Enterprise 外仍可能留存，Enterprise 除非协议另有约定；不能将网关政策外推为上游承诺。 |
-| **Cloudflare AI Gateway** | 🟡 | Unified Billing | 仅 Unified Billing + Cloudflare 托管凭据；网关 ZDR 开关或 `cf-aig-zdr: true`；网关日志默认开启；关闭日志后仍记元数据和账单信息，不含正文；另行启用的 Logpush 任务仍可导出加密的请求与响应正文；BYOK 不适用；合作方 ZDR 名单未完整公开；[多上游路由](https://developers.cloudflare.com/ai-gateway/features/routing/multi-provider-routing/)自 2026-12-09 起仅新建网关默认开启，旧网关不自动切换；`cf-aig-allowed-providers` 限制到核准上游，`cf-aig-provider-order` 仅排序，不限制回退；模型别名不受总开关约束。上游 ZDR 与网关日志 / Logpush 独立核查 |
+| **Cloudflare AI Gateway** | 🟡 | Unified Billing | 仅 Unified Billing + Cloudflare 托管凭据；网关 ZDR 开关或 `cf-aig-zdr: true`；网关日志默认开启；关闭日志后仍记元数据和账单信息，不含正文；另行启用的 Logpush 任务仍可导出加密的请求与响应正文；BYOK 不适用；合作方 ZDR 名单未完整公开；[多上游路由](https://developers.cloudflare.com/ai-gateway/features/routing/multi-provider-routing/)自 2026-12-09 起仅新建网关默认开启，旧网关不自动切换；`cf-aig-allowed-providers` 限制到核准上游，`cf-aig-provider-order` 仅排序，不限制回退；模型别名不受总开关约束。上游 ZDR 与网关日志 / Logpush 独立核查<br>12-09 复核：所引概览页无留存说明，上表 Unified Billing 范围结论本次无法核实，待复核 |
 | **Portkey** | 🟡 | 企业 | 仅企业版可自定留存、VPC / 私有化；日志 Dev 3 天 / Pro 30 天 / 企业自定义；无独立公开 ZDR 定义，集成页仅提 ZDR 选项 |
-| **DigitalOcean GenAI** | 🟡 | 托管模型 | 托管 Llama / Mistral / DeepSeek 默认不在 DO 侧存 IO；第三方沿用上游 ZDR；Claude Fable 5 强制 30 天；Files API 明确非 ZDR；Batch 输出文件 29–30 天；[Signals 预览](https://docs.digitalocean.com/products/inference/how-to/use-signals-with-serverless-inference/#how-signals-consent-works-for-serverless-inference)需团队主动启用，一项设置覆盖团队密钥的所有 Serverless Chat Completions 请求，不能按模型或密钥单独开；[追踪记录](https://docs.digitalocean.com/products/inference/details/data-privacy/#digitalocean-signals-public-preview)可能含提示词、回复、工具调用和中间步骤 |
+| **DigitalOcean GenAI** | 🟡 | 托管模型 | 托管 Llama / Mistral / DeepSeek 默认不在 DO 侧存 IO；第三方沿用上游 ZDR；Claude Fable 5 强制 30 天；Files API 明确非 ZDR；Batch 输出文件 29–30 天；[Signals 预览](https://docs.digitalocean.com/products/inference/how-to/use-signals-with-serverless-inference/#how-signals-consent-works-for-serverless-inference)需团队主动启用，一项设置覆盖团队密钥的所有 Serverless Chat Completions 请求，不能按模型或密钥单独开；[追踪记录](https://docs.digitalocean.com/products/inference/details/data-privacy/#digitalocean-signals-public-preview)可能含提示词、回复、工具调用和中间步骤<br>12-09 复核：所引隐私页本次返回空内容，无法核实，待复核 |
 | **OVHcloud AI Endpoints** | 🟢 | 欧洲 | 官方标注 Zero data retention，仅保留计费所需数据；EU 托管、不训练；未给固定留存天数 |
 | **Scaleway Generative APIs** | 🟢 | 欧洲 | 默认 ZDR；仅匿名用量元数据 ≤ 6 个月；Batch 输入处理期 24 小时；故障 / 滥用调查可临时保留完整 HTTP 内容 ≤ 2 周 |
 | **STACKIT AI Model Serving** | 🟢 | 德国 / 奥地利 | 不存客户请求数据，仅计费；不训练；ISO27001；措辞是「不存储」而非 ZDR 标签；无固定留存天数 |
