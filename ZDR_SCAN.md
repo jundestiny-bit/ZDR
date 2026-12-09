@@ -18,6 +18,7 @@
 <summary><b>🕒 查看版本变更日志（Changelog）</b></summary>
 
 - **2026-12-09（`v1.6` 补记）**：补充 Google Cloud 托管 Claude 的分模型留存、OpenCode Console 免费模型与 Batch 留存，并复核 Modal 独立审计与 Vercel 审计档的区别。
+- **2026-12-09（`v1.6` 补记 · 第六节）**：抽核 AssemblyAI、Rev AI、ElevenLabs、HeyGen、Black Forest Labs 官方页面，与表中范围限定一致；Deepgram、Runway、Kling 官方页面本次无法读取，维持待复核。其余条目未复核。
 - **2026-12-09（`v1.6` 补记 · 第五节）**：Amp 的 🟢 标注为“符合条件模型”，其余走最低留存（MDR）；Devin 官方安全页本次无法读取，待复核。其余条目未复核。
 - **2026-12-09（`v1.6` 补记 · 第四节）**：补充 OpenRouter 的 CSAM 扫描与 Google Safety Retention 90 天留存说明；Poe 本次无法核实，待复核。
 - **2026-12-09（`v1.6` 补记 · 复核）**：第三节补充核对。Scaleway 官方页面称默认零数据留存，Serverless 异常时可能临时保存请求内容最长 2 周（已注明）；fal.ai、OVHcloud、Hyperbolic、Portkey、Novita AI、STACKIT 所引页面本次无法核实，待复核；Parasail 所引隐私政策未见推理内容留存条款，本次无法核实，待复核。其余条目未复核。
