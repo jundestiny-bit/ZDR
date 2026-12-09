@@ -18,6 +18,7 @@
 <summary><b>🕒 查看版本变更日志（Changelog）</b></summary>
 
 - **2026-12-09（`v1.6` 补记）**：补充 Google Cloud 托管 Claude 的分模型留存、OpenCode Console 免费模型与 Batch 留存，并复核 Modal 独立审计与 Vercel 审计档的区别。
+- **2026-12-09（`v1.6` 补记 · 第五节）**：Amp 的 🟢 标注为“符合条件模型”，其余走最低留存（MDR）；Devin 官方安全页本次无法读取，待复核。其余条目未复核。
 - **2026-12-09（`v1.6` 补记 · 第四节）**：补充 OpenRouter 的 CSAM 扫描与 Google Safety Retention 90 天留存说明；Poe 本次无法核实，待复核。
 - **2026-12-09（`v1.6` 补记 · 复核）**：第三节补充核对。Scaleway 官方页面称默认零数据留存，Serverless 异常时可能临时保存请求内容最长 2 周（已注明）；fal.ai、OVHcloud、Hyperbolic、Portkey、Novita AI、STACKIT 所引页面本次无法核实，待复核；Parasail 所引隐私政策未见推理内容留存条款，本次无法核实，待复核。其余条目未复核。
 - **2026-12-09（`v1.6` 补记 · 核实）**：第三节部分官方链接复核：Groq、RunPod 所引页面不支持表中结论，Cerebras、DeepInfra、DigitalOcean、Cloudflare 页面本次无法读取，均改为待复核；Fireworks、Baseten、Replicate、Nebius 与文档一致。其余条目未复核。
@@ -201,7 +202,7 @@
 | :--- | :---: | :--- | :--- |
 | **GitHub Copilot** | 🟡 / 🟢 | 付费 vs 个人 | OpenAI、xAI 及 Anthropic GA 有 ZDR 协议；Claude Fable 5 / 5.1 / 5.2 默认不在 ZDR，企业可申请限时豁免至 2026 年底，之后走 EFS；个人 Free / Pro / Pro+ / Max 自 2026-04-24 起可被用于训练，可在个人 Copilot 设置退出<br>**GitHub 托管会话另计**：[Actions 会话与云沙箱](https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github#comparison-of-github-actions-based-sessions-and-cloud-sandboxes)的聊天数据分别留存 **28 天**与**账户生命周期**；[默认可见性](https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/session-data)分别是仓库读者可见与不共享。以上不等同于模型供应商 ZDR，亦不适用于云沙箱快照的留存期限。<br>**Gemini 路线另计**：[GitHub 模型托管文档](https://docs.github.com/en/copilot/reference/ai-models/model-hosting#google-models)说明该路线在 Google Cloud 使用 Durable Caching，加密缓存最多保留 **24 小时**，不用于训练或微调；不外推到其他模型或托管会话。 |
 | **Grok Build（原 Cursor）** | ✅ 自助 | 免费 + Pro / 团队 | [Privacy Mode](https://docs.grok.com/build/agents-window/enterprise/privacy-and-data-governance) 防止覆盖内容用于训练；多数模型供应商有 ZDR 协议，少数模型与 BYOK 例外。单看供应商承诺不代表 Cloud Agent 不留存：[Cloud Agent](https://docs.grok.com/build/agents-window/cloud-agent/security-network) 会话状态（含提示词、响应、工具调用）默认无限期保留，Enterprise 可设 90 天；环境快照闲置 30 天后删除 |
-| **Windsurf / Codeium（Devin Desktop）** | 🟡 | 付费 vs 免费 | 默认可能训练；付费版关闭训练后对模型商启用 ZDR，Teams 仅管理员；Enterprise 未经书面同意不训练；Free 无退出通道；DPA 写明终止后 30 天内删除；windsurf.com/privacy 已 404，法律页迁至 Cognition / docs.devin.ai |
+| **Windsurf / Codeium（Devin Desktop）** | 🟡 | 付费 vs 免费 | 默认可能训练；付费版关闭训练后对模型商启用 ZDR，Teams 仅管理员；Enterprise 未经书面同意不训练；Free 无退出通道；DPA 写明终止后 30 天内删除；windsurf.com/privacy 已 404，法律页迁至 Cognition / docs.devin.ai<br>12-09 复核：Devin 官方安全页需要 JavaScript，本次无法读取，待复核 |
 | **JetBrains AI** | 🟡 | AI Enterprise | 条款称不用输入 / 输出训练；官方服务商页（2026-09-29 更新）列 OpenAI、Google、AWS、Anthropic、SpaceXAI；AI Enterprise 由单一供应商供电；未使用 ZDR 术语；详细数据 opt-in 且 ≤ 30 天 |
 | **Continue.dev** | ❓ | 取决于配置 | 无第一方推理与 ZDR 条款；请求发往所配置模型商并适用其留存政策；官方隐私通知未承诺零留存；本地模型则数据不外发 |
 | **OpenCode** | 🟡 | 按模型 | 逐模型留存表：多数 0 天；Grok 4.7 / Claude Haiku 5.5 为 30 天，GPT 6 Luna / GPT 5.6 Luna 的滥用监控日志最多留 30 天；Gemini 4 Argon 55 天；Muse / Iceman Contributor 非 ZDR、涉及训练许可；Beam Contributor 留 30 天，免费以允许用提示词和补全训练为条件；[Go 路由](https://opencode.ai/docs/console/go/#privacy)的 DeepSeek ZDR 协议有效至 2026-12-31，付费 Go 非全模型 ZDR；[Console 免费 DeepSeek V4.1 Flash / Hy4 flash](https://opencode.ai/docs/console/models/#free-models)仅有这两款的模型供应商零留存、不训练承诺，不推及网关或其他模型；[Console 免费模型](https://opencode.ai/docs/console/models/#privacy)中 Muse Ember 1.1 Free 不用于训练、留存 30 天；SubQ Savant 1.4 Free 不用于训练，但上游可留存并审查滥用，未载固定期限；均非 ZDR |
@@ -209,7 +210,7 @@
 | **Tabnine** | 🟡 / 🟢 | 全部套餐 | 不训练、不保留客户代码（no-train-no-retain），代码仅推理期内存处理、输出即丢弃；集群指标 / 日志留 1 周；未使用 ZDR 术语；可 VPC / 本地 / 气隙 |
 | **Amazon Q Developer** | 🟡 | Pro vs Free | Pro 不用于改进或训练；Free 除非退出否则可被用于改进（含训练）；官方称存储提问 / 响应 / 代码，未给天数、无 ZDR 开关；按环境（Console / IDE / CLI）分别 opt-out |
 | **Sourcegraph Cody** | 🟡 | 企业 | 合作 LLM 对输入输出零留存（滥用检测除外）且不训练；Sourcegraph 自身仍按服务必要期限保存用户内容 |
-| **Sourcegraph Amp** | 🟢 | Enterprise | 符合条件模型强制 ZDR，否则 MDR；安全 / 滥用 / 法律例外、部分模型 30 天、KV 缓存不含原文；所有用户可用 MDR；BYOK 走上游政策 |
+| **Sourcegraph Amp** | 🟢（符合条件模型） | Enterprise | 符合条件模型强制 ZDR，否则 MDR；安全 / 滥用 / 法律例外、部分模型 30 天、KV 缓存不含原文；所有用户可用 MDR；BYOK 走上游政策 |
 | **Cline** | 🟡 | BYOK | 开源客户端直连，无自有 ZDR；转发第三方模型商，部分可训练除非退出；自建 VPC / 本地推理时 Cline 不见代码 |
 | **通义灵码 / Qoder CN** | 🟡 | 全部套餐 | 通义灵码入口已并入 Qoder CN 政策（2026-11-27 生效，控制者通义云启）；去标识内容可用于改进 / 优化，隐私模式可管理；未使用 ZDR 术语，按必要期限保留 |
 | **文心快码 Comate** | 🟡 | 全部 | 官方隐私协议：不对代码做存储、分析、加工或训练（除非显式授权）；问答历史 / 主题按法定期限保留；私有化版数据不出私域；未使用 ZDR 术语 |
