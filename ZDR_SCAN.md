@@ -18,6 +18,7 @@
 <summary><b>🕒 查看版本变更日志（Changelog）</b></summary>
 
 - **2026-12-09（`v1.6` 补记）**：补充 Google Cloud 托管 Claude 的分模型留存、OpenCode Console 免费模型与 Batch 留存，并复核 Modal 独立审计与 Vercel 审计档的区别。
+- **2026-12-09（`v1.6` 补记 · 第四节）**：补充 OpenRouter 的 CSAM 扫描与 Google Safety Retention 90 天留存说明；Poe 本次无法核实，待复核。
 - **2026-12-09（`v1.6` 补记 · 复核）**：第三节补充核对。Scaleway 官方页面称默认零数据留存，Serverless 异常时可能临时保存请求内容最长 2 周（已注明）；fal.ai、OVHcloud、Hyperbolic、Portkey、Novita AI、STACKIT 所引页面本次无法核实，待复核；Parasail 所引隐私政策未见推理内容留存条款，本次无法核实，待复核。其余条目未复核。
 - **2026-12-09（`v1.6` 补记 · 核实）**：第三节部分官方链接复核：Groq、RunPod 所引页面不支持表中结论，Cerebras、DeepInfra、DigitalOcean、Cloudflare 页面本次无法读取，均改为待复核；Fireworks、Baseten、Replicate、Nebius 与文档一致。其余条目未复核。
 - **2026-12-09（`v1.6` 补记 · 修正）**：修正阿里百炼政策日期与 ZDR 范围、DeepSeek 训练表述，并将 Google 隐式缓存“最多 12 小时”标为待复核；其余条目沿用远端版本。
@@ -160,11 +161,11 @@
 
 | 服务商 | ZDR 标注 | 适用面 | 备注 / 风险 |
 | :--- | :---: | :--- | :--- |
-| **OpenRouter** | ✅ 自助 | 账户 / 请求级 | `provider.zdr: true` 遵循账户隐私设置与 guardrail，可按模型组设置；未显式选择时，自助账户默认允许 Safety Retention，企业账户默认仅 ZDR；要排除 Safety Retention，应在对应模型组选择 [ZDR only](https://openrouter.ai/docs/guides/features/zdr#allowing-or-excluding-safety-retention)；[2026-11-22 公告](https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/)称 canary 测试发现部分推理商未落实数据政策，公告当时撤除 125 个端点的 ZDR 资格（含预防性撤除）并下架 3 家服务商、通知可能受影响客户；该数量不是当前名单；恢复 ZDR 须保证与验证，改用持续 canary 检查与网络路径技术核验；2026-10-27 起所有请求（含 ZDR）在途筛查 CSAM，命中可留存供人工复核；Google 经 Vertex 的 Safety Retention 路由中，被标记 prompt 最长 90 天（不训练，非严格 ZDR）；未知 provider 按「留存 + 训练」处理；插件 / 工具不覆盖；元数据仍存；[Batch API](https://openrouter.ai/docs/guides/features/batch-api)不用于训练，但已存请求和结果文件分别自写入起保留 30 天，删批次可提前清除；隐私设置要求上游 ZDR 时不能运行 Batch，应改用同步 API |
+| **OpenRouter** | ✅ 自助 | 账户 / 请求级 | `provider.zdr: true` 遵循账户隐私设置与 guardrail，可按模型组设置；未显式选择时，自助账户默认允许 Safety Retention，企业账户默认仅 ZDR；要排除 Safety Retention，应在对应模型组选择 [ZDR only](https://openrouter.ai/docs/guides/features/zdr#allowing-or-excluding-safety-retention)；[2026-11-22 公告](https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/)称 canary 测试发现部分推理商未落实数据政策，公告当时撤除 125 个端点的 ZDR 资格（含预防性撤除）并下架 3 家服务商、通知可能受影响客户；该数量不是当前名单；恢复 ZDR 须保证与验证，改用持续 canary 检查与网络路径技术核验；2026-10-27 起所有请求（含 ZDR）在途筛查 CSAM，命中可留存供人工复核；Google 经 Vertex 的 Safety Retention 路由中，被标记 prompt 最长 90 天（不训练，非严格 ZDR）；未知 provider 按「留存 + 训练」处理；插件 / 工具不覆盖；元数据仍存；[Batch API](https://openrouter.ai/docs/guides/features/batch-api)不用于训练，但已存请求和结果文件分别自写入起保留 30 天，删批次可提前清除；隐私设置要求上游 ZDR 时不能运行 Batch，应改用同步 API<br>12-09 补充：2026-10-27 起 ZDR 流量会做 CSAM 实时扫描，被标记内容可能留存供人工审查与报告（不用于训练）；Google 经 Vertex 的模型自 2026-10-18 起需 Safety Retention，被标记提示词最长留存 90 天，不属于严格 ZDR，需在 Allow / ZDR only 之间选择。 |
 | **Perplexity** | 🟡 | 企业协议 | 非默认；[官方隐私说明](https://docs.perplexity.ai/docs/resources/privacy-security)：Orchestrator ZDR 需符合资格、签书面协议并完成账户级配置；[模型目录](https://docs.perplexity.ai/docs/orchestrator/models)明确 `amazon/ergo-1.0` 对启用 ZDR 的组织不可用，不能沿用 Bedrock 直连承诺；Agent API 仅限 ZDR 模型；Embeddings API 默认零留存；部分上游要求有限留存；收 usage 元数据；SOC2 Type II |
 | **Straitly** | 🟡 | 默认推理 / 有状态 Responses 另计 | [ZDR 文档](https://straitly.ai/docs/data-retention)称普通推理的提示词与输出不落盘、不训练；[隐私政策 §1.3、§3](https://straitly.ai/privacy)另列明：保留计费元数据、可能引用请求片段的上游错误文本及拒绝说明；Responses API 会话状态保留 **30 天**。公开文档未明确 `store: false` 对该状态的作用，Flash 1017 的具体上游与故障切换范围未核实，不按全链路 ZDR 处理 |
 | **OpenScale** | ✅ 自助 | 账户 / 单次 Responses | [数据留存文档](https://openscale.so/docs/data-retention)：Chat Completions / Anthropic Messages 默认不存请求与响应体；Responses 默认保存 **30 天**，Conversations 保存至删除。单次无状态 Responses 可用 `store: false`，不影响旧记录。**开启账户级 ZDR 会删除已保存的 Responses 和 Conversations**，并禁用有状态引用、后台模式和 Batch；计费与支持所需的请求元数据保留 30 天 |
-| **Poe** | 🟡 | 消费端 | 隐私中心两档隐私盾（全盾 / 半盾）；无公开企业 ZDR；上游自定保留（如 OpenAI / Anthropic 30 天）；删聊天即删，但 Memory 摘要可能残留；无 ZDR 术语 |
+| **Poe** | 🟡 | 消费端 | 隐私中心两档隐私盾（全盾 / 半盾）；无公开企业 ZDR；上游自定保留（如 OpenAI / Anthropic 30 天）；删聊天即删，但 Memory 摘要可能残留；无 ZDR 术语<br>12-09 复核：官方隐私页本次不可抓取，上述说明无法核实，待复核 |
 | **AiHubMix** | ❓ | — | 未检索到该站官方 ZDR / 留存政策；仅见通用 ZDR 科普；按「未知」处理 |
 | **lmuai 灵眸AI** | 🟡 | 全站 | 请求体 / 响应不持久化、转发后内存释放；调用元数据 90 天、错误日志（可含截断请求片段）90 天；账号注销后 30 天；企业档可开启审计日志留存请求 / 响应；无 ZDR 术语 |
 | **PrimeRouter** | 🟡 | 全站 | 默认不存 prompt / 回复，除非用户或管理员显式开日志；元数据默认 90 天清理、计费 ≥ 5 年、安全审计 1 年；删号后 30 天宽限；无 ZDR 术语；v1.2 的 TEE / 加密会话说法未在现行政策中找到 |
