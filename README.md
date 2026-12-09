@@ -12,14 +12,15 @@
 > - **核心铁律**：「不用于训练」≠「零数据留存（ZDR）」，消费级/免费版套餐普遍不在 ZDR 保护范围内。
 > - **极高风险**：**FreeBuff**（2026-12-26 起，特定模型 / 功能的数据可用于训练并可能转授或出售；不代表所有功能默认训练）、**DeepSeek 开放平台 API**（特定业务数据经加密与去标识化后可能用于模型训练；现行政策未证实「日志 ≥ 6 个月」或「无 DPA」）。
 > - **高风险 / 链路隐患**：**MiniMax**（ZDR 仅 B2B 申请，计量 / 账单 / 运维日志仍保留）、**Swarms Cloud**（全档默认可能训练）、**Kling AI**（API 无 ZDR，消费端训练条款需核查）。
-> - **本次核对**：OpenRouter 2026-11-22 公告所列处置量为下架 3 家 provider、移除 125 个端点的 ZDR 资格；这是公告时点的数量，不据此推断当前名单。Vercel Audited ZDR 合作方报告截至本次复核仍预计 12-08 发布，未据此标记为已审计。其余条目未在本次全量复核，不应理解为状态已确认无变化。
-> - **增补核对**：最新补记覆盖 LLM Gateway 托管版 Responses / Batch、Kimi Hosted Agents、Nebius 缓存、SubQ 文件、GitHub Copilot 缓存及 Gemini Developer API 隐式缓存；此前已增补 Google Cloud Deferred、Bedrock、Claude Managed Agents 和 Fortytwo 对照。具体范围与来源见扫描表。
+> - **本次核对**：OpenRouter 2026-11-22 公告所列处置量为下架 3 家 provider、移除 125 个端点的 ZDR 资格；这是公告时点的数量，不据此推断当前名单。Vercel 原预计 12-08 发布首批合作方报告，12-09 复核仍未确认三家进入审计档；Modal 独立审计摘要已公开，两者不等同。其余条目未在本次全量复核，不应理解为状态已确认无变化。
+> - **增补核对**：12-09 补记覆盖 Google 托管 Claude 的留存分层、OpenCode 免费模型及 Batch、Modal 独立审计。此前补记覆盖 LLM Gateway 托管版 Responses / Batch、Kimi Hosted Agents、Nebius 缓存、SubQ 文件、GitHub Copilot 缓存及 Gemini Developer API 隐式缓存；此前已增补 Google Cloud Deferred、Bedrock、Claude Managed Agents 和 Fortytwo 对照。具体范围与来源见扫描表。
 > - 12 条风险与留存提示及全量扫描表（本次仅复核部分事项，详见范围说明）见 👉 **[ZDR 服务商全量扫描](./ZDR_SCAN.md)**
 
 ---
 
 ## 📌 最近更新（Changelog）
 
+- **2026-12-09（`v1.6` 补记）**：补充 Google Cloud 托管 Claude 的分模型留存、OpenCode Console 免费模型与 Batch 留存，并复核 Modal 独立审计与 Vercel 审计档的区别。
 - **2026-12-08（`v1.6` 补记）**：核实 CodingPass 网关调查留存例外、OpenKodo 分路由上游留存及 Cloudflare AI Gateway 新建网关多上游路由默认值。
 - **2026-12-07（`v1.6` 补记）**：全网复核 Leonardo Private Mode、Kimi 文件排除范围、Rev AI 现行安全页、LLM Gateway 标记内容例外与 Nebius 缓存边界。
 - **2026-12-07（`v1.6` 补记）**：新增 LLM Gateway 托管版的 Responses、Batch 与企业 ZDR 留存边界。
