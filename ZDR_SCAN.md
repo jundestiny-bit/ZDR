@@ -18,6 +18,7 @@
 <summary><b>🕒 查看版本变更日志（Changelog）</b></summary>
 
 - **2026-12-09（`v1.6` 补记）**：补充 Google Cloud 托管 Claude 的分模型留存、OpenCode Console 免费模型与 Batch 留存，并复核 Modal 独立审计与 Vercel 审计档的区别。
+- **2026-12-09（`v1.6` 补记 · 第四节续）**：第四节补充核对：lmuai、OpenStarry、CodingPass、OpenKodo 所引页面与文档基本一致；PrimeRouter、OpenDesign 本次无法核实，待复核；CometAPI 不存储声明来自首页 FAQ。其余条目未复核。
 - **2026-12-09（`v1.6` 补记 · 第六节）**：抽核 AssemblyAI、Rev AI、ElevenLabs、HeyGen、Black Forest Labs 官方页面，与表中范围限定一致；Deepgram、Runway、Kling 官方页面本次无法读取，维持待复核。其余条目未复核。
 - **2026-12-09（`v1.6` 补记 · 第五节）**：Amp 的 🟢 标注为“符合条件模型”，其余走最低留存（MDR）；Devin 官方安全页本次无法读取，待复核。其余条目未复核。
 - **2026-12-09（`v1.6` 补记 · 第四节）**：补充 OpenRouter 的 CSAM 扫描与 Google Safety Retention 90 天留存说明；Poe 本次无法核实，待复核。
@@ -170,11 +171,11 @@
 | **Poe** | 🟡 | 消费端 | 隐私中心两档隐私盾（全盾 / 半盾）；无公开企业 ZDR；上游自定保留（如 OpenAI / Anthropic 30 天）；删聊天即删，但 Memory 摘要可能残留；无 ZDR 术语<br>12-09 复核：官方隐私页本次不可抓取，上述说明无法核实，待复核 |
 | **AiHubMix** | ❓ | — | 未检索到该站官方 ZDR / 留存政策；仅见通用 ZDR 科普；按「未知」处理 |
 | **lmuai 灵眸AI** | 🟡 | 全站 | 请求体 / 响应不持久化、转发后内存释放；调用元数据 90 天、错误日志（可含截断请求片段）90 天；账号注销后 30 天；企业档可开启审计日志留存请求 / 响应；无 ZDR 术语 |
-| **PrimeRouter** | 🟡 | 全站 | 默认不存 prompt / 回复，除非用户或管理员显式开日志；元数据默认 90 天清理、计费 ≥ 5 年、安全审计 1 年；删号后 30 天宽限；无 ZDR 术语；v1.2 的 TEE / 加密会话说法未在现行政策中找到 |
+| **PrimeRouter** | 🟡 | 全站 | 默认不存 prompt / 回复，除非用户或管理员显式开日志；元数据默认 90 天清理、计费 ≥ 5 年、安全审计 1 年；删号后 30 天宽限；无 ZDR 术语；v1.2 的 TEE / 加密会话说法未在现行政策中找到<br>12-09 复核：官方隐私页本次返回空内容，无法核实，待复核 |
 | **SCNet 国家超算互联网** | ❌ / ❓ | 全部 | 用户协议第 4 条仅指向《隐私政策声明》，该声明页多次 404、无法引用；无零留存承诺；FAQ 称停用账号存储仍在、删户才删环境；按无 ZDR 处理 |
 | **PoYo** | ❌ | 全部 | 收集 Content Data（prompt / 图 / 视频 / 音乐 / chat）与 API Usage Data（key、请求日志、生成历史），为改进服务与支持保留；无固定天数；删除须邮件 support；无 ZDR |
 | **HiAPI** | ❌ | 全部 | 生成结果存其存储供下载：temp ≈ 7 天 / persistent 至删除 / static 永久；API 调用日志默认 90 天；不用请求 / 输出训练；无 ZDR |
-| **CometAPI** | 🟡 | 全站 | 官方政策：不收集、不存储、不记录任何 prompt / 输入 / 输出 / 对话内容；自动收集 IP / 浏览器 / 时间 / 页面 / OS（未给期）；request logging 由用户控制；无 ZDR 术语 |
+| **CometAPI** | 🟡 | 全站 | 官方政策：不收集、不存储、不记录任何 prompt / 输入 / 输出 / 对话内容；自动收集 IP / 浏览器 / 时间 / 页面 / OS（未给期）；request logging 由用户控制；无 ZDR 术语<br>12-09 复核：不存储声明来自首页 FAQ，属营销页说法，未给出期限 |
 | **APIXO** | ❌ | 全部 | 收集 prompt、请求参数、输出、用量、运营 / 安全日志、cookie；按类别 / 账户 / 合规「必要」保留，无固定天数；仅称 MCP 内容不训练自有模型；v1.2 的「部分 URL 保留 15 天」未在现行政策中找到 |
 | **LinkModel** | 🟢 | 默认全站 | 官方 `llms.txt`：Zero Data Retention by default（prompts / outputs 处理完不存）；About 页「0 Days Data retention available」；隐私政策称上传媒体限期自动删、不训练；API 日志为计费 / 调试保留「合理期间」；无独立审计 |
 | **Muapi** | ❌ | 全部 | 子处理商含 AWS EC2 / RDS（账户 + 请求记录）、S3（上传 + 生成文件）、模型商（逐请求 prompt / 设置 / 文件）；保留期 = 账户存续 + 政策期；无 ZDR、无天数 |
@@ -187,7 +188,7 @@
 | **Atlas Cloud** | 🟡 / ✅ | 企业审批 | 标准服务 Customer Content 临时留 ≤ 7 天；Enterprise ZDR 仅限合格企业客户 / 获批模型 / 专属环境，按单独 Addendum；运营元数据可留；不用客户内容训练自有模型；非 HIPAA |
 | **Charm Hyper** | ✅ 自助 | 套餐 / 额度级 | 官方套餐页：Personal 五档明确「not ZDR」；Team 各档与预付 Hypercredits（含自动充值）「always ZDR」；PAYG 含 ZDR 不限速；Enterprise 另有数据驻留 / 专属实例 / 请求日志；ZDR 套餐不存 prompt，账户数据删后 30 天 |
 | **OpenKodo** | 🟡 | 网关 / 指定上游 | [官方留存表](https://openkodo.dev/docs/privacy)：网关计量后丢弃提示词与回复、不训练；上游 DeepSeek V4.1 Flash 1017 / Eco、V4 Pro 0813、GLM-5.3 / Flash / FlashX、Hunyuan 4 / 4 Flash、MiniMax M4 为 0 天；Claude Haiku 5.5 / 旗舰 Claude 的安全审查请求、旗舰 GPT 滥用日志可留至 30 天。生成媒体由上游保存，期限未公布。[隐私政策](https://openkodo.dev/legal/privacy)：删号后账户资料留 90 天、用量元数据最长 24 个月，账单依法可留 7 年；不可将网关声明外推至所有上游 |
-| **OpenDesign** | 🟡 | Go 网关、Cloud 与本地 / BYOK 分开 | [Go 目录 FAQ](https://go.open-design.ai/models/) 将网关称为 ZDR，承诺不留提示词、输出或媒体内容，仍记录账户、模型、用量及账单元数据；[Cloud 隐私政策](https://open-design.ai/privacy/)说明 hosted Cloud 请求内容会转交上游并按适用条款处理，Cloud 分析事件通常保留 90 天，未核实逐路由端到端 ZDR；本地 / BYOK 的推理请求直连所选模型商，仍受模型商条款约束；[桌面 v0.27.3 隐私说明](https://github.com/nexu-io/open-design/blob/open-design-v0.27.3/PRIVACY.md)注明：同时开启匿名指标和对话与工具内容共享时，经截断与脱敏的提示词、回复及工具输入输出可能经遥测中继发往 Langfuse；BYOK 密钥不属于遥测字段，Cloud 的 90 天不能套用于桌面遥测 |
+| **OpenDesign** | 🟡 | Go 网关、Cloud 与本地 / BYOK 分开 | [Go 目录 FAQ](https://go.open-design.ai/models/) 将网关称为 ZDR，承诺不留提示词、输出或媒体内容，仍记录账户、模型、用量及账单元数据；[Cloud 隐私政策](https://open-design.ai/privacy/)说明 hosted Cloud 请求内容会转交上游并按适用条款处理，Cloud 分析事件通常保留 90 天，未核实逐路由端到端 ZDR；本地 / BYOK 的推理请求直连所选模型商，仍受模型商条款约束；[桌面 v0.27.3 隐私说明](https://github.com/nexu-io/open-design/blob/open-design-v0.27.3/PRIVACY.md)注明：同时开启匿名指标和对话与工具内容共享时，经截断与脱敏的提示词、回复及工具输入输出可能经遥测中继发往 Langfuse；BYOK 密钥不属于遥测字段，Cloud 的 90 天不能套用于桌面遥测<br>12-09 复核：Go 目录页未见“ZDR”措辞，网关 ZDR 称谓本次未能核实，待复核 |
 | **FreeBuff** | ❌ / ❓ | 2026-12-26 起的部分模型 / 功能 | [隐私政策](https://freebuff.com/privacy-policy)标明生效日期为 2026-12-26；仅部分模型 / 功能收集 Prompt、项目代码与 agent traces 用于训练，相关数据可能转授 / 出售；留存按合理必要，去标识化、并入模型或交第三方后的数据可能无法撤回。未证实全产品默认训练，也未确认通用 ZDR / 企业例外范围 |
 | **DeepAI** | ❌ | 全部 | 收集 User Content 并用于训练模型，且可向第三方出售 Identifiers 与 User Content；可在 Your Privacy Choices 退出训练；留存「必要 + 法律 + 商业目的」无天数；无 ZDR；v1.2「删号后 7 天删除」未在现行政策中找到 |
 | **Swarms Cloud** | ❌ | 默认非 ZDR | 官方隐私政策（2026-11-30 版）：全档默认将 Agent 交互 / Completions 用于训练 / 微调 / 评测并可能转授；「No Data Tracking」或邮件退出仅影响新数据；有 `persistent_memory=False` / 本地选项 |
