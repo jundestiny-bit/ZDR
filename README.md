@@ -1,24 +1,42 @@
-# 🚨 AI 服务定价、订阅与 ZDR（零数据留存）合规预警库
+# AI 服务零数据留存（ZDR）速查
 
-![Last Updated](https://img.shields.io/badge/最后更新-2026--12--07-blue)
-![Update Cadence](https://img.shields.io/badge/更新周期-定期复核-brightgreen)
-![ZDR Risks and Notices](https://img.shields.io/badge/风险与提示-12%20条-red)
-![PRs Welcome](https://img.shields.io/badge/社区纠错-PR%20%2F%20Issue%20Welcome-orange)
+查一家服务是否保留提示词、代码或输出，先看具体产品和调用方式。**不用于训练，不等于不留存。** [完整扫描与评级](./ZDR_SCAN.md) · [采购前的 6 个问题](./ZDR_SCAN.md#72-采购时的-6-个核查问题)
 
-本仓库持续追踪主流 AI 模型厂商、Coding 订阅计划、推理云及第三方中转站的 **ZDR（零数据留存）合规状态**、**真实定价**与**促销避坑信息**，旨在为开发者与团队提供快速排雷参考。
+<a id="non-zdr"></a>
 
-> [!CAUTION]
-> **本期重点复核与增补（2026-12-07；v1.6 补记）**
-> - **核心铁律**：「不用于训练」≠「零数据留存（ZDR）」，消费级/免费版套餐普遍不在 ZDR 保护范围内。
-> - **极高风险**：**FreeBuff**（2026-12-26 起，特定模型 / 功能的数据可用于训练并可能转授或出售；不代表所有功能默认训练）、**DeepSeek 开放平台 API**（特定业务数据经加密与去标识化后可能用于模型训练；现行政策未证实「日志 ≥ 6 个月」或「无 DPA」）。
-> - **高风险 / 链路隐患**：**MiniMax**（ZDR 仅 B2B 申请，计量 / 账单 / 运维日志仍保留）、**Swarms Cloud**（全档默认可能训练）、**Kling AI**（API 无 ZDR，消费端训练条款需核查）。
-> - **本次核对**：OpenRouter 2026-11-22 公告所列处置量为下架 3 家 provider、移除 125 个端点的 ZDR 资格；这是公告时点的数量，不据此推断当前名单。Vercel 原预计 12-08 发布首批合作方报告，12-09 复核仍未确认三家进入审计档；Modal 独立审计摘要已公开，两者不等同。其余条目未在本次全量复核，不应理解为状态已确认无变化。
-> - **增补核对**：12-10 复核 SubQ、Meta、Cloudflare 与 Google AI Ultra 第三方登录；12-09 补记覆盖 Google 托管 Claude 的留存分层、OpenCode 免费模型及 Batch、Modal 独立审计。此前补记覆盖 LLM Gateway 托管版 Responses / Batch、Kimi Hosted Agents、Nebius 缓存、SubQ 文件、GitHub Copilot 缓存及 Gemini Developer API 隐式缓存；此前已增补 Google Cloud Deferred、Bedrock、Claude Managed Agents 和 Fortytwo 对照。具体范围与来源见扫描表。
-> - 12 条风险与留存提示及全量扫描表（本次仅复核部分事项，详见范围说明）见 👉 **[ZDR 服务商全量扫描](./ZDR_SCAN.md)**
+## 哪些服务不适合要求零留存的请求？
 
----
+| 服务及范围 | 会留下什么？ |
+| --- | --- |
+| **百度千帆** · 托管服务 | 输入、输出和知识文档不用于训练，但可为排障、风控等目的存储；未给出固定期限。[扫描 §一](./ZDR_SCAN.md#一风险与留存提示) |
+| **商汤 SenseNova** · 托管服务 | 服务期及约定缓冲期内存储业务数据。不要与私有化部署混为一谈。[扫描 §二](./ZDR_SCAN.md#二基础模型厂商--官方云-api) |
+| **美团 LongCat** · 国内站 | 保留问答历史；去标识化的输入和回复可用于训练，拒绝训练需联系客服。[隐私政策](https://longcat.ai/privacy/zh/privacy-policy/) |
+| **HiAPI** · 托管生成；**Autom** · `autom.dev` API | HiAPI 的临时生成文件约 7 天，持久文件留到删除，静态文件永久保存；Autom 的完整请求日志保留 3 个月。[扫描 §四](./ZDR_SCAN.md#四聚合器--中转--代理--第三方网关) |
+| **Swarms Cloud** · 各云套餐的默认设置 | 默认可使用 Agent 交互与补全做训练或评测；退出只影响新数据，不等于删除历史。[扫描 §一](./ZDR_SCAN.md#一风险与留存提示) |
 
-## 📌 最近更新（Changelog）
+**只限指定模型或路由：** OpenCode Console 的 [Muse Ember 1.1 Free](https://opencode.ai/docs/console/models/#privacy) 不训练，但留存 30 天；Fortytwo 直连的 [Flash 1017 `:free`](https://docs.fortytwo.network/docs/data-handling) 收集输入和输出，可用于训练，不能与默认内容 ZDR 的付费同名模型混用结论。
+
+<details>
+<summary>更多无公开 ZDR 承诺的服务，以及暂不能判定的情况</summary>
+
+- **有内容留存或数据使用条款：** [PoYo、APIXO、Muapi、GlobalGPT、DeepAI](./ZDR_SCAN.md#四聚合器--中转--代理--第三方网关) 和 [Stability AI](https://stability.ai/privacy-policy)。各家的保留期限、训练用途及退出机制不同，详见对应条目。
+- **没有公开承诺，不等于已查实保存请求：** [七牛云用户协议](https://www.qiniu.com/agreements/user-agreement)将 AI 内容期限交由另行公布的政策决定；[Leonardo AI 的 Private Mode](https://intercom.help/leonardo-ai/en/articles/8044029-private-public-images)控制作品是否公开，不是 ZDR 承诺。
+- **不能一律列为“不支持”：** [MiniMax](https://www.minimax.io/blog/update-on-url-access-in-forwarded-api-requests-20261124) 可由 B2B 客户申请；[DeepSeek 境内开放平台 API](https://cdn.deepseek.com/policies/zh-CN/deepseek-open-platform-privacy-policy.html) 的 ZDR 状态待核实；[FreeBuff](https://freebuff.com/privacy-policy) 标注 2026-12-26 生效的条款仅限部分模型或功能。
+
+</details>
+
+## 查完整条款
+
+[风险与留存提示](./ZDR_SCAN.md#一风险与留存提示) · [全部厂商与评级图例](./ZDR_SCAN.md#判定图例) · [按产品核查](./ZDR_SCAN.md#七特别标注与采购核查清单) · [官方来源](./ZDR_SCAN.md#九主要官方来源)
+
+网关的承诺不自动覆盖上游。请逐项核对套餐、端点，以及文件、缓存、Batch 和 Agent 会话是否在内。评级反映公开承诺，`❓` 表示未找到足够证据，不表示一定留存。
+
+## 最近更新
+
+最近一次增量复核：**2026-12-10**（`v1.6` 补记），只覆盖日志所列条目，不代表所有厂商已于当天复核。
+
+<details>
+<summary>查看完整变更记录（含两条 v1.5 并行记录）</summary>
 
 - **2026-12-10（`v1.6` 补记 · 核实）**：用产品文档与合同复核 Groq、DeepInfra 和 DigitalOcean 的条件及例外；区分 Poe 临时聊天的消息与上传文件删除期限。
 
@@ -47,32 +65,10 @@
 - **2026-11-29 (`v1.1`)**：分层复核高风险与基础模型、聚合器、编程工具关键条目；更新智谱 ZDR 申请机制、腾讯混元国际站区域、OpenAI/Anthropic ZDR 扩展、Azure 滥用监控政策变更、Together 泄露事件、Atlas Cloud 口径、国产编程工具（通义灵码/Comate/CodeBuddy/Trae）数据承诺；无变化条目保留原结论。
 - **2026-11-28 (`v1.0`)**：完成首次全量 ZDR 扫描，整理 12 条高风险置顶表；复核 9 家 Coding Plan 订阅与黑五/网一优惠避坑表。
 
----
+</details>
 
-## 📂 文档导航
+## 纠错与使用说明
 
-四份主文档可单独查阅，也建议按 **「合规排雷 → 订阅比价 → 按量选型 → 促销避坑」** 顺序阅读：
+请用 Issue 或 PR 提交修订，注明产品、套餐或端点，并附**官方原文链接**。扫描表使用固定文件名原地更新；大版本以 Git Tag 留档（如 `v2026.11.28`）。
 
-| 文档 | 状态 / 复核日期 | 核心内容 | 适用场景 |
-|---|---|---|---|
-| **[ZDR_SCAN.md](./ZDR_SCAN.md)** | `v1.6` · 2026-12-07（含两条 v1.5 并行记录） | ZDR 判定图例、12 条风险与留存提示、全行业服务商分表、采购 6 问 | 合规排雷、安全评估、企业采购 |
----
-
-## 🧭 按问题快速直达
-
-| 你的问题 | 推荐直达 |
-|---|---|
-| 「公司/客户代码能不能发给某家模型？」 | [ZDR 扫描 · 风险与留存提示](./ZDR_SCAN.md#一风险与留存提示) |
-
----
-
-## 🔄 更新机制与社区纠错
-
-- **定时更新**：本仓库采用固定文件名原地更新，每次大版本复核会同步打 Git Tag（如 `v2026.11.28`）并记录在顶部 Changelog，方便追踪条款变动。
-- **如何提交纠错 / 申诉**：厂商隐私政策与定价变动极快。如发现某厂商已上线正式 ZDR 页面或条款已变更，欢迎提交 **Issue 或 PR**，并附上**官方域名原文链接**（不采纳第三方博客或导航站转述）。
-
-> [!NOTE]
-> **口径与免责声明**
-> 1. 所有文档均为**公开信息整理**，非官方发布，不构成法律或合规建议；采购前请以各平台官方页面、DPA 及业务条款为准。
-> 2. ZDR 判定仅反映**平台自身公开承诺**，不替上游 Provider 背书；标 `❓` 表示未检索到官方说明，不代表其一定留存或一定合规。
-> 3. 第三方中转站存在合规与资金风险，付费前请小额测试，切勿大额预付。
+本库整理公开资料，不构成法律或合规建议；采购前请以官方条款、DPA 和合同为准。使用第三方中转服务前请小额测试，避免大额预付。
