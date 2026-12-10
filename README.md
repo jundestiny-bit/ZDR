@@ -13,12 +13,14 @@
 > - **极高风险**：**FreeBuff**（2026-12-26 起，特定模型 / 功能的数据可用于训练并可能转授或出售；不代表所有功能默认训练）、**DeepSeek 开放平台 API**（特定业务数据经加密与去标识化后可能用于模型训练；现行政策未证实「日志 ≥ 6 个月」或「无 DPA」）。
 > - **高风险 / 链路隐患**：**MiniMax**（ZDR 仅 B2B 申请，计量 / 账单 / 运维日志仍保留）、**Swarms Cloud**（全档默认可能训练）、**Kling AI**（API 无 ZDR，消费端训练条款需核查）。
 > - **本次核对**：OpenRouter 2026-11-22 公告所列处置量为下架 3 家 provider、移除 125 个端点的 ZDR 资格；这是公告时点的数量，不据此推断当前名单。Vercel 原预计 12-08 发布首批合作方报告，12-09 复核仍未确认三家进入审计档；Modal 独立审计摘要已公开，两者不等同。其余条目未在本次全量复核，不应理解为状态已确认无变化。
-> - **增补核对**：12-09 补记覆盖 Google 托管 Claude 的留存分层、OpenCode 免费模型及 Batch、Modal 独立审计。此前补记覆盖 LLM Gateway 托管版 Responses / Batch、Kimi Hosted Agents、Nebius 缓存、SubQ 文件、GitHub Copilot 缓存及 Gemini Developer API 隐式缓存；此前已增补 Google Cloud Deferred、Bedrock、Claude Managed Agents 和 Fortytwo 对照。具体范围与来源见扫描表。
+> - **增补核对**：12-10 复核 SubQ、Meta、Cloudflare 与 Google AI Ultra 第三方登录；12-09 补记覆盖 Google 托管 Claude 的留存分层、OpenCode 免费模型及 Batch、Modal 独立审计。此前补记覆盖 LLM Gateway 托管版 Responses / Batch、Kimi Hosted Agents、Nebius 缓存、SubQ 文件、GitHub Copilot 缓存及 Gemini Developer API 隐式缓存；此前已增补 Google Cloud Deferred、Bedrock、Claude Managed Agents 和 Fortytwo 对照。具体范围与来源见扫描表。
 > - 12 条风险与留存提示及全量扫描表（本次仅复核部分事项，详见范围说明）见 👉 **[ZDR 服务商全量扫描](./ZDR_SCAN.md)**
 
 ---
 
 ## 📌 最近更新（Changelog）
+
+- **2026-12-10（`v1.6` 补记）**：更正 SubQ 自助开启条件，新增 Meta 直连团队 ZDR 及滥用例外，核实 Cloudflare 托管 Ember 路由、OpenCode 接入 Google AI Ultra 试点的适用条款。
 
 - **2026-12-09（`v1.6` 补记）**：补充 Google Cloud 托管 Claude 的分模型留存、OpenCode Console 免费模型与 Batch 留存，并复核 Modal 独立审计与 Vercel 审计档的区别。
 - **2026-12-09（`v1.6` 补记 · 复核）**：第三节补充核对。Scaleway 官方页面称默认零数据留存，Serverless 异常时可能临时保存请求内容最长 2 周（已注明）；fal.ai、OVHcloud、Hyperbolic、Portkey、Novita AI、STACKIT 所引页面本次无法核实，待复核；Parasail 所引隐私政策未见推理内容留存条款，本次无法核实，待复核。其余条目未复核。
