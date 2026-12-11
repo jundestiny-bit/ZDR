@@ -120,7 +120,7 @@
 <details>
 <summary>查看完整变更记录（含两条 v1.5 并行记录）</summary>
 
-- **2026-12-11（`v1.6` 补记 · 核实）**：核实 Gemini 4 隐式缓存最长落盘 12 小时、Claude 异步工具与有状态消息线程的区别、Cloudflare Workers AI 原生推理范围及 OpenCode Flint 1.1 Free 的留存。
+- **2026-12-11（`v1.6` 补记 · 核实）**：核实 Gemini 4 隐式缓存最长落盘 12 小时、Claude 异步工具与有状态消息线程的区别、Cloudflare Workers AI 原生推理范围及 OpenCode Flint 1.1 Free 的留存。 同日补核转写经 Files API 上传的文件独立留存 48 小时，可提前删除。
 - **2026-12-10（`v1.6` 补记 · 核实）**：用产品文档与合同复核 Groq、DeepInfra 和 DigitalOcean 的条件及例外；区分 Poe 临时聊天的消息与上传文件删除期限。
 - **2026-12-10（`v1.6` 补记）**：更正 SubQ 自助开启条件，新增 Meta 直连团队 ZDR 及滥用例外，核实 Cloudflare 托管 Ember 路由、OpenCode 接入 Google AI Ultra 试点的适用条款。
 - **2026-12-09（`v1.6` 补记）**：补充 Google Cloud 托管 Claude 的分模型留存、OpenCode Console 免费模型与 Batch 留存，并复核 Modal 独立审计与 Vercel 审计档的区别。
