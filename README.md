@@ -4,7 +4,7 @@
 
 **查一家服务是否保留提示词、代码或输出，先看具体产品、套餐和调用方式。**
 
-![Last Updated](https://img.shields.io/badge/最后更新-2026--12--11-blue?style=flat-square)
+![Last Updated](https://img.shields.io/badge/最后更新-2026--12--12-blue?style=flat-square)
 ![Version](https://img.shields.io/badge/版本-v1.6%20增量复核-0ea5e9?style=flat-square)
 ![Risks](https://img.shields.io/badge/风险与留存提示-12%20条-ef4444?style=flat-square)
 ![PRs Welcome](https://img.shields.io/badge/社区纠错-PR%20%2F%20Issue%20Welcome-f97316?style=flat-square)
@@ -115,10 +115,12 @@
 
 ## 🕒 最近更新（Changelog）
 
-最近一次增量复核：**2026-12-11**（`v1.6` 补记），只覆盖日志所列条目，不代表所有厂商已于当天复核。
+最近一次增量复核：**2026-12-12**（`v1.6` 补记），只覆盖日志所列条目，不代表所有厂商已于当天复核。
 
 <details>
 <summary>查看完整变更记录（含两条 v1.5 并行记录）</summary>
+
+- **2026-12-12（`v1.6` 补记 · 核实）**：区分 OpenAI API 的后台完成窗口、Persistent 和视频原文件，补充 Sail Research 直连推理、OpenRouter 服务端工具与七牛云推理监控日志的留存边界。
 
 - **2026-12-11（`v1.6` 补记 · 核实）**：核实 Gemini 4 隐式缓存最长落盘 12 小时、Claude 异步工具与有状态消息线程的区别、Cloudflare Workers AI 原生推理范围及 OpenCode Flint 1.1 Free 的留存。 同日补核转写经 Files API 上传的文件独立留存 48 小时，可提前删除。
 - **2026-12-10（`v1.6` 补记 · 核实）**：用产品文档与合同复核 Groq、DeepInfra 和 DigitalOcean 的条件及例外；区分 Poe 临时聊天的消息与上传文件删除期限。
