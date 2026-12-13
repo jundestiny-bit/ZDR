@@ -46,6 +46,7 @@
 > [!WARNING]
 > **只限指定模型或路由的隐蔽陷阱**：
 > - **OpenCode Console**：[Muse Ember 1.1 Free](https://opencode.ai/docs/console/models/#privacy) 不训练，但留存 30 天。同名的 [CommandCode 免费版](https://commandcode.ai/docs/resources/pricing-limits)可显式开启 `CMD_ZDR=1`，不是默认零留存。
+> - **Morph 直连**：[普通付费和免费档](https://www.morphllm.com/zdr)均可留存输入和输出至多 30 天；独享端点也须另签企业 ZDR 附录，安全审查另有例外。
 > - **Fortytwo 直连**：[Flash 1017 `:free`](https://docs.fortytwo.network/docs/data-handling) 收集输入和输出并可用于训练，不能与默认内容 ZDR 的付费同名模型混用结论。
 
 <a id="风险与留存提示"></a>
@@ -119,6 +120,8 @@
 
 <details>
 <summary>查看完整变更记录（含两条 v1.5 并行记录）</summary>
+
+- **2026-12-13（`v1.7` 补记 · 二次复核）**：补录 Relace、Morph、ResetData 的直连推理条款和 Zed 的托管模型例外，区分 Inworld 托管文本、Responses 与实时会话的留存范围；将 OpenCode Go 的 Flash Fast 标为历史快照，补充 Console 的 NVIDIA 试用端点与 Seedream 5.5 例外。
 
 - **2026-12-13（`v1.7` 补记）**：区分 Google Cloud 交互状态、Gemini Developer API 联网留存与 Workspace 聊天历史；补核 CommandCode 免费模型的 ZDR 开关，新增 Zro、dl.new、RouterPlus、Inworld 与 Cuddler API 的分路由留存说明。
 
