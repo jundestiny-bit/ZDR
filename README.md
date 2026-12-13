@@ -45,7 +45,7 @@
 
 > [!WARNING]
 > **只限指定模型或路由的隐蔽陷阱**：
-> - **OpenCode Console**：[Muse Ember 1.1 Free](https://opencode.ai/docs/console/models/#privacy) 不训练，但留存 30 天。
+> - **OpenCode Console**：[Muse Ember 1.1 Free](https://opencode.ai/docs/console/models/#privacy) 不训练，但留存 30 天。同名的 [CommandCode 免费版](https://commandcode.ai/docs/resources/pricing-limits)可显式开启 `CMD_ZDR=1`，不是默认零留存。
 > - **Fortytwo 直连**：[Flash 1017 `:free`](https://docs.fortytwo.network/docs/data-handling) 收集输入和输出并可用于训练，不能与默认内容 ZDR 的付费同名模型混用结论。
 
 <a id="风险与留存提示"></a>
@@ -75,7 +75,7 @@
 <details>
 <summary><b>🔎 更多无公开 ZDR 承诺的服务，以及暂不能判定的情况</b></summary>
 
-- **有内容留存或数据使用条款**：[PoYo、APIXO、Muapi、GlobalGPT、DeepAI](./ZDR_SCAN.md#四聚合器--中转--代理--第三方网关) 和 [Stability AI](https://stability.ai/privacy-policy)。各家的保留期限、训练用途及退出机制不同，详见对应条目。
+- **有内容留存或数据使用条款**：[PoYo、APIXO、Muapi、GlobalGPT、DeepAI、dl.new 托管路由](./ZDR_SCAN.md#四聚合器--中转--代理--第三方网关)、[Cuddler API](https://platform.cuddler.ai/legal/data-processing) 和 [Stability AI](https://stability.ai/privacy-policy)。各家的保留期限、训练用途及退出机制不同，详见对应条目。
 - **没有公开承诺，不等于已查实保存请求**：[七牛云用户协议](https://www.qiniu.com/agreements/user-agreement)将 AI 内容期限交由另行公布的政策决定；[Leonardo AI 的 Private Mode](https://intercom.help/leonardo-ai/en/articles/8044029-private-public-images) 控制作品是否公开，不是 ZDR 承诺。
 - **不能一律列为“不支持”**：[MiniMax](https://www.minimax.io/blog/update-on-url-access-in-forwarded-api-requests-20261124) 可由 B2B 客户申请；[DeepSeek 境内开放平台 API](https://cdn.deepseek.com/policies/zh-CN/deepseek-open-platform-privacy-policy.html) 的 ZDR 状态待核实；[FreeBuff](https://freebuff.com/privacy-policy) 标注 2026-12-26 生效的条款仅限部分模型或功能。
 
@@ -119,6 +119,8 @@
 
 <details>
 <summary>查看完整变更记录（含两条 v1.5 并行记录）</summary>
+
+- **2026-12-13（`v1.7` 补记）**：区分 Google Cloud 交互状态、Gemini Developer API 联网留存与 Workspace 聊天历史；补核 CommandCode 免费模型的 ZDR 开关，新增 Zro、dl.new、Inworld 与 Cuddler API 的分路由留存说明。
 
 - **2026-12-13（`v1.7` 全量复核）**：逐节复核 §一–§九 全部厂商与官方来源链接。更新 Google Gemini（Hydrogen / Transcribe 1 与 EFS Preview）、Mistral（stateless 端点与排除项）、xAI（SpaceXSI Docs）、Meta（Muse 系列）、阿里百炼（2026-12-09 政策）、Baseten（2026-12-10 Security Practices），补齐 Hyperbolic / Parasail / fal.ai / RunPod / Lepton / Portkey / OVHcloud / STACKIT 官方链接核实，并更新 Gladia EU 留存文档、Runway Enterprise ZDR 支持及 Adobe Firefly 新版 FAQ。
 
