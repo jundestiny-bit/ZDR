@@ -120,7 +120,7 @@
 <details>
 <summary>查看完整变更记录（含两条 v1.5 并行记录）</summary>
 
-- **2026-12-13（`v1.7` 补记）**：区分 Google Cloud 交互状态、Gemini Developer API 联网留存与 Workspace 聊天历史；补核 CommandCode 免费模型的 ZDR 开关，新增 Zro、dl.new、Inworld 与 Cuddler API 的分路由留存说明。
+- **2026-12-13（`v1.7` 补记）**：区分 Google Cloud 交互状态、Gemini Developer API 联网留存与 Workspace 聊天历史；补核 CommandCode 免费模型的 ZDR 开关，新增 Zro、dl.new、RouterPlus、Inworld 与 Cuddler API 的分路由留存说明。
 
 - **2026-12-13（`v1.7` 全量复核）**：逐节复核 §一–§九 全部厂商与官方来源链接。更新 Google Gemini（Hydrogen / Transcribe 1 与 EFS Preview）、Mistral（stateless 端点与排除项）、xAI（SpaceXSI Docs）、Meta（Muse 系列）、阿里百炼（2026-12-09 政策）、Baseten（2026-12-10 Security Practices），补齐 Hyperbolic / Parasail / fal.ai / RunPod / Lepton / Portkey / OVHcloud / STACKIT 官方链接核实，并更新 Gladia EU 留存文档、Runway Enterprise ZDR 支持及 Adobe Firefly 新版 FAQ。
 
