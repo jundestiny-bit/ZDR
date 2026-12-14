@@ -10,6 +10,7 @@
 ![PRs Welcome](https://img.shields.io/badge/社区纠错-PR%20%2F%20Issue%20Welcome-f97316?style=flat-square)
 
 <p>
+  <a href="#非-zdr-红黑榜速查">🚨 非 ZDR 速查</a> ·
   <a href="#判定图例">判定图例</a> ·
   <a href="#一风险与留存提示">一、风险与留存提示</a> ·
   <a href="#二基础模型厂商--官方云-api">二、基础模型</a> ·
@@ -84,6 +85,17 @@
 - **2026-11-28 (`v1.0`)**：首版全量扫描，覆盖基础模型、推理云、网关、聚合器、编程工具、语音与音视频工具；合并原补充扫描章节（原 §9）与全部官方来源链接，便于后续定期原地更新与 `git diff` 追踪。
 
 </details>
+
+---
+
+<a id="非-zdr-红黑榜速查"></a>
+
+## 🚨 非 ZDR / 明确留存厂商速查汇总
+
+> 本节前置汇总全表所有**明确无 ZDR（`❌`）、默认用于训练或存在免费档/标准版留存陷阱**的服务商（详细条款见正文对应章节及 [首页分层预警](./README.md#non-zdr)）：
+> - **🔴 默认可训练 / 转售（高风险）**：`FreeBuff`（2026-12-26 起部分模型/功能可训练并转授/出售）· `DeepSeek 开放平台 API`（境内加密去标识化输入/输出可能用于训练）· `Swarms Cloud`（全档默认训练并可能转授）· `DeepAI`（训练并可出售）· `Stability AI`（默认训练，需设置退出）· `美团 LongCat`（去标识化可训练，拒绝需联系客服）· `商汤 SenseNova`（托管服务去标识化可改进模型）
+> - **❌ 明确无 ZDR / 长期内容留存**：`Gemini Workspace`（18 个月 / 侧栏无限期）· `Cuddler API`（提示词 180 天 / 成片 30 天）· `HiAPI`（持久/静态留存 + 日志 90 天）· `Autom`（完整请求日志 90 天）· `dl.new`（免费层 90 天 / 抽样 7 天）· `七牛云`（无 AI 政策，监控日志 30 天）· `百度千帆`（可为排障/风控存储，无期限）· `Langfuse 托管版`（3–30 天）· `RunPod`（无全平台 ZDR，队列结果 30 分钟）· `PoYo` / `APIXO` / `Muapi` / `GlobalGPT` / `SCNet` · `Leonardo AI`（无 ZDR）
+> - **⚠️ 免费档 / 标准版 / 消费端陷阱**：`Morph`（普通档 ≤ 30 天）· `Fortytwo :free`（收集并训练）· `Zro Free`（可留并训练）· `RouterPlus`（普通端点加密留存）· `CommandCode`（默认 30 天，须传 `CMD_ZDR=1`）· `OpenCode Console`（多款免费模型留 30 天）· `Claude Code`（Pro/Max 消费端）· `AWS Kiro`（Free/个人付费可改进）· `GitHub Copilot`（个人版可训练）· `Windsurf Free`（无退出通道）· `阿里百炼国内订阅`（Token/Coding Plan 授权优化）· `Runway / Higgsfield / InVideo`（标准条款可训练）
 
 ---
 
