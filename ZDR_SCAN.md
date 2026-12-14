@@ -20,7 +20,8 @@
   <a href="#六语音--音视频--图像工具">六、语音与创意</a> ·
   <a href="#七特别标注与采购核查清单">七、双口径与采购核查</a> ·
   <a href="#八未知及不适用-zdr-判定的平台">八、未知与不适用</a> ·
-  <a href="#九主要官方来源">九、官方来源</a>
+  <a href="#九主要官方来源">九、官方来源</a> ·
+  <a href="./CHANGELOG.md">📜 变更日志</a>
 </p>
 
 </div>
@@ -32,59 +33,8 @@
 > 3. **覆盖原则与复核范围**：全量扫描表汇总三份来源文档中出现的厂商；两个日期不同的 `v1.5` 并行记录及 `v1.6` 均为定向 / 增量复核，不代表全表逐项复核。未复核条目保留既有快照；找不到或无法读取当前官方证据时标为待复核，不推测、不采信第三方导航站。
 > 4. **免责提示**：本文为公开资料快照，合规采购前请务必以官方页面原文、DPA 和业务条款为准。
 
-<details>
-<summary><b>🕒 查看版本变更日志（Changelog）</b></summary>
-
-- **2026-12-14（`v1.8` 增量复核与扩充）**：增量核对主流厂商并攻克多项待复核 / `❓` 条目，同时新增收录 **17 家**未覆盖服务商。主要变更：细化 OpenAI（`/v1/decisions`、`/v1/images`、`gpt-image-2.6`、`/v1/live/sessions` 及 CSAM 扫描例外）与 Anthropic ZDR 功能资格表；攻克 Cerebras（Privacy Policy §6）、AiHubMix（`❓→🟡`）、OpenDesign Go FAQ 原文、Continue.dev（`❓→🟡`），部分核实 Novita AI、PrimeRouter、Windsurf/Devin；§三新增 Crusoe Cloud、FriendliAI、CoreWeave、Featherless AI、Chutes、Requesty、Braintrust、Helicone、Langfuse、LiteLLM Proxy；§五新增 Claude Code、Zed AI、AWS Kiro、Augment Code；§六新增 LiveKit Inference、Vapi、Retell AI；§九同步补充官方一手来源。
-
-- **2026-12-14（`v1.7` 补记 · 定向复核）**：新增 LLM Gateway 的企业 ZDR、共享会话与内容审查例外；区分 Google Cloud 各模型的滥用日志与 Gemini Developer API 的交互记录，补充 Sail Research 的缓存和异步结果说明；单列 DevPass 的有状态响应、标记内容及上游留存边界。
-
-- **2026-12-13（`v1.7` 补记 · 二次复核）**：补录 Relace、Morph、ResetData 的直连推理条款和 Zed 的托管模型例外，区分 Inworld 托管文本、Responses 与实时会话的留存范围；将 OpenCode Go 的 Flash Fast 标为历史快照，补充 Console 的 NVIDIA 试用端点与 Seedream 5.5 例外。
-
-- **2026-12-13（`v1.7` 补记）**：区分 Google Cloud 交互状态、Gemini Developer API 联网留存与 Workspace 聊天历史；补核 CommandCode 免费模型的 ZDR 开关，新增 Zro、dl.new、RouterPlus、Inworld 与 Cuddler API 的分路由留存说明。
-
-- **2026-12-13（`v1.7` 全量复核）**：逐节复核 §一–§九 全部厂商与官方来源链接。主要更新：Google Gemini 新增 Gemini 4 Hydrogen / Transcribe 1 无状态 `store=false` ZDR 与 EFS ZDR Preview 说明；Mistral 细化 stateless 端点与排除项；xAI 文档更名 SpaceXSI Docs（2026-12-07）；Meta 扩充 Muse Spark / Wonder / Ember / Image / Code 覆盖列表；阿里百炼更新 2026-12-09 政策与 24h 缓存窗口；Baseten 更新 2026-12-10 Security Practices；Hyperbolic、Parasail、fal.ai、RunPod、Lepton、Portkey、OVHcloud、STACKIT 补齐现行官方链接与条款核实；§六 Gladia 补充 EU 新版留存文档（90 天会话 / 30 天录音）、Runway 企业页确认 Enterprise 支持 ZDR、Adobe Firefly 核实新版 FAQ 链接（不用 CC 订阅者内容训练）；PrimeRouter、Devin、Kling 等少量 JS 渲染或受限页面仍维持待复核。
-
-- **2026-12-12（`v1.6` 补记 · 二次复核）**：区分 Baseten 直连审计与 Vercel 网关准入，补核 fal.ai、RunPod 的队列结果留存，以及 Google Cloud、Copilot、OpenCode 和 OpenRouter 的具体模型路由。
-
-- **2026-12-12（`v1.6` 补记 · 核实）**：区分 OpenAI API 的后台完成窗口、Persistent 和视频原文件，补充 Sail Research 直连推理、OpenRouter 服务端工具与七牛云推理监控日志的留存边界。
-
-- **2026-12-11（`v1.6` 补记 · 核实）**：核实 Gemini 4 隐式缓存最长落盘 12 小时、Claude 异步工具与有状态消息线程的区别、Cloudflare Workers AI 原生推理范围及 OpenCode Flint 1.1 Free 的留存。 同日补核转写经 Files API 上传的文件独立留存 48 小时，可提前删除。
-
-- **2026-12-10（`v1.6` 补记 · 核实）**：用产品文档与合同复核 Groq、DeepInfra 和 DigitalOcean 的条件及例外；区分 Poe 临时聊天的消息与上传文件删除期限。
-
-- **2026-12-10（`v1.6` 补记）**：更正 SubQ 自助开启条件，新增 Meta 直连团队 ZDR 及滥用例外，核实 Cloudflare 托管 Ember 路由、OpenCode 接入 Google AI Ultra 试点的适用条款。
-
-- **2026-12-09（`v1.6` 补记）**：补充 Google Cloud 托管 Claude 的分模型留存、OpenCode Console 免费模型与 Batch 留存，并复核 Modal 独立审计与 Vercel 审计档的区别。
-- **2026-12-09（`v1.6` 补记 · 第四节续）**：第四节补充核对：lmuai、OpenStarry、CodingPass、OpenKodo 的留存期限已补入表格（依据为各官方页面）；PrimeRouter、OpenDesign 本次无法核实，待复核；CometAPI 不存储声明来自首页 FAQ。其余条目未复核。
-- **2026-12-09（`v1.6` 补记 · 第六节）**：抽核 AssemblyAI、Rev AI、ElevenLabs、HeyGen、Black Forest Labs 官方页面，与表中范围限定一致；Deepgram、Runway、Kling 官方页面本次无法读取，维持待复核。其余条目未复核。
-- **2026-12-09（`v1.6` 补记 · 第五节）**：Amp 的 🟢 标注为“符合条件模型”，其余走最低留存（MDR）；Devin 官方安全页本次无法读取，待复核。其余条目未复核。
-- **2026-12-09（`v1.6` 补记 · 第四节）**：补充 OpenRouter 的 CSAM 扫描与 Google Safety Retention 90 天留存说明；Poe 本次无法核实，待复核。
-- **2026-12-09（`v1.6` 补记 · 复核）**：第三节补充核对。Scaleway 官方页面称默认零数据留存，Serverless 异常时可能临时保存请求内容最长 2 周（已注明）；fal.ai、OVHcloud、Hyperbolic、Portkey、Novita AI、STACKIT 所引页面本次无法核实，待复核；Parasail 所引隐私政策未见推理内容留存条款，本次无法核实，待复核。其余条目未复核。
-- **2026-12-09（`v1.6` 补记 · 核实）**：第三节部分官方链接复核：Groq、RunPod 所引页面不支持表中结论，Cerebras、DeepInfra、DigitalOcean、Cloudflare 页面本次无法读取，均改为待复核；Fireworks、Baseten、Replicate、Nebius 与文档一致。其余条目未复核。
-- **2026-12-09（`v1.6` 补记 · 修正）**：修正阿里百炼政策日期与 ZDR 范围、DeepSeek 训练表述，并将 Google 隐式缓存“最多 12 小时”标为待复核；其余条目沿用远端版本。
-- **2026-12-08（`v1.6` 补记）**：核实 CodingPass 网关调查留存例外、OpenKodo 分路由上游留存及 Cloudflare AI Gateway 新建网关多上游路由默认值。
-- **2026-12-07（`v1.6` 补记）**：全网复核 Leonardo Private Mode、Kimi 文件排除范围、Rev AI 现行安全页、LLM Gateway 标记内容例外与 Nebius 缓存边界。
-- **2026-12-07（`v1.6` 补记）**：新增 LLM Gateway 托管版的 Responses、Batch 与企业 ZDR 留存边界。
-- **2026-12-07（`v1.6` 补记）**：补充 Kimi Hosted Agents 的记忆历史与删除边界，以及 Nebius ZDR 下的 Serverless / 专用端点缓存差异。
-- **2026-12-07（`v1.6` 补记）**：新增 SubQ 直连 API 的会话与文件留存边界；补充 GitHub Copilot 的 Gemini 缓存留存。
-- **2026-12-06（`v1.6` 补记）**：补充阿里百炼国内个人 / 团队套餐的数据使用边界，以及 GitHub Copilot Actions 与云沙箱的会话留存 / 可见性差异。
-- **2026-12-06（`v1.6` 补记）**：补充 Gemini Developer API 的 Gemini 4 隐式缓存落盘及 ZDR 例外，更新 OpenCode 第三方登录和托管邮件留存边界。
-- **2026-12-05（`v1.6` 补记）**：补充 Google Cloud Deferred 异步调用的 7 天状态留存与 ZDR 例外。
-- **2026-12-04（`v1.6` 补记）**：补充 OpenDesign 桌面遥测、OpenRouter Batch 与 DigitalOcean Signals 的留存例外。
-- **2026-12-04（`v1.6` 补记）**：补充 Straitly 的 Responses 会话与错误日志例外，以及 OpenScale 账户级 ZDR 的既有记录删除影响。
-- **2026-12-03（`v1.6` 补记）**：补充 Bedrock OpenAI PSP 预览的安全留存边界、Perplexity Orchestrator 的 Ergo 路由限制，以及 OpenCode Go 两款模型留存。
-- **2026-12-03 (`v1.6`)**：增补 Google Cloud OpenAI 旗舰模型项目级 ZDR、Bedrock 推理与 Claude Managed Agents 会话的留存边界，新增 Fortytwo 付费 / 免费端点对照。
-- **2026-12-03 (`v1.5` 本地并行版本)**：定向复核官方原始材料，修正 FreeBuff 条款适用范围、DeepSeek API 训练与日志证据区分、Bedrock `none` 配置要求、Azure MAM 终止时间、Anthropic 具体型号 / EFS 口径、Together 部分样本泄露范围、Modal 审计产品范围、Vercel 审计状态、MiniMax URL 处理与 B2B ZDR、OpenRouter 公告时点数量、OpenAI ZDR 审批 / 端点例外、Google Cloud 服务与模型范围、阿里百炼留存和有状态功能表述；§九 补充官方来源。本次为定向复核，不代表全表逐项复核；其他记录未变更不等于已重新验证。
-- **2026-12-02 (`v1.5` 远端并行版本)**：细化 Fireworks 账户级推理 ZDR、Vercel BYOK 密钥回退及 CodingPass 网关与上游留存边界。风险等级不变；保留远端原始记录日期，不并入 2026-12-03 本地记录。
-- **2026-12-01 (`v1.4`)**：增量复核官方来源。主要变化：OpenRouter 2026-11-22 披露推理商数据处理事件，下架 3 家 provider、取消 125 个端点 ZDR 资格并通知可能受影响客户，恢复 ZDR 须保证与验证；Vercel AI Gateway 2026-11-23 上线 Audited ZDR 档，独立安全公司审源码 / 基础设施 / 实时流量，首发 Baseten / Modal / Wafer，报告预计 2026-12-08 发布；Anthropic EFS 2026-11-23 进入 beta，Sealed Safety Data 加密副本存客户自有云桶；阿里百炼留存政策 2026-11-17 更新（有状态文件 48h 内删）；§九 新增对应官方来源。无变化条目保留原结论。
-> 历史记录说明：以上为 v1.4 当时记录，不作为当前事实；其中 Vercel 首发 provider 的审计 / 纳入状态及阿里百炼政策日期 / 范围已由 v1.5 收窄或标为未核实，当前口径以 v1.5 / v1.6 正文为准。
-- **2026-11-30 (`v1.3`)**：全量复核 80+ 厂商官方页面。主要变化：MiniMax 确认 B2B 可申请 ZDR（❌→🟡）；腾讯混元国际站新加坡 / 法兰克福 / 硅谷均可启用 ZDR（🟡→✅）；智谱拆分 Z.ai API DPA（不存客户输入 / 生成内容）与 bigmodel.cn（无 ZDR，仅承诺未经同意不训练），删除无官方依据的「数据内容不留存申请机制」；Kling 拆分 API 与消费端口径；SCNet 隐私声明链接失效（❌/❓）；LinkModel 官方声明默认 ZDR（🟡→🟢）、Charm Hyper Team / 预付 always ZDR（🟡→✅）；SambaNova / Modal / Lambda / Novita 证据降级或修正；Runway / Higgsfield 标准条款可训练；§八 CatPaw / LongCat / xKiro / OpenStarry 升级并移入对应章节；修正 FreeBuff / DeepAI / HiAPI / APIXO / PrimeRouter / Poe / InVideo / Stability 等无原文支持表述；§九 失效链接更新。无变化条目保留原结论。
-- **2026-11-29 (`v1.2`)**：补充扫描 §三推理云 / GPU 云 / AI 网关与 §六语音 / 音视频 / 图像工具。主要变化：Baseten 异步推理排队从 24h 更正为 72h；Wafer 明确元数据约 13 个月且仅转发已批准后端；Nebius 补充备份排除；Replicate 删除未获当前文档支持的 model badge 说法；OVHcloud AI Endpoints 原文仅留计费数据（6 个月说法限 AI Assistant 另产品）；GreenPT 官网未给固定留存期 / DPA；AssemblyAI LLM Gateway 零留存限签 BAA；ElevenLabs ZRM 覆盖端点细化；Runway Trust Center 未公开零留存承诺；PixVerse / Vidu 由 ❓ 升级为 🟡；Black Forest Labs Managed API 标为零留存。无变化条目保留原结论。
-- **2026-11-29 (`v1.1`)**：分层复核高风险 12 条、基础模型厂商、聚合器与编程工具关键条目。主要变化：**智谱 bigmodel.cn 上线「数据内容不留存」申请机制**（企业 / 开发者，2026-09）；**腾讯混元国际站 ZDR 扩至新加坡 / 硅谷**，法兰克福计划 2026 Q4；**OpenAI ZDR 扩展至前沿模型**（Private Safety Processing），**Anthropic 新增 EFS ZDR**；**Azure 宣布将撤销 2026-11-01 当日及之后上线模型的 Modified Abuse Monitoring（停用日期另行公布）**；**Atlas Cloud 口径下调为企业审批**；**Together AI 披露 2026-06/07 prompt 泄露事件**；**Fireworks 2026-11 Notion 事件**；**通义灵码 / 文心快码 / CodeBuddy / Trae 由 ❓ 升级为 🟡**（官方承诺不存储 / 不训练代码）；JetBrains 明确 ZDR 仅对 OpenAI provider 生效；OpenRouter 新增 Safety Retention 档与 CSAM 在途筛查。无变化条目保留 v1.0 结论。
-- **2026-11-28 (`v1.0`)**：首版全量扫描，覆盖基础模型、推理云、网关、聚合器、编程工具、语音与音视频工具；合并原补充扫描章节（原 §9）与全部官方来源链接，便于后续定期原地更新与 `git diff` 追踪。
-
-</details>
+> [!NOTE]
+> **最近更新（2026-12-14 · `v1.8` 增量复核与扩充）**：增量核对 OpenAI / Anthropic 功能资格，攻克 Cerebras / AiHubMix / OpenDesign / Continue.dev 等待复核条目，新增收录 **17 家**服务商，并前置非 ZDR 速查汇总。完整版本记录已独立归档至 **[📜 CHANGELOG.md](./CHANGELOG.md)**。
 
 ---
 
