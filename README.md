@@ -29,25 +29,50 @@
 
 <a id="non-zdr"></a>
 
-## 🚨 哪些服务不适合要求零留存的请求？
+## 🚨 哪些厂商 / 平台不符合 ZDR？（按风险分层预警）
 
-以下为当前扫描中**极高 / 高风险**及**明确存在内容留存 / 训练条款**的代表性服务与路由（按风险与留存特征精简置顶）：
+> 以下清单同步自 [ZDR_SCAN.md](./ZDR_SCAN.md)，按**「训练/转售风险 → 全量/长期内容留存 → 免费档与局部陷阱」**三层置顶展示，方便采购与开发第一时间排雷。
 
-| 服务及范围 | 风险 / 留存特征 | 关键事实与建议 |
+### 1.1 🔴 极高 / 高风险：默认用于训练、可能转授 / 出售或强合规风险
+
+| 服务及范围 | 风险 / 标注 | 关键事实与建议 |
 | :--- | :---: | :--- |
-| **FreeBuff** · 部分模型 / 功能 | 🔴 极高 | [隐私政策](https://freebuff.com/privacy-policy)标明 2026-12-26 生效；特定模型 / 功能收集 Prompt、项目代码与 agent traces 用于训练并可能转授 / 出售；严禁传入敏感代码与客户数据 |
-| **DeepSeek 开放平台 API** · 中国境内 | 🔴 极高 | [开放平台隐私政策](https://cdn.deepseek.com/policies/zh-CN/deepseek-open-platform-privacy-policy.html)（2026-11-11 生效）：除另有书面约定外，经加密与去标识化的输入 / 输出可能用于模型开发与训练；ZDR 状态待核实，敏感场景勿用 |
-| **Swarms Cloud** · 各云套餐默认 | 🟠 高 | Free / Pro / Premium / 按量全档默认将 Agent 交互与补全用于训练或评测；退出仅影响新数据，不删除历史；默认按非 ZDR 处理 |
-| **百度千帆** · 托管服务 | 🟡 中高 | 输入、输出和知识文档不用于训练，但可为排障、风控、性能优化等目的存储；无 ZDR、无固定期限、无自助开关 |
+| **FreeBuff** · 部分模型 / 功能 | 🔴 极高（`❌ / ❓`） | [隐私政策](https://freebuff.com/privacy-policy)标明 2026-12-26 生效；特定模型 / 功能收集 Prompt、项目代码与 agent traces 用于训练并可能转授 / 出售；严禁传入敏感代码与客户数据 |
+| **DeepSeek 开放平台 API** · 中国境内 | 🔴 极高（`🟡 / ❓`） | [开放平台隐私政策](https://cdn.deepseek.com/policies/zh-CN/deepseek-open-platform-privacy-policy.html)（2026-11-11 生效）：除另有书面约定外，经加密与去标识化的输入 / 输出可能用于模型开发与训练；ZDR 状态待核实，敏感场景勿用 |
+| **Swarms Cloud** · 各云套餐默认 | 🟠 高（`❌`） | Free / Pro / Premium / 按量全档默认将 Agent 交互与补全用于训练 / 微调 / 评测并可能转授；退出仅影响新数据，不删除历史 |
+| **DeepAI** · 全站 | ❌ 无 ZDR | 收集 User Content 用于训练模型，且可向第三方出售 Identifiers 与 User Content；仅可退出训练，无 ZDR |
+| **Stability AI** · 全站 | ❌ 无 ZDR | 2026-09-30 政策：Inputs / Outputs 用于训练 / 微调 / 评估（可在 Account Settings 退出），按合理必要保留，无 ZDR |
+| **美团 LongCat（龙猫）** · 国内站 | ❌ 无 ZDR | 保留问答历史；去标识化的输入和回复可用于训练，拒绝训练需联系客服、无自助开关（[隐私政策](https://longcat.ai/privacy/zh/privacy-policy/)） |
 | **商汤 SenseNova** · 托管服务 | ❌ 无 ZDR | 服务期及约定缓冲期内存储业务数据，去标识化后可用于改进 / 开发模型；勿与私有化部署混为一谈 |
-| **美团 LongCat** · 国内站 | ❌ 无 ZDR | 保留问答历史；去标识化的输入和回复可用于训练，拒绝训练需联系客服（[隐私政策](https://longcat.ai/privacy/zh/privacy-policy/)） |
-| **HiAPI** · 托管生成；**Autom** · `autom.dev` | 🟡 中 | HiAPI 临时生成文件约 7 天、持久文件至删除、静态文件永久保存，API 日志默认 90 天；Autom 完整请求日志保留 3 个月（90 天） |
 
-> [!WARNING]
-> **只限指定模型或路由的隐蔽陷阱**：
-> - **OpenCode Console**：[Muse Ember 1.1 Free](https://opencode.ai/docs/console/models/#privacy) 不训练，但留存 30 天。同名的 [CommandCode 免费版](https://commandcode.ai/docs/resources/pricing-limits)可显式开启 `CMD_ZDR=1`，不是默认零留存。
-> - **Morph 直连**：[普通付费和免费档](https://www.morphllm.com/zdr)均可留存输入和输出至多 30 天；独享端点也须另签企业 ZDR 附录，安全审查另有例外。
-> - **Fortytwo 直连**：[Flash 1017 `:free`](https://docs.fortytwo.network/docs/data-handling) 收集输入和输出并可用于训练，不能与默认内容 ZDR 的付费同名模型混用结论。
+### 1.2 ❌ 明确无 ZDR：全站或托管服务存在长期内容留存
+
+| 类别 | 服务商 | 标注 | 留存期限与关键风险 |
+| :--- | :--- | :---: | :--- |
+| **国产云** | **百度千帆** · 托管服务 | ❌ | 输入、输出与知识文档虽不用于训练，但可为排障、风控、性能优化等目的存储；无 ZDR、无固定期限、无自助开关（私有化部署除外） |
+| **国产云** | **七牛云** · 托管服务 | ❌ | 无 AI 数据政策，服务终止前按协议留存；[推理监控日志导出](https://developer.qiniu.com/aitokenapi/13420/log-download-api)约 30 天，运营数据可用于改进服务 |
+| **聚合中转** | **HiAPI** | ❌ | 生成结果存其存储（temp ≈ 7 天 / persistent 至删除 / static 永久），API 调用日志默认 90 天；无 ZDR |
+| **聚合中转** | **Autom**（`autom.dev`） | ❌ | 完整 API 请求日志保留 3 个月（90 天），之后仅留 method / URL / 响应时间至合同结束；无 ZDR |
+| **聚合中转** | **PoYo** | ❌ | 收集并保留 Content Data（prompt / 图 / 视频 / 音乐 / chat）与 API Usage Data 至邮件申请删除；无 ZDR |
+| **聚合中转** | **APIXO** | ❌ | 收集 prompt、请求参数、输出与运营 / 安全日志并按「必要」保留，无固定天数；无 ZDR |
+| **聚合中转** | **Muapi** | ❌ | 子处理商含 AWS EC2 / RDS / S3 与模型商，保留期随账户存续；无 ZDR |
+| **聚合中转** | **GlobalGPT** | ❌ | 收集 User Content 与日志，删号不自动清除、备份可能残留；仅 Business 承诺不训练；无 ZDR |
+| **聚合中转** | **SCNet 国家超算互联网** | ❌ / ❓ | 隐私声明页多次 404，无零留存承诺；停用账号存储仍在、删户才删环境，按无 ZDR 处理 |
+| **聚合中转** | **dl.new** | ❌ | 免费层会话摘要与审核决定留 **90 天**；托管 DeepSeek 抽样留 **7 天**、标记会话留 **90 天**，部分上游允许训练 |
+| **媒体生成** | **Cuddler API** | ❌ | 提示词与 Webhook 副本留 **180 天**、成片及上传文件 **30 天**、图片 / 语音 **7 天**；Kling 4.0 上游（Higgsfield）可训练 |
+| **办公套件** | **Gemini（Google Workspace）** | ❌ | 独立端默认留 **18 个月**；Gmail / Docs 侧栏默认**无限期**保留，非 API ZDR |
+| **图像工具** | **Leonardo AI** | ❌ | 无 ZDR；Private Mode 仅控制是否公开（关闭即公开到 feed 并授权 Leonardo 使用 / 分发） |
+| **可观测/GPU** | **Langfuse**（托管版）/ **RunPod** | ❌ / 🟡 | Langfuse 托管版无 ZDR（最短 3 天、删后备份 30 天）；RunPod 无全平台 ZDR，Serverless `/run` 结果留 30 分钟 |
+
+### 1.3 ⚠️ 局部陷阱与双口径非 ZDR（免费版 / 标准版 / 消费端不适用）
+
+| 陷阱类型 | 典型服务商 | 为什么不符合 ZDR？ |
+| :--- | :--- | :--- |
+| **免费 / 普通档留存** | **Morph** · **Fortytwo** · **Zro** · **RouterPlus** · **CommandCode** | Morph 普通付费与免费档留存 **≤ 30 天**（须签企业 ZDR 附录）；Fortytwo `:free` 收集输入输出并可训练；Zro Free 每日赠额可留正文并训练；RouterPlus 普通端点默认加密留存；CommandCode 默认非 ZDR 留 30 天（须传 `CMD_ZDR=1`） |
+| **路由免费模型** | **OpenCode Console** | `Muse Ember 1.1 Free` / `Flint 1.1 Free` 留存 30 天（Flint 可用于改进）；`NVIDIA` 免费试用端点记录数据用于改进；`GPT-6.3 Astra` 留 30 天 |
+| **编程订阅消费端** | **Claude Code** · **AWS Kiro** · **GitHub Copilot** · **Windsurf** | Claude Code Pro / Max 消费端非 ZDR；Kiro Free / 个人付费默认可改进且 Free 滥用留 60 天；Copilot 个人版默认可训练、Actions 会话留 28 天；Windsurf Free 无退出通道 |
+| **国内订阅授权** | **阿里百炼国内订阅** | [服务协议 §5.2.2](https://terms.alicdn.com/legal-agreement/terms/common_platform_service/20230728213935489/20230728213935489.html) 明确授权阿里云存储并使用 Token Plan 个人版 / Coding Plan 输入输出用于模型优化 |
+| **创意标准条款** | **Runway** · **Higgsfield** · **InVideo AI** | Runway 标准 ToS §4.4 与 Higgsfield 标准政策 §2.3 均允许用 Inputs / Outputs 训练（Runway 仅 Enterprise 支持 ZDR）；InVideo 非 EEA / UK 默认可训练且日志留 12 个月 |
 
 <a id="风险与留存提示"></a>
 
