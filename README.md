@@ -4,7 +4,7 @@
 
 **查一家服务是否保留提示词、代码或输出，先看具体产品、套餐和调用方式。**
 
-![Last Updated](https://img.shields.io/badge/最后更新-2026--12--13-blue?style=flat-square)
+![Last Updated](https://img.shields.io/badge/最后更新-2026--12--14-blue?style=flat-square)
 ![Version](https://img.shields.io/badge/版本-v1.7%20全量复核-0ea5e9?style=flat-square)
 ![Risks](https://img.shields.io/badge/风险与留存提示-12%20条-ef4444?style=flat-square)
 ![PRs Welcome](https://img.shields.io/badge/社区纠错-PR%20%2F%20Issue%20Welcome-f97316?style=flat-square)
@@ -116,10 +116,14 @@
 
 ## 🕒 最近更新（Changelog）
 
+最近一次定向复核：**2026-12-14**（LLM Gateway、Google Gemini、Sail Research）。
+
 最近一次全量复核：**2026-12-13**（`v1.7` 全量复核），逐节核对 `ZDR_SCAN.md` §一–§九 全部厂商与官方来源链接。
 
 <details>
 <summary>查看完整变更记录（含两条 v1.5 并行记录）</summary>
+
+- **2026-12-14（`v1.7` 补记 · 定向复核）**：新增 LLM Gateway 的企业 ZDR、共享会话与内容审查例外；区分 Google Cloud 各模型的滥用日志与 Gemini Developer API 的交互记录，补充 Sail Research 的缓存和异步结果说明。
 
 - **2026-12-13（`v1.7` 补记 · 二次复核）**：补录 Relace、Morph、ResetData 的直连推理条款和 Zed 的托管模型例外，区分 Inworld 托管文本、Responses 与实时会话的留存范围；将 OpenCode Go 的 Flash Fast 标为历史快照，补充 Console 的 NVIDIA 试用端点与 Seedream 5.5 例外。
 
