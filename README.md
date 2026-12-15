@@ -4,8 +4,8 @@
 
 **查一家服务是否保留提示词、代码或输出，先看具体产品、套餐和调用方式。**
 
-![Last Updated](https://img.shields.io/badge/最后更新-2026--12--14-blue?style=flat-square)
-![Version](https://img.shields.io/badge/版本-v1.8%20增量复核与扩充-0ea5e9?style=flat-square)
+![Last Updated](https://img.shields.io/badge/最后更新-2026--12--15-blue?style=flat-square)
+![Version](https://img.shields.io/badge/版本-v1.8%20定向复核-0ea5e9?style=flat-square)
 ![Risks](https://img.shields.io/badge/风险与留存提示-12%20条-ef4444?style=flat-square)
 ![PRs Welcome](https://img.shields.io/badge/社区纠错-PR%20%2F%20Issue%20Welcome-f97316?style=flat-square)
 
@@ -73,6 +73,7 @@
 | **RouterPlus** | 普通非专属端点默认加密留存请求正文 | 须在组织策略开启或使用专属 ZDR 路由 |
 | **CommandCode** | 默认请求留存 **30 天**（非 ZDR） | 必须显式传 `CMD_ZDR=1` 或 `x-cmd-zdr: 1`（无合规上游则返回 422） |
 | **OpenCode Console** | `Muse Ember 1.1 Free` / `Flint 1.1 Free` 留 **30 天**；`NVIDIA` 免费试用记录数据；`GPT-6.3 Astra` 留 30 天 | 仅 Console 免费 `DeepSeek V4.1 Flash` / `Hy4 flash` 有供应商零留存承诺 |
+| **Muse Code** | [订阅版](https://dev.meta.ai/docs/muse-code/subscriptions#contributor-mode)在新设备首次交互时默认打开 Contributor，允许用代码等内容训练 | 逐台关闭；退出训练不等于 ZDR，直连须使用获批团队密钥（见扫描表 §二、§五） |
 | **Claude Code** | Pro / Max 消费端非 ZDR | 商业 API 继承 Legacy ZDR；Enterprise 可启用独立组织级 Claude Code ZDR |
 | **AWS Kiro** | Free / 个人付费默认可改进（可退出）且 Free 滥用留 **60 天** | 仅 Enterprise 不用于改进并支持日志入自有 S3（仍无完整 ZDR 开关） |
 | **GitHub Copilot** | Free / Pro / Pro+ / Max 个人版默认可训练；Actions 会话留 28 天 | 升级 Business / Enterprise 并关闭对应功能，注意云沙箱快照留存 |
@@ -147,7 +148,7 @@
 
 ## 🕒 最近更新（Changelog）
 
-最近一次增量复核与扩充：**2026-12-14**（`v1.8` 增量复核与扩充）：增量核对 OpenAI / Anthropic 功能资格，攻克 Cerebras / AiHubMix / OpenDesign / Continue.dev 等待复核条目，新增收录 **17 家**服务商，并重构首页非 ZDR 分层预警。
+最近一次定向复核：**2026-12-15**（`v1.8` 补记）：区分 DeepSeek V4.1 Flash 1214 的直连与网关留存，补充 Muse Code 订阅默认训练授权及 LLM Gateway 标记内容例外。
 
 👉 **[📜 查看完整变更记录（CHANGELOG.md）](./CHANGELOG.md)**（含 `v1.0` 至 `v1.8` 全部迭代与两条并行 `v1.5` 记录）
 
