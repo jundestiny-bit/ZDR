@@ -6,6 +6,8 @@
 
 ---
 
+- **2026-12-15（`v1.8` 补记 · 定向复核）**：新增 Inference.net，区分 DeepSeek V4.1 Flash 1214 直连与 Vercel 路由；补核 Cloudflare Workers AI、OpenCode Go、OpenDesign Go 和 OpenKodo 的适用范围。区分 Meta Spark Contributor 按量端点下线计划与 Muse Code 订阅训练授权，细化 LLM Gateway 标记内容及 EU 端点例外。
+
 - **2026-12-14（`v1.8` 增量复核与扩充）**：增量核对 OpenAI（`/v1/decisions`、`/v1/images`、`/v1/live/sessions`、CSAM 扫描例外）与 Anthropic ZDR 功能资格表；攻克 Cerebras、AiHubMix（`❓→🟡`）、OpenDesign Go FAQ、Continue.dev（`❓→🟡`），部分核实 Novita AI、PrimeRouter、Windsurf/Devin；新增收录 **17 家**服务商（Crusoe Cloud、FriendliAI、CoreWeave、Featherless AI、Chutes、Requesty、Braintrust、Helicone、Langfuse、LiteLLM Proxy、Claude Code、Zed AI、AWS Kiro、Augment Code、LiveKit Inference、Vapi、Retell AI）；首页重构为分层预警结构，并在全量扫描表顶部增加非 ZDR 速查汇总。
 
 - **2026-12-14（`v1.7` 补记 · 定向复核）**：新增 LLM Gateway 的企业 ZDR、共享会话与内容审查例外；区分 Google Cloud 各模型的滥用日志与 Gemini Developer API 的交互记录，补充 Sail Research 的缓存和异步结果说明；单列 DevPass 的有状态响应、标记内容及上游留存边界。
