@@ -6,6 +6,8 @@
 
 ---
 
+- **2026-12-16（`v1.9` 全渠道核实）**：通过 Gemini App 分两批全量核实 §二–§八 全部厂商与官方来源链接（并整合 12-15/12-16 定向复核成果）。主要更新：Google Gemini `gemini-4-argon` 已于 2026-12-15 正式自动迁至 `gemini-4-carbon`；Cohere 补充 Encrypted Vault TEE/OHTTP 细节并更新 `/v2/changelog` 路径；AI21 Labs 补充 Trust Center 多项合规认证；Vercel AI Gateway 发布 `audited-zdr` 独立文档（Standard / Strict 与工具白名单），支持表已将 Baseten 标为 `Last audited Dec 9, 2026`；Novita AI ToS §10.2（2026-11-30）确立托管模型默认 ZDR；Portkey 更名为 PRISMA AIRS AI Gateway；Lambda Inference API 确认已于 2025-09-25 下线（`❌ / 不适用`）；CommandCode `Muse Ember 1.1 Free` 免费期结束并更新 5 款免费模型清单；SCNet 检出官方 CDN《隐私政策声明》PDF；Deepgram 补充 2027-01-31 美国驻留迁移截止日与区域+opt-out 联动要求；AssemblyAI 补充 LLM Gateway 零留存口径；HappyHorse 取得 `happyhorse.mov` 隐私政策并由 `❓` 升级为 `❌`；Kling AI 更新国际站迁移 URL；§九同步补充/修正全部一手来源链接。
+
 - **2026-12-16（`v1.8` 补记 · 定向复核）**：确认 DeepSeek Files 默认不过期，区分硬盘缓存与网络日志期限，单列 Harness 训练授权及会话日志。补充 Vercel Audited ZDR 的 Standard / Strict 区别、Baseten 审计日期与 Modal 直连范围。核对百炼和 Perplexity 遇到不支持 ZDR 的模型时的处理方式。更新 OpenCode Go、OpenDesign Eco、OpenKodo 与 ClinePass 的逐路由说明。
 
 - **2026-12-15（`v1.8` 补记 · 定向复核）**：新增 Inference.net，区分 DeepSeek V4.1 Flash 1214 直连与 Vercel 路由；补核 Cloudflare Workers AI、OpenCode Go、OpenDesign Go 和 OpenKodo 的适用范围。区分 Meta Spark Contributor 按量端点下线计划与 Muse Code 订阅训练授权，细化 LLM Gateway 标记内容及 EU 端点例外。

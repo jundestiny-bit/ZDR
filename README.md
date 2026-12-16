@@ -5,7 +5,7 @@
 **查一家服务是否保留提示词、代码或输出，先看具体产品、套餐和调用方式。**
 
 ![Last Updated](https://img.shields.io/badge/最后更新-2026--12--16-blue?style=flat-square)
-![Version](https://img.shields.io/badge/版本-v1.8%20定向复核-0ea5e9?style=flat-square)
+![Version](https://img.shields.io/badge/版本-v1.9%20全渠道核实-0ea5e9?style=flat-square)
 ![Risks](https://img.shields.io/badge/风险与留存提示-12%20条-ef4444?style=flat-square)
 ![PRs Welcome](https://img.shields.io/badge/社区纠错-PR%20%2F%20Issue%20Welcome-f97316?style=flat-square)
 
@@ -53,6 +53,7 @@
 | :--- | :--- | :---: | :--- | :--- |
 | **Gemini（Google Workspace）** | 办公套件 | ❌ | 独立端默认 **18 个月**；Gmail / Docs 侧栏默认**无限期**保留，非 API ZDR | 改用 Google Cloud Vertex / Agent Platform 并按项目配置 ZDR |
 | **Cuddler API** | 媒体生成 | ❌ | 提示词与 Webhook 留 **180 天**、成片及上传文件 **30 天**、图片 / 语音 **7 天**；Kling 4.0 上游（Higgsfield）可训练 | 勿作 ZDR 网关；音视频改用 ElevenLabs Enterprise ZRM / LiveKit |
+| **HappyHorse** | 媒体生成 | ❌ | 官方 `happyhorse.mov` [隐私政策](https://happyhorse.mov/zh/legal/privacy)（2026-04-21）：生成视频**留存至手动删除或注销**，并收集提示词 / 视频用于安全分类器训练与安全审查 | **无 ZDR**；敏感素材禁用 |
 | **HiAPI** | 聚合中转 | ❌ | 持久文件至删除 / 静态文件**永久** / 临时文件 ≈ 7 天，API 日志默认 **90 天** | **无 ZDR**；改用 OpenRouter ZDR / Requesty 组织级 ZDR |
 | **Autom**（`autom.dev`） | 聚合中转 | ❌ | 完整 API 请求日志保留 **90 天**（3 个月），之后仅留 method / URL / 响应时间至合同结束 | **无 ZDR**；注意区分 `tryautom.com`（另一公司） |
 | **dl.new** | 聚合中转 | ❌ | 免费层会话摘要与审核决定留 **90 天**；托管 DeepSeek 抽样留 **7 天**、标记会话留 **90 天**，部分上游允许训练 | 非端到端 ZDR；仅自带密钥直连按上游条款 |
@@ -61,7 +62,7 @@
 | **RunPod** | GPU 云 | ❌ / 🟡 | 无全平台 ZDR；Serverless `/run` 异步结果留 **30 分钟**、`/runsync` 留 1–5 分钟 | 改用 CoreWeave / Crusoe / Baseten 等默认 ZDR 推理云 |
 | **百度千帆** | 国产云 | ❌ | 无固定期限：输入 / 输出 / 知识文档虽不训练，但可为排障、风控、性能优化存储 | 仅**私有化部署**可绕开托管留存 |
 | **PoYo / APIXO / Muapi / GlobalGPT** | 聚合中转 | ❌ | 均按账户存续期或「合理必要」长期留存内容 / 日志，无固定删除天数（PoYo / GlobalGPT 删号不自动清） | **全面避坑**，勿用于任何非公开数据 |
-| **SCNet 国家超算互联网** | 国产算力 | ❌ / ❓ | 隐私声明页多次 404，停用账号存储仍在、删户才删环境，无零留存承诺 | 按无 ZDR 处理，敏感数据勿上云 |
+| **SCNet 国家超算互联网** | 国产算力 | ❌ / ❓ | 已在官方 CDN 检出[《隐私政策声明》PDF](https://mallcdn.accloud.cn/admin/%E9%9A%90%E7%A7%81%E6%94%BF%E7%AD%96%E5%A3%B0%E6%98%8E.pdf)（待人工直读正文），停用账号存储仍在、删户才删环境，无已核实零留存承诺 | 按无 ZDR 处理，敏感数据勿上云 |
 | **Leonardo AI** | 图像工具 | ❌ | 无 ZDR；Private Mode 仅控制是否公开（关闭即公开到 feed 并授权 Leonardo 使用 / 分发） | 商业敏感设计改用 BFL Enterprise 专用实例 |
 
 ### 1.3 ⚠️ 局部陷阱与双口径非 ZDR（免费版 / 标准版 / 消费端不适用）
@@ -72,7 +73,7 @@
 | **Fortytwo** | `deepseek-v4.1-flash-1017:free` 收集输入输出并可训练，关联账户最长 2 年 | 仅付费 ID `deepseek/deepseek-v4.1-flash-1017` 默认内容 ZDR |
 | **Zro** | Free 每日赠额可留正文与日志，且不享受不训练承诺 | 付费套餐、用量包或 Zro Tokens 覆盖请求不留正文（短期缓存除外） |
 | **RouterPlus** | 普通非专属端点默认加密留存请求正文 | 须在组织策略开启或使用专属 ZDR 路由 |
-| **CommandCode** | 默认请求留存 **30 天**（非 ZDR） | 必须显式传 `CMD_ZDR=1` 或 `x-cmd-zdr: 1`（无合规上游则返回 422） |
+| **CommandCode** | 默认请求留存 **30 天**（非 ZDR）；`Muse Ember 1.1 Free` 已于 12-15 结束免费期 | 必须显式传 `CMD_ZDR=1` 或 `x-cmd-zdr: 1`（无合规上游则返回 422） |
 | **OpenCode Console** | `Muse Ember 1.1 Free` / `Flint 1.1 Free` 留 **30 天**；`NVIDIA` 免费试用记录数据；`GPT-6.3 Astra` 留 30 天 | 仅 Console 免费 `DeepSeek V4.1 Flash` / `Hy4 flash` 有供应商零留存承诺 |
 | **Cline / ClinePass** | 使用托管服务时，[默认遥测](https://docs.cline.bot/enterprise-solutions/monitoring/telemetry#code-and-prompts)可含提示词和模型回复 | 可关闭遥测，推理留存另核上游条款 |
 | **Muse Code** | [订阅版](https://dev.meta.ai/docs/muse-code/subscriptions#contributor-mode)在新设备首次交互时默认打开 Contributor，允许用代码等内容训练 | 逐台关闭；退出训练不等于 ZDR，直连须使用获批团队密钥（见扫描表 §二、§五） |
@@ -150,9 +151,9 @@
 
 ## 🕒 最近更新（Changelog）
 
-最近一次定向复核：**2026-12-16**（`v1.8` 补记）：补核 DeepSeek 文件、缓存与 Harness 会话日志，区分 Vercel 两档审计要求、百炼与 Perplexity 的模型限制，更新 OpenCode Go 和 ClinePass 留存说明。
+最近一次全渠道核实：**2026-12-16**（`v1.9` 全渠道核实）：核实 §二–§八 全部厂商与官方来源，确认 Gemini Argon 迁移生效、Vercel `audited-zdr` 文档与 Baseten 审计标示、Novita ToS §10.2 ZDR、Portkey 更名及 Lambda 下线，并新增 HappyHorse（`❌`）等更新。
 
-👉 **[📜 查看完整变更记录（CHANGELOG.md）](./CHANGELOG.md)**（含 `v1.0` 至 `v1.8` 全部迭代与两条并行 `v1.5` 记录）
+👉 **[📜 查看完整变更记录（CHANGELOG.md）](./CHANGELOG.md)**（含 `v1.0` 至 `v1.9` 全部迭代与两条并行 `v1.5` 记录）
 
 ---
 
