@@ -4,7 +4,7 @@
 
 **查一家服务是否保留提示词、代码或输出，先看具体产品、套餐和调用方式。**
 
-![Last Updated](https://img.shields.io/badge/最后更新-2026--12--15-blue?style=flat-square)
+![Last Updated](https://img.shields.io/badge/最后更新-2026--12--16-blue?style=flat-square)
 ![Version](https://img.shields.io/badge/版本-v1.8%20定向复核-0ea5e9?style=flat-square)
 ![Risks](https://img.shields.io/badge/风险与留存提示-12%20条-ef4444?style=flat-square)
 ![PRs Welcome](https://img.shields.io/badge/社区纠错-PR%20%2F%20Issue%20Welcome-f97316?style=flat-square)
@@ -40,6 +40,7 @@
 | :--- | :--- | :---: | :--- | :--- |
 | **FreeBuff** | 部分模型 / 功能 | 🔴 极高（`❌ / ❓`） | [隐私政策](https://freebuff.com/privacy-policy)标明 2026-12-26 生效；特定模型 / 功能收集 Prompt、项目代码与 agent traces 用于训练并可能转授 / 出售 | **严禁传入敏感代码与客户数据**；通用 ZDR 范围待核 |
 | **DeepSeek 开放平台 API** | 中国境内开放平台 | 🔴 极高（`🟡 / ❓`） | [开放平台隐私政策](https://cdn.deepseek.com/policies/zh-CN/deepseek-open-platform-privacy-policy.html)（2026-11-11 生效）：除另有书面约定外，经加密与去标识化的输入 / 输出可能用于模型开发与训练；ZDR 状态待核实 | **敏感场景勿用**；改用已签署 ZDR 的推理云（如 Fireworks / Together / Baseten） |
+| **DeepSeek Harness** | 调用官方模型 | 🟠 高（`❌`） | [独立隐私政策](https://www.deepseek.com/harness/privacy/)：保留对话历史，加密与去标识化后的输入输出可能用于训练 | 按 §九联系退出训练；关闭会话日志上传不能代替退出 |
 | **Swarms Cloud** | Free / Pro / Premium / 按量 | 🟠 高（`❌`） | 全档默认将 Agent 交互与补全用于训练 / 微调 / 评测并可能转授；「No Data Tracking」或邮件退出仅影响新数据 | **默认按非 ZDR 处理**；改用本地开源编排或 ZDR 直连 API |
 | **DeepAI** | 全站 | ❌ 无 ZDR | 收集 User Content 用于训练模型，且可向第三方出售 Identifiers 与 User Content | 仅可退出训练，**无 ZDR**；敏感任务禁用 |
 | **Stability AI** | 全站（非企业定制） | ❌ 无 ZDR | 2026-09-30 政策：Inputs / Outputs 用于训练 / 微调 / 评估（可在 Account Settings 退出），按合理必要保留 | **无 ZDR**；图像生成改用 Black Forest Labs Managed API |
@@ -73,12 +74,13 @@
 | **RouterPlus** | 普通非专属端点默认加密留存请求正文 | 须在组织策略开启或使用专属 ZDR 路由 |
 | **CommandCode** | 默认请求留存 **30 天**（非 ZDR） | 必须显式传 `CMD_ZDR=1` 或 `x-cmd-zdr: 1`（无合规上游则返回 422） |
 | **OpenCode Console** | `Muse Ember 1.1 Free` / `Flint 1.1 Free` 留 **30 天**；`NVIDIA` 免费试用记录数据；`GPT-6.3 Astra` 留 30 天 | 仅 Console 免费 `DeepSeek V4.1 Flash` / `Hy4 flash` 有供应商零留存承诺 |
+| **Cline / ClinePass** | 使用托管服务时，[默认遥测](https://docs.cline.bot/enterprise-solutions/monitoring/telemetry#code-and-prompts)可含提示词和模型回复 | 可关闭遥测，推理留存另核上游条款 |
 | **Muse Code** | [订阅版](https://dev.meta.ai/docs/muse-code/subscriptions#contributor-mode)在新设备首次交互时默认打开 Contributor，允许用代码等内容训练 | 逐台关闭；退出训练不等于 ZDR，直连须使用获批团队密钥（见扫描表 §二、§五） |
 | **Claude Code** | Pro / Max 消费端非 ZDR | 商业 API 继承 Legacy ZDR；Enterprise 可启用独立组织级 Claude Code ZDR |
 | **AWS Kiro** | Free / 个人付费默认可改进（可退出）且 Free 滥用留 **60 天** | 仅 Enterprise 不用于改进并支持日志入自有 S3（仍无完整 ZDR 开关） |
 | **GitHub Copilot** | Free / Pro / Pro+ / Max 个人版默认可训练；Actions 会话留 28 天 | 升级 Business / Enterprise 并关闭对应功能，注意云沙箱快照留存 |
 | **Windsurf** | Free 版默认可能训练且**无退出通道** | 升级付费版并关闭训练，或 Enterprise 签 DPA |
-| **阿里百炼国内订阅** | [服务协议 §5.2.2](https://terms.alicdn.com/legal-agreement/terms/common_platform_service/20230728213935489/20230728213935489.html) 授权存储并用于模型优化（Token Plan 个人 / Coding Plan） | 改用国际站 API 企业工作区并对列明模型开启 ZDR |
+| **阿里百炼国内订阅** | [服务协议 §5.2.2](https://terms.alicdn.com/legal-agreement/terms/common_platform_service/20230728213935489/20230728213935489.html) 授权存储并用于模型优化（Token Plan 个人 / Coding Plan） | [国际站企业工作区](https://www.alibabacloud.com/help/en/model-studio/data-retention-policy.md)开启 ZDR 后仅覆盖适用模型，**不支持的模型仍放行并按默认政策留存** |
 | **Runway / Higgsfield / InVideo AI** | 标准 ToS §4.4（Runway）与 §2.3（Higgsfield）允许训练；InVideo 非 EEA / UK 默认可训练且日志留 12 个月 | Runway 仅 [Enterprise](https://dev.runway.com/enterprise) 支持协议级 ZDR；Higgsfield / InVideo 无 ZDR |
 
 <a id="风险与留存提示"></a>
@@ -91,7 +93,7 @@
 | # | 服务商 | 风险等级 | 关键事实（基于公开条款 / 报道） | 处理建议 |
 | :---: | :--- | :---: | :--- | :--- |
 | 1 | **FreeBuff** | 🔴 极高 | [隐私政策](https://freebuff.com/privacy-policy) 标明 2026-12-26 生效；仅部分模型 / 功能收集 Prompt、项目代码与 agent traces 用于训练，相关数据可能转授 / 出售用于研究或商业目的；留存按合理必要，去标识化、并入模型或交第三方后的数据可能无法撤回。不能据此概括为所有功能默认训练；通用 ZDR 范围仍待确认 | 严禁传入任何敏感代码 / 客户数据 |
-| 2 | **DeepSeek 开放平台 API** | 🔴 极高 | [开放平台隐私政策](https://cdn.deepseek.com/policies/zh-CN/deepseek-open-platform-privacy-policy.html)（2026-11-11 生效）明确适用于境内开放平台 API：除另有书面约定外，经安全加密与去标识化的输入 / 输出可能用于开发、训练、评估及改进模型。该政策没有证实本表旧文所称网络日志至少 6 个月或「无 DPA」；日志期限、合同安排、Files 生命周期及 ZDR 状态待单独核实。此结论不适用于 DeepSeek Chat / Harness | 视为强合规风险；敏感场景勿用 |
+| 2 | **DeepSeek 开放平台 API** | 🔴 极高 | [境内开放平台隐私政策](https://cdn.deepseek.com/policies/zh-CN/deepseek-open-platform-privacy-policy.html)（2026-11-11 生效）：无其他书面约定时，加密与去标识化后的输入 / 输出可能用于训练。§九的「不少于 6 个月」是相关网络日志的法定留存示例，并非提示词期限。[Files](https://api-docs.deepseek.com/zh-cn/guides/files_api/) 默认不过期。Chat / Harness 另按各自政策 | 敏感场景勿用；上传前设置有效期 |
 | 3 | **MiniMax** | 🟡 中高 | 2026-11-24 [官方公告](https://www.minimax.io/blog/update-on-url-access-in-forwarded-api-requests-20261124)：B2B 客户申请后可启用账户 / 组织级 ZDR，指定日志管道排除请求 / 响应体和内容类调试字段；用量、计费与运营记录仍保留。事件中安全系统记录并访问过转发请求内提取的 URL；MiniMax 称未保留完整会话、未发现 prompt / response 进一步披露，并称已关闭相关机制、删除受影响 URL 日志。ZDR 非默认，不能由这项措施推断所有产品链路均已审计 | 需合同申请并逐链路核查 |
 | 4 | **Swarms Cloud** | 🟠 高 | 官方隐私政策（2026-11-30 版）与 Data Policy：Free / Pro / Premium / 按量全档默认将 Agent 交互与 Completions 用于训练 / 微调 / 评测，可能转授；「No Data Tracking」或邮件退出仅影响新数据；无固定留存 / ZDR | 默认按非 ZDR 处理 |
 | 5 | **Kling AI（可灵）** | 🟡 中高 | API 隐私页称用户及最终用户个人信息不用于政策外目的（含模型训练），但页面为 JS 渲染、正文未直接取得，留存期未公开、无 ZDR；消费端 ToS 口径需另行核查（v1.2 的「默认训练 + 邮件 opt-out」未能复核） | API 与消费端分开核查，勿假设零留存 |
@@ -148,7 +150,7 @@
 
 ## 🕒 最近更新（Changelog）
 
-最近一次定向复核：**2026-12-15**（`v1.8` 补记）：区分 DeepSeek V4.1 Flash 1214 的直连与网关留存，补充 Muse Code 订阅默认训练授权及 LLM Gateway 标记内容例外。
+最近一次定向复核：**2026-12-16**（`v1.8` 补记）：补核 DeepSeek 文件、缓存与 Harness 会话日志，区分 Vercel 两档审计要求、百炼与 Perplexity 的模型限制，更新 OpenCode Go 和 ClinePass 留存说明。
 
 👉 **[📜 查看完整变更记录（CHANGELOG.md）](./CHANGELOG.md)**（含 `v1.0` 至 `v1.8` 全部迭代与两条并行 `v1.5` 记录）
 
