@@ -5,7 +5,7 @@
 **查一家服务是否保留提示词、代码或输出，先看具体产品、套餐和调用方式。**
 
 ![Last Updated](https://img.shields.io/badge/最后更新-2026--12--16-blue?style=flat-square)
-![Version](https://img.shields.io/badge/版本-v1.9%20全渠道核实-0ea5e9?style=flat-square)
+![Version](https://img.shields.io/badge/版本-v1.9.1%20模型留存复核-0ea5e9?style=flat-square)
 ![Risks](https://img.shields.io/badge/风险与留存提示-12%20条-ef4444?style=flat-square)
 ![PRs Welcome](https://img.shields.io/badge/社区纠错-PR%20%2F%20Issue%20Welcome-f97316?style=flat-square)
 
@@ -151,9 +151,11 @@
 
 ## 🕒 最近更新（Changelog）
 
+**2026-12-16 · `v1.9.1` 定向复核**：[Flash 1214 按入口对照](./ZDR_SCAN.md#flash-1214)。OpenKodo 已分别列明网关和上游均为 0 天；OpenCode Go 的留存表列出普通版，未单列 Fast。Go 的 Gemini Decision 2 标注不训练，但不承诺零留存。
+
 最近一次全渠道核实：**2026-12-16**（`v1.9` 全渠道核实）：核实 §二–§八 全部厂商与官方来源，确认 Gemini Argon 迁移生效、Vercel `audited-zdr` 文档与 Baseten 审计标示、Novita ToS §10.2 ZDR、Portkey 更名及 Lambda 下线，并新增 HappyHorse（`❌`）等更新。
 
-👉 **[📜 查看完整变更记录（CHANGELOG.md）](./CHANGELOG.md)**（含 `v1.0` 至 `v1.9` 全部迭代与两条并行 `v1.5` 记录）
+👉 **[📜 查看完整变更记录（CHANGELOG.md）](./CHANGELOG.md)**（含 `v1.0` 至 `v1.9.1` 全部迭代与两条并行 `v1.5` 记录）
 
 ---
 
