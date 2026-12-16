@@ -6,6 +6,8 @@
 
 ---
 
+- **2026-12-16（`v1.8` 补记 · 定向复核）**：确认 DeepSeek Files 默认不过期，区分硬盘缓存与网络日志期限，单列 Harness 训练授权及会话日志。补充 Vercel Audited ZDR 的 Standard / Strict 区别、Baseten 审计日期与 Modal 直连范围。核对百炼和 Perplexity 遇到不支持 ZDR 的模型时的处理方式。更新 OpenCode Go、OpenDesign Eco、OpenKodo 与 ClinePass 的逐路由说明。
+
 - **2026-12-15（`v1.8` 补记 · 定向复核）**：新增 Inference.net，区分 DeepSeek V4.1 Flash 1214 直连与 Vercel 路由；补核 Cloudflare Workers AI、OpenCode Go、OpenDesign Go 和 OpenKodo 的适用范围。区分 Meta Spark Contributor 按量端点下线计划与 Muse Code 订阅训练授权，细化 LLM Gateway 标记内容及 EU 端点例外。
 
 - **2026-12-14（`v1.8` 增量复核与扩充）**：增量核对 OpenAI（`/v1/decisions`、`/v1/images`、`/v1/live/sessions`、CSAM 扫描例外）与 Anthropic ZDR 功能资格表；攻克 Cerebras、AiHubMix（`❓→🟡`）、OpenDesign Go FAQ、Continue.dev（`❓→🟡`），部分核实 Novita AI、PrimeRouter、Windsurf/Devin；新增收录 **17 家**服务商（Crusoe Cloud、FriendliAI、CoreWeave、Featherless AI、Chutes、Requesty、Braintrust、Helicone、Langfuse、LiteLLM Proxy、Claude Code、Zed AI、AWS Kiro、Augment Code、LiveKit Inference、Vapi、Retell AI）；首页重构为分层预警结构，并在全量扫描表顶部增加非 ZDR 速查汇总。
