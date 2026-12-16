@@ -4,7 +4,7 @@
 
 **按产品、套餐和端点核对留存范围。** 先看 [🏠 首页高风险速查](./README.md#non-zdr)，或直接查 [🚨 风险与留存提示](#一风险与留存提示)。
 
-![Version](https://img.shields.io/badge/版本-v1.9%20全渠道核实-0ea5e9?style=flat-square)
+![Version](https://img.shields.io/badge/版本-v1.9.1%20模型留存复核-0ea5e9?style=flat-square)
 ![Scan Date](https://img.shields.io/badge/扫描日期-2026--12--16-blue?style=flat-square)
 ![Risks and Notices](https://img.shields.io/badge/风险与提示项-12-ef4444?style=flat-square)
 ![PRs Welcome](https://img.shields.io/badge/社区纠错-PR%20%2F%20Issue%20Welcome-f97316?style=flat-square)
@@ -34,7 +34,9 @@
 > 4. **免责提示**：本文为公开资料快照，合规采购前请务必以官方页面原文、DPA 和业务条款为准。
 
 > [!NOTE]
-> **最近更新（2026-12-16 · `v1.9` 全渠道核实）**：全量核对 §二–§八 全部厂商与官方来源链接。确认 Gemini `gemini-4-argon` 已于 12-15 自动迁至 Carbon；Vercel 发布 `audited-zdr` 独立文档并将 Baseten 标为 `Last audited Dec 9, 2026`；Novita ToS §10.2 确立托管模型默认 ZDR；Portkey 更名 PRISMA AIRS AI Gateway；Lambda Inference API 确认已于 2025-09-25 下线；HappyHorse 由 `❓` 升级为 `❌`（`happyhorse.mov` 留存视频至删除且训练安全分类器）；同步更新 Deepgram 2027-01-31 迁移截止日、AssemblyAI LLM Gateway、CommandCode 免费清单与 SCNet 官方 CDN PDF。完整版本记录已独立归档至 **[📜 CHANGELOG.md](./CHANGELOG.md)**。
+> **定向复核（2026-12-16 · `v1.9.1`）**：[§7.4 对照 OpenKodo 和 OpenCode Go 的 Flash 1214 留存说明](#flash-1214)，附 Go 模型标记复查命令。
+>
+> **最近一次全量更新（2026-12-16 · `v1.9` 全渠道核实）**：全量核对 §二–§八 全部厂商与官方来源链接。确认 Gemini `gemini-4-argon` 已于 12-15 自动迁至 Carbon；Vercel 发布 `audited-zdr` 独立文档并将 Baseten 标为 `Last audited Dec 9, 2026`；Novita ToS §10.2 确立托管模型默认 ZDR；Portkey 更名 PRISMA AIRS AI Gateway；Lambda Inference API 确认已于 2025-09-25 下线；HappyHorse 由 `❓` 升级为 `❌`（`happyhorse.mov` 留存视频至删除且训练安全分类器）；同步更新 Deepgram 2027-01-31 迁移截止日、AssemblyAI LLM Gateway、CommandCode 免费清单与 SCNet 官方 CDN PDF。完整版本记录已独立归档至 **[📜 CHANGELOG.md](./CHANGELOG.md)**。
 
 ---
 
@@ -208,7 +210,7 @@
 | **dl.new** | ❌ | 托管服务 / 自带密钥另计 | [隐私政策](https://dl.new/privacy)称网关不存提示词、代码及回复原文；免费层的会话摘要、安全标签与审核决定保留 **90 天**。托管 DeepSeek V4.1 Flash 的推理商可将抽样请求的完整输入输出及失败请求内容留 **7 天**，标记会话最长 **90 天**；部分上游条款允许使用输入训练。非端到端 ZDR；自带密钥直连按所选供应商条款处理 |
 | **Atlas Cloud** | 🟡 / ✅ | 企业审批 | 标准服务 Customer Content 临时留 ≤ 7 天；Enterprise ZDR 仅限合格企业客户 / 获批模型 / 专属环境，按单独 Addendum；运营元数据可留；不用客户内容训练自有模型；非 HIPAA |
 | **Charm Hyper** | ✅ 自助 | 套餐 / 额度级 | 官方套餐页：Personal 五档明确「not ZDR」；Team 各档与预付 Hypercredits（含自动充值）「always ZDR」；PAYG 含 ZDR 不限速；Enterprise 另有数据驻留 / 专属实例 / 请求日志；ZDR 套餐不存 prompt，账户数据删后 30 天 |
-| **OpenKodo** | 🟡 | 网关 / 指定上游 | [官方留存表](https://openkodo.ai/docs/privacy)：网关计量后丢弃提示词与回复、不训练；上游 DeepSeek V4.1 Flash 1017 / Eco、V4 Pro 0813、GLM-5.3 / Flash、Hunyuan 4 / 4 Flash、MiniMax M4 为 0 天；Claude Haiku 5.5 / 旗舰 Claude 的安全审查请求、旗舰 GPT 滥用日志可留至 30 天。生成媒体由上游保存，期限未公布。[隐私政策](https://openkodo.ai/legal/privacy)：删号后账户资料留 90 天、用量元数据最长 24 个月，账单依法可留 7 年；不可将网关声明外推至所有上游。<br>**Flash 1214：上游 ❓**。[模型目录](https://openkodo.ai/models)已单列 `deepseek-v4.1-flash-1214`，但留存表未单列该版本，不能沿用 1017 / Eco 的 0 天结论；本次复核的留存表也未单列此前收录的 GLM-5.3 FlashX。<br>12-09 补充：官方表显示上游 DeepSeek V4.1 Flash 1017 / Eco、V4 Pro 0813、GLM-5.3 系列、Hunyuan 4 系列、MiniMax M4 为 0 天，Claude 系列与 GPT 系列为 30 天（安全 / 滥用监控） |
+| **OpenKodo** | 🟡 | 网关 / 指定上游 | [官方留存表](https://openkodo.ai/docs/privacy)：网关计量后丢弃正文，不用于训练。**Flash 1214**（`deepseek-v4.1-flash-1214`）此前仅见于[模型目录](https://openkodo.ai/models)，12-16 复核时留存表已明确列出网关和上游均为 **0 天**、不训练，详见[§7.4](#flash-1214)。Flash 1017 / Eco、V4 Pro 0813、GLM-5.3 / Flash、Hunyuan 4 / 4 Flash、MiniMax M4、Muse Ember 1.1 也均为 0 天；未单列此前收录的 GLM-5.3 FlashX。<br>**例外**：Claude Haiku 5.5、旗舰 Claude / GPT 的上游安全或滥用监控日志可留至 30 天；异步视频由上游临时保管供下载，未列固定时长。[隐私政策](https://openkodo.ai/legal/privacy)：删号后账户资料留 90 天、用量元数据最长 24 个月，账单依法可留 7 年。 |
 | **OpenDesign** | 🟡 | Go 网关、Cloud 与本地 / BYOK 分开 | [Go 目录 FAQ](https://go.open-design.ai/models/) 原文证实 `OpenDesign Go enforces Zero Data Retention`，不留提示词、输出或媒体内容，仅记账户、模型、用量及账单元数据；[Flash 1214](https://go.open-design.ai/models/deepseek-v4-1-flash-1214/) 与 [Flash Eco](https://go.open-design.ai/models/deepseek-v4-1-flash-eco/) 均注明网关不保存正文并可自动切换上游，不能据此认定每条备用路由均为 ZDR，也不能将 Eco 当作固定 1214 版本。[Cloud 隐私政策](https://open-design.ai/privacy/)说明 hosted Cloud 请求内容会转交上游并按适用条款处理，Cloud 分析事件通常保留 90 天，未核实逐路由端到端 ZDR；本地 / BYOK 的推理请求直连所选模型商，仍受模型商条款约束；[桌面 v0.27.3 隐私说明](https://github.com/nexu-io/open-design/blob/open-design-v0.27.3/PRIVACY.md)注明：同时开启匿名指标和对话与工具内容共享时，经截断与脱敏的提示词、回复及工具输入输出可能经遥测中继发往 Langfuse；BYOK 密钥不属于遥测字段，Cloud 的 90 天不能套用于桌面遥测 |
 | **FreeBuff** | ❌ / ❓ | 2026-12-26 起的部分模型 / 功能 | [隐私政策](https://freebuff.com/privacy-policy)标明生效日期为 2026-12-26；仅部分模型 / 功能收集 Prompt、项目代码与 agent traces 用于训练，相关数据可能转授 / 出售；留存按合理必要，去标识化、并入模型或交第三方后的数据可能无法撤回。未证实全产品默认训练，也未确认通用 ZDR / 企业例外范围 |
 | **DeepAI** | ❌ | 全部 | 收集 User Content 并用于训练模型，且可向第三方出售 Identifiers 与 User Content；可在 Your Privacy Choices 退出训练；留存「必要 + 法律 + 商业目的」无天数；无 ZDR；v1.2「删号后 7 天删除」未在现行政策中找到 |
@@ -230,7 +232,7 @@
 | **Zed** | 🟢 / 🟡 | Zed 托管模型 / 指定安全留存模型 | [托管模型条款](https://zed.dev/docs/ai/privacy-and-security)：Zed 默认不保留提示词和代码上下文；供应商协议要求不训练、推理零留存，但 Claude Fable 5 / 5.1 / 5.2 等指定模型由上游为安全审查保留输入和输出**至少 30 天**，Zed 无法退出。自带密钥、外部网关及订阅按各自条款；[主动反馈](https://zed.dev/docs/ai/ai-improvement)可分享会话，编辑预测训练数据另须自愿参与 |
 | **JetBrains AI** | 🟡 | AI Enterprise | 条款称不用输入 / 输出训练；官方服务商页（2026-09-29 更新）列 OpenAI、Google、AWS、Anthropic、SpaceXAI；AI Enterprise 由单一供应商供电；未使用 ZDR 术语；详细数据 opt-in 且 ≤ 30 天 |
 | **Continue.dev** | 🟡 | 取决于配置 | [离线指南](https://docs.continue.dev/guides/running-continue-without-internet)与[开发数据文档](https://docs.continue.dev/customize/deep-dives/development-data)确认无第一方托管推理，默认 PostHog 匿名遥测可关、开发数据存本地 `.continue/dev_data`；请求发往所配置模型商并适用其留存政策；本地模型则数据不外发 |
-| **OpenCode** | 🟡 | 按模型 | 逐模型留存表：多数 0 天；Grok 4.7 / Claude Haiku 5.5 为 30 天，GPT 6 Luna / GPT 5.6 Luna 的滥用监控日志最多留 30 天；Gemini 4 Argon 55 天；Muse / Iceman Contributor 非 ZDR、涉及训练许可；Beam Contributor 留 30 天，免费以允许用提示词和补全训练为条件；[Go 逐模型表](https://opencode.ai/docs/console/go/#privacy)中普通 DeepSeek V4.1 Flash 与 V4 Pro 标 **0 天**，协议按月续签，当前有效至 2026-12-31。<br>**Go（12-16）**：[模型目录](https://models.opencode.ai/providers/opencode-go/)将 `deepseek-v4.1-flash` 和 `deepseek-v4.1-flash-fast` 均映射至 **1214**。[公开模型接口](https://opencode.ai/inference/go/v1/models)对两者均标注支持 ZDR、不训练。隐私表未单列 Fast，这些标记不是独立审计结论，不能外推至 Console Ultra Fast。Go 的 Muse Ember 1.1 Free 不训练、保留 30 天；SubQ Savant 1.4 Free 不训练，但上游保留请求并可审查滥用，未列期限。<br>**Console**：[GPT-6.3 Astra](https://opencode.ai/docs/console/models/#endpoints) 属 OpenAI API 路由，[隐私例外表](https://opencode.ai/docs/console/models/#privacy)列明该类请求留存 **30 天**。[Console 免费 DeepSeek V4.1 Flash / Hy4 flash](https://opencode.ai/docs/console/models/#free-models)仅有这两款的模型供应商零留存、不训练承诺，不推及网关或其他模型；[Console 免费模型](https://opencode.ai/docs/console/models/#privacy)中 Muse Ember 1.1 Free 不用于训练、留存 30 天；SubQ Savant 1.4 Free 不用于训练，但上游可留存并审查滥用，未载固定期限；Flint 1.1 Free（`flint-v1.1-free`）留存 30 天，免费期收集的数据可能用于改进模型；三者均非 ZDR。<br>**NVIDIA 免费试用端点**：Nemotron 3.5 Lightning Free / Super VL Free 会记录使用情况，用于安全与产品改进，不应提交个人或机密数据；**Seedream 5.5** 不适用 ZDR |
+| **OpenCode** | 🟡 | 按模型 | 逐模型留存表：多数 0 天；Grok 4.7 / Claude Haiku 5.5 为 30 天，GPT 6 Luna / GPT 5.6 Luna 的滥用监控日志最多留 30 天；Gemini 4 Argon 55 天；Muse / Iceman Contributor 非 ZDR、涉及训练许可；Beam Contributor 留 30 天，免费以允许用提示词和补全训练为条件；[Go 逐模型表](https://opencode.ai/docs/console/go/#privacy)已列明 DeepSeek V4.1 Flash **1214** 与 V4 Pro 为 **0 天**，协议按月续签，当前有效至 2026-12-31。<br>**Go（12-16）**：普通 Flash 与 Fast 的接口标记均为 ZDR、不训练；书面表未单列 Fast。Gemini Decision 2 标为不训练、**非 ZDR**。见[§7.4 的逐 ID 结果及历史差异](#flash-1214)，不外推至 Console Ultra Fast。Go 的 Muse Ember 1.1 Free 不训练、保留 30 天；SubQ Savant 1.4 Free 不训练，但上游保留请求并可审查滥用，未列期限。<br>**Console**：[GPT-6.3 Astra](https://opencode.ai/docs/console/models/#endpoints) 属 OpenAI API 路由，[隐私例外表](https://opencode.ai/docs/console/models/#privacy)列明该类请求留存 **30 天**。[Console 免费 DeepSeek V4.1 Flash / Hy4 flash](https://opencode.ai/docs/console/models/#free-models)仅有这两款的模型供应商零留存、不训练承诺，不推及网关或其他模型；[Console 免费模型](https://opencode.ai/docs/console/models/#privacy)中 Muse Ember 1.1 Free 不用于训练、留存 30 天；SubQ Savant 1.4 Free 不用于训练，但上游可留存并审查滥用，未载固定期限；Flint 1.1 Free（`flint-v1.1-free`）留存 30 天，免费期收集的数据可能用于改进模型；三者均非 ZDR。<br>**NVIDIA 免费试用端点**：Nemotron 3.5 Lightning Free / Super VL Free 会记录使用情况，用于安全与产品改进，不应提交个人或机密数据；**Seedream 5.5** 不适用 ZDR |
 | **OpenClaw** | 🟡 | 自托管（MIT） | 官方隐私政策：开源、跑在自己硬件、无中间托管服务、不接收网关数据；默认仅版本检查，匿名统计需主动开启；无 ZDR 术语，会话数据落本地、上游 provider 政策仍适用 |
 | **Tabnine** | 🟡 / 🟢 | 全部套餐 | 不训练、不保留客户代码（no-train-no-retain），代码仅推理期内存处理、输出即丢弃；集群指标 / 日志留 1 周；未使用 ZDR 术语；可 VPC / 本地 / 气隙 |
 | **Amazon Q Developer** | 🟡 | Pro vs Free | Pro 不用于改进或训练；Free 除非退出否则可被用于改进（含训练）；官方称存储提问 / 响应 / 代码，未给天数、无 ZDR 开关；按环境（Console / IDE / CLI）分别 opt-out |
@@ -310,7 +312,7 @@
 5. **智谱**：`api.z.ai` 企业 API 的 DPA 称输入 / 生成内容不存储；`bigmodel.cn` 仅承诺未经单独同意原则上不训练，无 ZDR；未找到官方「数据内容不留存申请」页，勿把 Z.ai 口径套用到国内站。
 6. **Kimi**：企业可申请 ZDR；Kimi Code 消费端无。
 7. **阿里百炼**：国际站企业 ZDR 按模型 / 功能；不支持的模型仍放行并按默认政策留存。国内 Token Plan 个人版及 Coding Plan 授权存储和优化，团队版不训练不等于 ZDR。
-8. **OpenCode**：多数模型 0 天；Grok 4.7 / Claude Haiku 5.5 为 30 天，GPT 6 Luna / GPT 5.6 Luna 的滥用监控日志最多留 30 天；Gemini 4 Argon 55 天；Muse / Iceman Contributor 非 ZDR、涉及训练许可；Beam Contributor 留 30 天，免费以允许训练为条件。另见 [Console 免费模型](https://opencode.ai/docs/console/models/#privacy)中 Muse Ember 1.1 Free 不用于训练、留存 30 天；SubQ Savant 1.4 Free 不用于训练，但上游可留存并审查滥用，未载固定期限；均非 ZDR。[Go 逐模型留存表](https://opencode.ai/docs/console/go/#privacy)在 12-12 快照中将 DeepSeek V4.1 Flash Fast 列为 0 天，12-13 复核时未再单列。12-16 [Go 模型接口](https://opencode.ai/inference/go/v1/models)将普通 Flash 和 Fast 标为 ZDR，不外推至 Console Ultra Fast；Console 的 OpenAI API 请求另有 30 天留存。12-09 补充：Go 逐模型留存表与 Console 免费模型页面核对一致；Batch 请求即使在常规请求为零留存的模型上也约保留 30 天；部分免费模型（如 Big Pickle、Tidepool、Seaglass、Iceman Free、Flint 40B Free）免费期内数据可用于改进模型，使用前需逐模型核对 Privacy 页。12-11 复核：当前 Flint 免费端点为 Flint 1.1 Free（`flint-v1.1-free`），留存 30 天，免费期收集的数据可能用于改进模型；此结论仅适用于该托管路由。
+8. **OpenCode**：多数模型 0 天；Grok 4.7 / Claude Haiku 5.5 为 30 天，GPT 6 Luna / GPT 5.6 Luna 的滥用监控日志最多留 30 天；Gemini 4 Argon 55 天；Muse / Iceman Contributor 非 ZDR、涉及训练许可；Beam Contributor 留 30 天，免费以允许训练为条件。另见 [Console 免费模型](https://opencode.ai/docs/console/models/#privacy)中 Muse Ember 1.1 Free 不用于训练、留存 30 天；SubQ Savant 1.4 Free 不用于训练，但上游可留存并审查滥用，未载固定期限；均非 ZDR。[Go 逐模型留存表](https://opencode.ai/docs/console/go/#privacy)在 12-12 快照中将 DeepSeek V4.1 Flash Fast 列为 0 天，12-13 复核时未再单列。12-16 [Go 模型接口](https://opencode.ai/inference/go/v1/models)将普通 Flash 和 Fast 标为 ZDR；普通版曾有[标记变化报告，详见 §7.4](#flash-1214)，不外推至 Console Ultra Fast；Console 的 OpenAI API 请求另有 30 天留存。12-09 补充：Go 逐模型留存表与 Console 免费模型页面核对一致；Batch 请求即使在常规请求为零留存的模型上也约保留 30 天；部分免费模型（如 Big Pickle、Tidepool、Seaglass、Iceman Free、Flint 40B Free）免费期内数据可用于改进模型，使用前需逐模型核对 Privacy 页。12-11 复核：当前 Flint 免费端点为 Flint 1.1 Free（`flint-v1.1-free`），留存 30 天，免费期收集的数据可能用于改进模型；此结论仅适用于该托管路由。
 9. **Higgsfield / InVideo / Poe / ElevenLabs / Runway**：企业版通常仅承诺不训练、无 ZDR 术语；标准 / 消费套餐按 7 天、30 天、12 个月等留存。已核实：Runway 服务条款（2026-10-23 更新）第 4.4 条与 Higgsfield 隐私政策（2026-10-31 更新）第 2.3 条均允许将输入 / 输出用于训练和改进模型。
 10. **Grok Build（原 Cursor，例外）**：可开启 Privacy Mode；模型供应商 ZDR 与云端会话留存是两层。Cloud Agent 会话默认无限期保留，Enterprise 可设 90 天；模型及 BYOK 例外见上表。
 11. **Atlas Cloud**：企业审批后才 ZDR；标准服务仅短暂留存，非全服务默认。
@@ -334,6 +336,32 @@
 - **SaaS 市场不作统一判定**：AppSumo 是工具市场，不是模型推理商；单个卖家是否 ZDR 需按其自身官方页逐项确认。
 
 > 价格、免费额度、预算与用途选型已拆分至主文档 `AI_SERVICES_PRICING_AND_SELECTION.md`，本文件只保留 ZDR 合规结论、风险与采购核查。
+
+<a id="flash-1214"></a>
+
+### 7.4 Flash 1214：同一模型，不同入口（2026-12-16）
+
+**先核对请求发往哪个平台，再比对模型 ID。** 下表区分厂商书面政策和 [OpenCode Go 模型接口](https://opencode.ai/inference/go/v1/models)当日返回的标记。最后一行用于对照“不训练”和“零留存”的区别。
+
+| 平台 / 请求 ID | 书面留存说明 | `go.zdr` | `go.training` |
+| :--- | :--- | :---: | :---: |
+| OpenKodo · `deepseek-v4.1-flash-1214` | [网关、上游均 0 天，不训练](https://openkodo.ai/docs/privacy) | 不适用 | 不适用 |
+| OpenCode Go · `deepseek-v4.1-flash` | [普通版 1214 为 0 天](https://opencode.ai/docs/console/go/#privacy)，按月续签，本期至 2026-12-31 | `true` | `false` |
+| OpenCode Go · `deepseek-v4.1-flash-fast` | [Go 留存表](https://opencode.ai/docs/console/go/#privacy)未单列 1214 Fast | `true` | `false` |
+| OpenCode Go · `gemini-decision-2` | 同表未列固定天数，不能按 ZDR 处理 | `false` | `false` |
+
+- **OpenKodo**：[官方回复](https://x.com/OpenKodo/status/2133161745921536092)称 ZDR 由合同约束。该回复未披露合同原文或推理所在国，不能据此确认特定账户的实际路由或数据驻留地。
+- **OpenCode Go**：[项目问题记录 #70897](https://github.com/anomalyco/opencode/issues/70897)中，报告人称 12-15 普通版的 `go.zdr` 曾从 `true` 变为 `false`。12-16 复核为 `true`，不代表历史差异已获解释，也不能据此推断当时实际发生了留存。两个 ID 的版本可在 [Go 目录](https://models.opencode.ai/providers/opencode-go/)核对。
+- **严格要求 ZDR 时**：使用前重查准确 ID、当前条款和实际路由。书面说明缺失、标记冲突或上游不明时，不提交敏感内容。上述结果不覆盖 Console 免费版、Ultra Fast 或其他网关。
+
+只读复查 Go 目录（需 `curl` 和 `jq`，不调用推理）：
+
+```sh
+curl -fsSL https://opencode.ai/inference/go/v1/models |
+  jq '.data[] | select(.id == "deepseek-v4.1-flash" or .id == "deepseek-v4.1-flash-fast" or .id == "gemini-decision-2") | {id, name, zdr: .go.zdr, training: .go.training}'
+```
+
+未返回某个 ID 或字段为 `null` 时，按未核实处理。
 
 ---
 
