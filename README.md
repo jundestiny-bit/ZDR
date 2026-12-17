@@ -4,8 +4,8 @@
 
 **查一家服务是否保留提示词、代码或输出，先看具体产品、套餐和调用方式。**
 
-![Last Updated](https://img.shields.io/badge/最后更新-2026--12--16-blue?style=flat-square)
-![Version](https://img.shields.io/badge/版本-v1.9.1%20模型留存复核-0ea5e9?style=flat-square)
+![Last Updated](https://img.shields.io/badge/最后更新-2026--12--17-blue?style=flat-square)
+![Version](https://img.shields.io/badge/版本-v1.9.2%20输入留存复核-0ea5e9?style=flat-square)
 ![Risks](https://img.shields.io/badge/风险与留存提示-12%20条-ef4444?style=flat-square)
 ![PRs Welcome](https://img.shields.io/badge/社区纠错-PR%20%2F%20Issue%20Welcome-f97316?style=flat-square)
 
@@ -75,7 +75,8 @@
 | **RouterPlus** | 普通非专属端点默认加密留存请求正文 | 须在组织策略开启或使用专属 ZDR 路由 |
 | **CommandCode** | 默认请求留存 **30 天**（非 ZDR）；`Muse Ember 1.1 Free` 已于 12-15 结束免费期 | 必须显式传 `CMD_ZDR=1` 或 `x-cmd-zdr: 1`（无合规上游则返回 422） |
 | **OpenCode Console** | `Muse Ember 1.1 Free` / `Flint 1.1 Free` 留 **30 天**；`NVIDIA` 免费试用记录数据；`GPT-6.3 Astra` 留 30 天 | 仅 Console 免费 `DeepSeek V4.1 Flash` / `Hy4 flash` 有供应商零留存承诺 |
-| **Cline / ClinePass** | 使用托管服务时，[默认遥测](https://docs.cline.bot/enterprise-solutions/monitoring/telemetry#code-and-prompts)可含提示词和模型回复 | 可关闭遥测，推理留存另核上游条款 |
+| **OpenRouter** | [Raven 1 免费版和 Juice 1](./ZDR_SCAN.md#openrouter-inputs) 在使用 OpenRouter 凭证时，供应商公开端点不训练，但可能保留提示词 | 未核实端点零留存前，只用合成轨迹和脱敏截图 |
+| **Cline / ClinePass** | [托管过渡期](./ZDR_SCAN.md#cline-transition)内，[默认遥测](https://docs.cline.bot/enterprise-solutions/monitoring/telemetry#code-and-prompts)可含提示词和模型回复 | 可关闭遥测，推理留存另核上游条款 |
 | **Muse Code** | [订阅版](https://dev.meta.ai/docs/muse-code/subscriptions#contributor-mode)在新设备首次交互时默认打开 Contributor，允许用代码等内容训练 | 逐台关闭；退出训练不等于 ZDR，直连须使用获批团队密钥（见扫描表 §二、§五） |
 | **Claude Code** | Pro / Max 消费端非 ZDR | 商业 API 继承 Legacy ZDR；Enterprise 可启用独立组织级 Claude Code ZDR |
 | **AWS Kiro** | Free / 个人付费默认可改进（可退出）且 Free 滥用留 **60 天** | 仅 Enterprise 不用于改进并支持日志入自有 S3（仍无完整 ZDR 开关） |
@@ -151,11 +152,13 @@
 
 ## 🕒 最近更新（Changelog）
 
+**2026-12-17 · `v1.9.2` 定向复核**：[Raven 1 和 Juice 1 的输入风险](./ZDR_SCAN.md#openrouter-inputs)。评估日志和参考截图都可能带出私密信息。另核对 [Cline 托管服务过渡期](./ZDR_SCAN.md#cline-transition)：计划删除历史数据不等于请求零留存。
+
 **2026-12-16 · `v1.9.1` 定向复核**：[Flash 1214 按入口对照](./ZDR_SCAN.md#flash-1214)。OpenKodo 已分别列明网关和上游均为 0 天；OpenCode Go 的留存表列出普通版，未单列 Fast。Go 的 Gemini Decision 2 标注不训练，但不承诺零留存。
 
 最近一次全渠道核实：**2026-12-16**（`v1.9` 全渠道核实）：核实 §二–§八 全部厂商与官方来源，确认 Gemini Argon 迁移生效、Vercel `audited-zdr` 文档与 Baseten 审计标示、Novita ToS §10.2 ZDR、Portkey 更名及 Lambda 下线，并新增 HappyHorse（`❌`）等更新。
 
-👉 **[📜 查看完整变更记录（CHANGELOG.md）](./CHANGELOG.md)**（含 `v1.0` 至 `v1.9.1` 全部迭代与两条并行 `v1.5` 记录）
+👉 **[📜 查看完整变更记录（CHANGELOG.md）](./CHANGELOG.md)**（含 `v1.0` 至 `v1.9.2` 全部迭代与两条并行 `v1.5` 记录）
 
 ---
 
