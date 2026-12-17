@@ -6,6 +6,8 @@
 
 ---
 
+- **2026-12-17（`v1.9.2` 定向复核）**：§四新增 [TokenRouter.com](https://www.tokenrouter.com/docs/global-dpa/) 的账户条件与上游例外；[§7.5](./ZDR_SCAN.md#openrouter-inputs) 区分 OpenRouter 上 Raven 1 免费版和 Juice 1 的不训练声明与提示词留存风险，列出运行轨迹和参考图检查项；[§7.6](./ZDR_SCAN.md#cline-transition) 记录 Cline 托管服务过渡日期及历史数据删除例外。不变更全渠道核实日期。
+
 - **2026-12-16（`v1.9.1` 定向复核）**：[§7.4](./ZDR_SCAN.md#flash-1214) 区分 OpenKodo 1214 的网关与上游书面承诺、OpenCode Go 普通版与 Fast 的留存表和接口标记。补录普通版历史标记变化及 Gemini Decision 2 不训练但非 ZDR 的对照，附只读复查命令。本次不重评其他厂商。
 
 - **2026-12-16（`v1.9` 全渠道核实）**：通过 Gemini App 分两批全量核实 §二–§八 全部厂商与官方来源链接（并整合 12-15/12-16 定向复核成果）。主要更新：Google Gemini `gemini-4-argon` 已于 2026-12-15 正式自动迁至 `gemini-4-carbon`；Cohere 补充 Encrypted Vault TEE/OHTTP 细节并更新 `/v2/changelog` 路径；AI21 Labs 补充 Trust Center 多项合规认证；Vercel AI Gateway 发布 `audited-zdr` 独立文档（Standard / Strict 与工具白名单），支持表已将 Baseten 标为 `Last audited Dec 9, 2026`；Novita AI ToS §10.2（2026-11-30）确立托管模型默认 ZDR；Portkey 更名为 PRISMA AIRS AI Gateway；Lambda Inference API 确认已于 2025-09-25 下线（`❌ / 不适用`）；CommandCode `Muse Ember 1.1 Free` 免费期结束并更新 5 款免费模型清单；SCNet 检出官方 CDN《隐私政策声明》PDF；Deepgram 补充 2027-01-31 美国驻留迁移截止日与区域+opt-out 联动要求；AssemblyAI 补充 LLM Gateway 零留存口径；HappyHorse 取得 `happyhorse.mov` 隐私政策并由 `❓` 升级为 `❌`；Kling AI 更新国际站迁移 URL；§九同步补充/修正全部一手来源链接。
