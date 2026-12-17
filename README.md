@@ -8,7 +8,7 @@
 
 <p>
   <img src="https://img.shields.io/badge/最后更新-2026--12--17-1d4ed8?style=for-the-badge&labelColor=0f172a" alt="Last Updated" />
-  <img src="https://img.shields.io/badge/版本-v1.9.2%20输入留存复核-0284c7?style=for-the-badge&labelColor=0f172a" alt="Version" />
+  <img src="https://img.shields.io/badge/版本-v1.9.3%20留存例外复核-0284c7?style=for-the-badge&labelColor=0f172a" alt="Version" />
   <img src="https://img.shields.io/badge/风险提示-12%20条-dc2626?style=for-the-badge&labelColor=0f172a" alt="Risks" />
   <img src="https://img.shields.io/badge/PR%20%2F%20Issue-Welcome-ea580c?style=for-the-badge&labelColor=0f172a" alt="PRs Welcome" />
 </p>
@@ -270,6 +270,10 @@
 
 <table>
   <tr>
+    <td width="160" valign="top"><code>2026-12-17</code><br/><strong>v1.9.3</strong> <sub>定向复核</sub></td>
+    <td valign="top"><a href="./ZDR_SCAN.md#openscale-state">OpenScale 的两项存储开关</a>：即使选了 ZDR，也要确认是否另开了有状态 Responses 或 Batch。<a href="./ZDR_SCAN.md#jev-routes">Jev 1.16 路由对照</a>：Vercel 的 ZDR 声明不适用于 OpenRouter。</td>
+  </tr>
+  <tr>
     <td width="160" valign="top"><code>2026-12-17</code><br/><strong>v1.9.2</strong> <sub>定向复核</sub></td>
     <td valign="top"><a href="./ZDR_SCAN.md#openrouter-inputs">Raven 1 和 Juice 1 的输入风险</a>：评估日志和参考截图都可能带出私密信息。另核对 <a href="./ZDR_SCAN.md#cline-transition">Cline 托管服务过渡期</a>：计划删除历史数据不等于请求零留存。</td>
   </tr>
@@ -284,7 +288,7 @@
 </table>
 
 <p align="right">
-  <a href="./CHANGELOG.md"><kbd><b>&nbsp;📜 查看完整变更记录（v1.0 – v1.9.2 含两条并行 v1.5）→&nbsp;</b></kbd></a>
+  <a href="./CHANGELOG.md"><kbd><b>&nbsp;📜 查看完整变更记录（v1.0 – v1.9.3 含两条并行 v1.5）→&nbsp;</b></kbd></a>
 </p>
 
 <br/>

@@ -6,6 +6,8 @@
 
 ---
 
+- **2026-12-17（`v1.9.3` 定向复核）**：[§7.7](./ZDR_SCAN.md#openscale-state) 更正 OpenScale 有状态 Responses 与 Batch 的默认状态、可选留存及关闭时的删除范围，§四同步区分账户正文日志与元数据。[§7.8](./ZDR_SCAN.md#jev-routes) 对照 Jev 1.16 的 Vercel 模型声明与 OpenRouter 供应商默认政策，不将后者当作端点结论。
+
 - **2026-12-17（`v1.9.2` 定向复核）**：§四新增 [TokenRouter.com](https://www.tokenrouter.com/docs/global-dpa/) 的账户条件与上游例外；[§7.5](./ZDR_SCAN.md#openrouter-inputs) 区分 OpenRouter 上 Raven 1 免费版和 Juice 1 的不训练声明与提示词留存风险，列出运行轨迹和参考图检查项；[§7.6](./ZDR_SCAN.md#cline-transition) 记录 Cline 托管服务过渡日期及历史数据删除例外。不变更全渠道核实日期。
 
 - **2026-12-16（`v1.9.1` 定向复核）**：[§7.4](./ZDR_SCAN.md#flash-1214) 区分 OpenKodo 1214 的网关与上游书面承诺、OpenCode Go 普通版与 Fast 的留存表和接口标记。补录普通版历史标记变化及 Gemini Decision 2 不训练但非 ZDR 的对照，附只读复查命令。本次不重评其他厂商。
