@@ -4,7 +4,7 @@
 
 **按产品、套餐和端点核对留存范围。** 先看 [🏠 首页高风险速查](./README.md#non-zdr)，或直接查 [🚨 风险与留存提示](#一风险与留存提示)。
 
-![Version](https://img.shields.io/badge/版本-v1.9.2%20输入留存复核-0ea5e9?style=flat-square)
+![Version](https://img.shields.io/badge/版本-v1.9.3%20留存例外复核-0ea5e9?style=flat-square)
 ![Scan Date](https://img.shields.io/badge/扫描日期-2026--12--17-blue?style=flat-square)
 ![Risks and Notices](https://img.shields.io/badge/风险与提示项-12-ef4444?style=flat-square)
 ![PRs Welcome](https://img.shields.io/badge/社区纠错-PR%20%2F%20Issue%20Welcome-f97316?style=flat-square)
@@ -34,6 +34,8 @@
 > 4. **免责提示**：本文为公开资料快照，合规采购前请务必以官方页面原文、DPA 和业务条款为准。
 
 > [!NOTE]
+> **定向复核（2026-12-17 · `v1.9.3`）**：[§7.7 核对 OpenScale 的两项存储开关](#openscale-state)，[§7.8 比较 Jev 1.16 的两条网关路由](#jev-routes)。
+>
 > **定向复核（2026-12-17 · `v1.9.2`）**：§四补录 TokenRouter.com 的附条件 ZDR，[§7.5 核对 Raven 1 与 Juice 1 的输入留存](#openrouter-inputs)，[§7.6 区分 Cline 托管服务过渡与历史数据删除](#cline-transition)。
 
 > **定向复核（2026-12-16 · `v1.9.1`）**：[§7.4 对照 OpenKodo 和 OpenCode Go 的 Flash 1214 留存说明](#flash-1214)，附 Go 模型标记复查命令。
@@ -188,7 +190,7 @@
 | **OpenRouter** | ✅ 自助 | 账户 / 请求级 | `provider.zdr: true` 遵循账户隐私设置与 guardrail，可按模型组设置；未显式选择时，自助账户默认允许 Safety Retention，企业账户默认仅 ZDR；要排除 Safety Retention，应在对应模型组选择 [ZDR only](https://openrouter.ai/docs/guides/features/zdr#allowing-or-excluding-safety-retention)；[2026-11-22 公告](https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/)称 canary 测试发现部分推理商未落实数据政策，公告当时撤除 125 个端点的 ZDR 资格（含预防性撤除）并下架 3 家服务商、通知可能受影响客户；该数量不是当前名单；恢复 ZDR 须保证与验证，改用持续 canary 检查与网络路径技术核验；2026-10-27 起所有请求（含 ZDR）在途筛查 CSAM，命中可留存供人工复核；Google 经 Vertex 的 Safety Retention 路由中，被标记 prompt 最长 90 天（不训练，非严格 ZDR）；未知 provider 按「留存 + 训练」处理；插件 / 工具不覆盖；元数据仍存；[Batch API](https://openrouter.ai/docs/guides/features/batch-api)不用于训练，但已存请求和结果文件分别自写入起保留 30 天，删批次可提前清除；隐私设置要求上游 ZDR 时不能运行 Batch，应改用同步 API<br>12-09 补充：2026-10-27 起 ZDR 流量会做 CSAM 实时扫描，被标记内容可能留存供人工审查与报告（不用于训练）；Google 经 Vertex 的模型自 2026-10-18 起需 Safety Retention，被标记提示词最长留存 90 天，不属于严格 ZDR，需在 Allow / ZDR only 之间选择。<br>**[服务端工具](https://openrouter.ai/docs/guides/features/server-tools#privacy-and-regional-availability)**：Subagent / Advisor 将请求级 `provider` 偏好（含 `zdr`）传给内部推理；Fusion / Image Generation 的内部推理遵循账户或 guardrail，不继承请求级偏好。推理 ZDR 不覆盖托管沙箱与已存文件，不改变第三方搜索 / 抓取后端的留存。账户或 guardrail 强制 ZDR 时，网页搜索 / 抓取与网页搜索插件拒绝 Firecrawl，并非其他后端也适用 ZDR。<br>**历史测试路由**：[Tinsel Alpha](https://openrouter.ai/stealth/tinsel-alpha) 已披露为 Meta Muse Ember 1.1；供应商可能保留提示词与补全，但不用于训练。该说明不外推至现行 [`meta/muse-ember-1.1:free`](https://openrouter.ai/meta/muse-ember-1.1:free) 或 Meta 直连。<br>[Raven 1 与 Juice 1 的输入留存见 §7.5](#openrouter-inputs) |
 | **Perplexity** | 🟡 | 直连 API / Vercel 路由分开 | [直连隐私说明](https://docs.perplexity.ai/docs/resources/privacy-security)：符合资格、签署书面协议后按账户启用 ZDR，仍记录用量等元数据；Agent API 开启 ZDR 后仅能选用支持 ZDR 的模型。官方提供 SOC 2 Type II 报告。**[Orchestrator](https://docs.perplexity.ai/docs/orchestrator/models)**：启用 ZDR 的组织请求 GPT-6.2 / 6.3 Astra、Claude Fable 5 / 5.1 / 5.2 会返回 **HTTP 403**。`GET /orchestrator/v1/models` 只按用量等级列出模型，不过滤 ZDR 限制。此前记录为受限的 `amazon/ergo-1.0` 未见于本次限制清单，当前资格待核。<br>直连 Embeddings API 默认不留输入输出；[经 Vercel](https://vercel.com/docs/ai-gateway/security-and-compliance/zdr#zdr-providers-and-policies)仅搜索工具列入 ZDR，Sonar、嵌入和 Decider 模型均不适用 |
 | **Straitly** | 🟡 | 默认推理 / 有状态 Responses 另计 | [ZDR 文档](https://straitly.ai/docs/data-retention)称普通推理的提示词与输出不落盘、不训练；[隐私政策 §1.3、§3](https://straitly.ai/privacy)另列明：保留计费元数据、可能引用请求片段的上游错误文本及拒绝说明；Responses API 会话状态保留 **30 天**。公开文档未明确 `store: false` 对该状态的作用，Flash 1017 的具体上游与故障切换范围未核实，不按全链路 ZDR 处理 |
-| **OpenScale** | ✅ 自助 | 账户级 `Private + ZDR` | [数据留存文档](https://openscale.so/docs/data-retention#data-retention)：2026-12-07 起创建的账户，以及此后选择默认档 `Private` 的账户，请求与响应正文加密保留 **30 天**（包括 Chat Completions / Anthropic Messages）；更早且未切换的账户不据此推断。`Private` 的 Responses 对象默认保留 30 天，Conversations 保留至删除，Batch 文件保留 30 天；`store: false` 控制 Responses 对象，不视为覆盖账户级正文留存。账户所有者或管理员可自助开启 `Private + ZDR`，清除账户已存内容，并停用有状态 Responses 功能、Conversations API 和 Batch API；计费与支持所需的请求元数据仍保留 **30 天** |
+| **OpenScale** | ✅ 自助 | 账户级 `Private + ZDR` | [默认档 `Private`](https://openscale.so/privacy)：2026-12-07 起创建的账户及该日后选择此档的账户，API 请求与响应正文加密保存 **30 天**（含 Chat Completions / Anthropic Messages）。此前已开 ZDR 的账户沿用 `Private + ZDR`，其余旧账户须核实设置。模型运行端不保留正文，不等于网关不存。<br>**`Private + ZDR`** 默认不存正文，有状态 Responses 和 Batch 可分别开启，开启后会保存对应内容。两档均保留请求元数据 **30 天**。见 [§7.7 开关与删除范围](#openscale-state) |
 | **Poe** | 🟡 | 消费端 | [隐私中心](https://poe.com/pages/privacy-center)的全盾 / 半盾区分数据共享权限，不是 ZDR 承诺。[临时聊天](https://help.poe.com/hc/en-us/articles/19944206309524-Poe-FAQs)仅限官方机器人：不进历史或 Memory；消息自创建起 24 小时内删除，上传文件为安全审查最多保留 15 天，法律或安全需要时可延长。不等于即时零留存，不外推至 Poe API 或上游供应商 |
 | **AiHubMix** | 🟡 | 全站网关 | [Data-Pravicy](https://docs.aihubmix.com/cn/api/Data-Pravicy) 与[官方博客](https://aihubmix.com/blog/zh-CN/aihubmix-supports-janitorai-roleplay-chat-with-zero-data-retention-on-by-default)确认全账户默认网关层 ZDR（不存正文、留元数据），含调试模式 / 账号封禁合规通知 / 邮件退出三项例外，非端到端 ZDR |
 | **lmuai 灵眸AI** | 🟡 | 全站 | 请求体 / 响应不持久化、转发后内存释放；调用元数据 90 天、错误日志（可含截断请求片段）90 天；账号注销后 30 天；企业档可开启审计日志留存请求 / 响应；无 ZDR 术语<br>12-09 补充：调用元数据与错误日志各 90 天（错误日志可含截断请求片段）；账户数据仅存中国境内 |
@@ -386,6 +388,27 @@ curl -fsSL https://opencode.ai/inference/go/v1/models |
 - **账户与服务**：[Cline 加入 Replit 的公告](https://cline.bot/)称，2026-12-16 起停止新账户注册，现有 Cline Credits 和 ClinePass 可用至 2027-01-15，订阅不再自动续期。企业客户另行安排。该日期不代表开源客户端或本地模型停止使用。
 - **历史数据**：公告计划在发布后 60 天内按隐私声明删除用户数据，法律、监管、税务、会计、安全及其他正当业务需要除外。这不是逐条请求的留存期限，也不证明数据已删除或第三方上游同步清除。
 - **过渡期使用**：仍须检查[客户端遥测](https://docs.cline.bot/enterprise-solutions/monitoring/telemetry#code-and-prompts)。切换到第三方 API 后，按实际供应商和账户条款重新核实正文留存。
+
+<a id="openscale-state"></a>
+
+### 7.7 OpenScale：开启 ZDR 后还要查两个开关（2026-12-17）
+
+在 Settings → Data Policy 中，账户所有者或管理员可选择 `Private + ZDR`。按[留存文档](https://openscale.so/docs/data-retention)和[隐私政策](https://openscale.so/privacy)，下列两项相互独立，默认均关闭。开启某项仅恢复对应功能的存储，不恢复其他调用的正文日志。
+
+| 开关 | 关闭时（默认） | 开启后（与 `Private` 相同） |
+| --- | --- | --- |
+| `Keep stateful Responses API` | 无状态请求仍可用，`store` 返回 `false`。引用前次响应、会话和后台执行等请求返回 400 | 默认 `store: true`，响应对象含输入、输出及相关设置，保存 **30 天**；会话保留**至删除** |
+| `Keep Batch API` | 新建文件或批次返回 400 | 上传的文件、批次及结果保存 **30 天** |
+
+- **删除影响**：切换至 `Private + ZDR` 会删除账户已存内容。关闭第一项会删除已存响应和会话；关闭第二项会删除批次和文件。先核实业务是否依赖这些数据。
+- **另行核对**：`store: false` 控制单次响应对象，不能据此认定 `Private` 的账户级正文日志已关闭。两档均另存时间、模型、用量、延迟和状态等请求元数据 **30 天**。
+
+<a id="jev-routes"></a>
+
+### 7.8 Jev 1.16：不同网关的声明不能互用（2026-12-17）
+
+- **Vercel AI Gateway**：[发布说明](https://vercel.com/changelog/typesafe-ais-jev-1-16-now-available-on-ai-gateway)明确标注 `typesafe-ai/jev-1.16.0` 支持 ZDR 和不训练。仅凭该公告不能认定请求已强制走 ZDR，也不能认定通过了 Audited ZDR。
+- **OpenRouter**：[模型页](https://openrouter.ai/typesafe/jev-1.16)对应 `typesafe/jev-1.16`。[供应商表](https://openrouter.ai/Providers)将 TypeSafe 默认政策列为不训练、保留提示词；[端点规则](https://openrouter.ai/docs/guides/features/zdr)允许具体端点采用不同政策。尚未确认此模型的具体端点符合 ZDR，不能直接套用 Vercel 的标注。要求零留存时，先查[合格端点清单](https://openrouter.ai/api/v1/endpoints/zdr)，未确认前不要提交敏感文本或图片。
 
 ---
 
