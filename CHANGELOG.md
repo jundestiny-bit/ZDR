@@ -6,6 +6,8 @@
 
 ---
 
+- **2026-12-18（`v1.9.4` 定向复核）**：[§7.9](./ZDR_SCAN.md#vercel-strict-1214) 更新 Vercel 上线状态与 Modal、Baseten 的供应商审计记录，分开核对 Flash 1214 目录和团队可用性。[§7.10](./ZDR_SCAN.md#exa-tool-boundary) 区分 Exa 免密钥搜索与按团队启用的 ZDR。未重做全渠道扫描。
+
 - **2026-12-17（`v1.9.3` 定向复核）**：[§7.7](./ZDR_SCAN.md#openscale-state) 更正 OpenScale 有状态 Responses 与 Batch 的默认状态、可选留存及关闭时的删除范围，§四同步区分账户正文日志与元数据。[§7.8](./ZDR_SCAN.md#jev-routes) 对照 Jev 1.16 的 Vercel 模型声明与 OpenRouter 供应商默认政策，不将后者当作端点结论。
 
 - **2026-12-17（`v1.9.2` 定向复核）**：§四新增 [TokenRouter.com](https://www.tokenrouter.com/docs/global-dpa/) 的账户条件与上游例外；[§7.5](./ZDR_SCAN.md#openrouter-inputs) 区分 OpenRouter 上 Raven 1 免费版和 Juice 1 的不训练声明与提示词留存风险，列出运行轨迹和参考图检查项；[§7.6](./ZDR_SCAN.md#cline-transition) 记录 Cline 托管服务过渡日期及历史数据删除例外。不变更全渠道核实日期。

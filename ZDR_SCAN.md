@@ -4,8 +4,8 @@
 
 **按产品、套餐和端点核对留存范围。** 先看 [🏠 首页高风险速查](./README.md#non-zdr)，或直接查 [🚨 风险与留存提示](#一风险与留存提示)。
 
-![Version](https://img.shields.io/badge/版本-v1.9.3%20留存例外复核-0ea5e9?style=flat-square)
-![Scan Date](https://img.shields.io/badge/扫描日期-2026--12--17-blue?style=flat-square)
+![Version](https://img.shields.io/badge/版本-v1.9.4%20审计路由复核-0ea5e9?style=flat-square)
+![Scan Date](https://img.shields.io/badge/扫描日期-2026--12--18-blue?style=flat-square)
 ![Risks and Notices](https://img.shields.io/badge/风险与提示项-12-ef4444?style=flat-square)
 ![PRs Welcome](https://img.shields.io/badge/社区纠错-PR%20%2F%20Issue%20Welcome-f97316?style=flat-square)
 
@@ -34,6 +34,8 @@
 > 4. **免责提示**：本文为公开资料快照，合规采购前请务必以官方页面原文、DPA 和业务条款为准。
 
 > [!NOTE]
+> **定向复核（2026-12-18 · `v1.9.4`）**：[§7.9 核对 Vercel Strict 与 Flash 1214 的公开路由](#vercel-strict-1214)，[§7.10 区分 Exa 免密钥与团队 ZDR](#exa-tool-boundary)。本次未重评其余服务。
+>
 > **定向复核（2026-12-17 · `v1.9.3`）**：[§7.7 核对 OpenScale 的两项存储开关](#openscale-state)，[§7.8 比较 Jev 1.16 的两条网关路由](#jev-routes)。
 >
 > **定向复核（2026-12-17 · `v1.9.2`）**：§四补录 TokenRouter.com 的附条件 ZDR，[§7.5 核对 Raven 1 与 Juice 1 的输入留存](#openrouter-inputs)，[§7.6 区分 Cline 托管服务过渡与历史数据删除](#cline-transition)。
@@ -132,7 +134,7 @@
 > [!TIP]
 > **本类核心结论**
 > - **推理云普遍将 ZDR 作为默认卖点**：Cerebras、Baseten、Wafer、DeepInfra、Hyperbolic、Parasail 默认不留存 / 不训练；SambaNova、Modal、Novita 存在安全监控、Functions 或第三方模型例外，需逐产品确认。
-> - **Vercel Audited ZDR 拟提供第三方验证**：2026-11-23 公告推出新档，2026-12-14 发布 [`audited-zdr`](https://vercel.com/docs/ai-gateway/security-and-compliance/audited-zdr) 独立文档（区分 Standard / Strict Audited ZDR，团队级开关只路由有公开审计报告的 provider）；截至 2026-12-16，Vercel ZDR 文档支持表已将 **Baseten** 标为 `Last audited Dec 9, 2026`，**Modal** 与 **Wafer** 仍显示 `—`（三家公开目录 UI 仍标自报 ZDR）；Modal 的独立 Model APIs 审计摘要已公开，与 Vercel 档准入是两件事。
+> - **Vercel Audited ZDR 已上线**：Standard 除独立审计方外还包括指定云厂商和模型开发商；Strict 的首选与故障切换都必须满足独立审计要求。截至 2026-12-18，Baseten 和 Modal 均列入 Strict；具体模型与团队可用性见[§7.9](#vercel-strict-1214)。
 > - **网关层 ZDR ≠ 全链路**：Cloudflare 仅覆盖 Unified Billing；Vercel 仅覆盖其路由到的 provider；Portkey（已更名 PRISMA AIRS AI Gateway）需企业配置。
 > - **GPU 云多为「短保留」而非 ZDR**：Replicate 默认 1 小时、fal.ai 请求历史默认 90 天、RunPod Serverless 队列端点短期保留结果、Lambda Inference API 已于 2025-09-25 正式下线。
 
@@ -146,9 +148,9 @@
 | **Inference.net** | ✅ / 🟡 | 直连 Serverless API；第三方路由另核 | [留存文档](https://inference.net/docs/data-retention/)：新团队默认开启 ZDR，已有团队需核对设置。[Flash 1214 直连模型卡](https://inference.net/models/deepseek-v4-1-flash-1214/)标明默认 ZDR。[政策](https://inference.net/zero-data-retention/)仅覆盖开关生效后的合资格请求，正文处理后不留存、不训练；不清除历史数据，仍留计费与运行元数据，可缓存非文本中间计算结果，依法保留例外。Batch 须关闭 ZDR；主动保存的文件、第三方托管与 BYOK 上游不受这一承诺保护。<br>**同模型经网关不同**：[Vercel 的 1214 路由表](https://vercel.com/ai-gateway/models/deepseek/deepseek-v4.1-flash-1214#providers-and-pricing)与[供应商目录](https://vercel.com/ai-gateway/models/providers/inference-net)均将 Inference.net 的 ZDR 和不训练两项标为 `No`，不能套用直连承诺，也不据此断言实际用于训练 |
 | **Inworld** | ✅ / 🟡 | Inworld 托管文本推理 / 第三方路由另计 | [文本 ZDR](https://docs.inworld.ai/portal/zero-data-retention#text-inference) 可由 Developer 及以上套餐的所有者或管理员开启，工作区设置优先，不追溯清除旧数据。仅 Inworld 托管的模型（如 [DeepSeek V4.1 Flash 1017](https://inworld.ai/models/inworld-models-deepseek-v4-1-flash-1017)）覆盖提示词、工具交互和输出；不覆盖第三方路由，计费元数据仍留存。<br>[Responses API](https://docs.inworld.ai/router/responses#zero-data-retention) 在 ZDR 工作区拒绝 `store: true`、`background`、`previous_response_id` 及按响应 ID 操作的 4 个端点（`400`）。未开启时，使用平台托管凭据且模型支持保存的情况下，显式保存或后台运行的响应 ID 仅原工作区可用 **7 天**，不代表届时删除；自带密钥按供应商规则 |
 | **SambaNova** | 🟡 | 云 / 专属 / 本地 | 营销称 ZDR，但 DPA 明确 prompt / 输入 / 补全为生成响应瞬态处理，仍为安全 / 反欺诈 / 滥用监控留存 ≤ 30 天；终止后备份删除 ≤ 90 天；支持气隙部署；SOC2 / ISO27001 |
-| **Baseten** | 🟢 默认 | Model APIs / 同步 Dedicated | [ZDR 政策](https://www.baseten.co/zdr-policy/)：默认不持久保存推理输入输出；KV 缓存默认仅在内存，Dedicated 可选择将缓存写入本地磁盘。[异步推理](https://docs.baseten.co/inference/async)仅限主动启用的 Dedicated：输入排队默认最多 **10 分钟**，可延长至 **72 小时**，执行期间仍保留；处理后或排队到期删除，输出不存。部署日志默认 30 天，含运维元数据，客户代码打印的正文也可能入日志。[Security Practices](https://www.baseten.co/security-practices/)（2026-12-10 更新）明确引用 ZDR Policy，补充 Training / Loops / Serverless Loops 临时排队输入输出处理完即删（checkpoints 保留至客户删除）、Sandboxes 保留至删除、Customer Credentials 不受 ZDR 覆盖、安全日志（不含输入输出）最长留 4 年；承诺不以客户内容训练，可拒绝第三方 / 政府调取内容。<br>**审计范围**：[官方公告](https://www.baseten.co/blog/audited-zero-data-retention-for-inference/)称 Armadin 于 2026-12-09 完成 **Model APIs** 独立审计，[完整报告须申请](https://trust.baseten.co/)，不覆盖 Dedicated；该审计已在 Vercel AI Gateway ZDR 文档支持表中标为 `Last audited Dec 9, 2026`（公开目录页仍显示 `Self-reported ZDR`）。 |
+| **Baseten** | 🟢 默认 | Model APIs / 同步 Dedicated | [ZDR 政策](https://www.baseten.co/zdr-policy/)：默认不持久保存推理输入输出；KV 缓存默认仅在内存，Dedicated 可选择将缓存写入本地磁盘。[异步推理](https://docs.baseten.co/inference/async)仅限主动启用的 Dedicated：输入排队默认最多 **10 分钟**，可延长至 **72 小时**，执行期间仍保留；处理后或排队到期删除，输出不存。部署日志默认 30 天，含运维元数据，客户代码打印的正文也可能入日志。[Security Practices](https://www.baseten.co/security-practices/)（2026-12-10 更新）明确引用 ZDR Policy，补充 Training / Loops / Serverless Loops 临时排队输入输出处理完即删（checkpoints 保留至客户删除）、Sandboxes 保留至删除、Customer Credentials 不受 ZDR 覆盖、安全日志（不含输入输出）最长留 4 年；承诺不以客户内容训练，可拒绝第三方 / 政府调取内容。<br>**审计范围**：[官方公告](https://www.baseten.co/blog/audited-zero-data-retention-for-inference/)称 Armadin 于 2026-12-09 完成 **Model APIs** 独立审计，[完整报告须申请](https://trust.baseten.co/)，不覆盖 Dedicated；[Vercel 审计名单](https://vercel.com/docs/ai-gateway/security-and-compliance/audited-zdr#audited-providers)已将 Baseten 列为 Standard / Strict，两档均可列入候选。 |
 | **Sail Research** | 🟢 默认 | 直连普通推理 API | [官方数据处理说明](https://docs.sailresearch.com/security#data-processing)：推理提示词与输出仅在内存短暂处理，不持久保存；未经书面同意不用于训练。承诺不覆盖 Files API 上传、Sailbox 状态与检查点、安全或审计记录。[计价页](https://docs.sailresearch.com/pricing)列明输入缓存写入的有效期为 **1 小时**，不代表提示词原文落盘 1 小时。[Batch 与后台 Responses](https://docs.sailresearch.com/requests_at_scale) 均可轮询取回结果，结果留存期限未核实；直连承诺不能外推至第三方网关或具体上游节点 |
-| **Modal** | 🟡 / 🟢 已审计范围 | Model APIs（独立审计）；其他 Modal 服务另核 | [Modal 自身的审计说明](https://modal.com/zdr)（2026-11-30）称 Doyensec 独立审计范围为 Model APIs，[Doyensec 摘要](https://modal-cdn.com/zdr/Doyensec_Modal_ZDR_SAS_Q42026.pdf) 可公开下载，完整报告须申请；受审生产环境中提示词与路由缓存仅驻留内存；逐请求显式开启 mirroring 时请求 / 响应正文可能另行持久化，Shared Endpoints 不支持该功能。<br>**[产品边界](https://modal.com/docs/guide/security#zero-data-retention-zdr)**：Servers、Endpoints 和 Model APIs 的请求与响应正文默认不落盘，但 Servers 自行打印到标准输出 / 错误流的内容会进入容器日志（Starter 1 天，Team 30 天，Enterprise 可配置）。Model APIs 的独立审计不覆盖这些日志；[Vercel 的 Flash 1214 路由](https://vercel.com/ai-gateway/models/deepseek/deepseek-v4.1-flash-1214)中 Modal 的 Audited ZDR 仍标为 `No` |
+| **Modal** | 🟡 / 🟢 已审计范围 | Model APIs（独立审计）；其他 Modal 服务另核 | [Modal 自身的审计说明](https://modal.com/zdr)（2026-11-30）称 Doyensec 独立审计范围为 Model APIs，[Doyensec 摘要](https://modal-cdn.com/zdr/Doyensec_Modal_ZDR_SAS_Q42026.pdf) 可公开下载，完整报告须申请；受审生产环境中提示词与路由缓存仅驻留内存；逐请求显式开启 mirroring 时请求 / 响应正文可能另行持久化，Shared Endpoints 不支持该功能。<br>**[产品边界](https://modal.com/docs/guide/security#zero-data-retention-zdr)**：Servers、Endpoints 和 Model APIs 的请求与响应正文默认不落盘，但 Servers 自行打印到标准输出 / 错误流的内容会进入容器日志（Starter 1 天，Team 30 天，Enterprise 可配置）。Model APIs 的独立审计不覆盖这些日志；截至 12-18，Modal 与 Baseten 同列 Vercel 的审计名单，均出现在 [Flash 1214 公开目录](https://vercel.com/ai-gateway/models/deepseek/deepseek-v4.1-flash-1214)；实际使用前另查[团队可用性](#vercel-strict-1214) |
 | **Wafer** | 🟢 默认且不可关 | Serverless | Serverless 请求默认 ZDR，无需 header、无开关可关闭；推理边缘不写 request / response body 到日志或数据库；prompt prefix 仅留在内存缓存；元数据（模型、token、成本、延迟、状态、账户、IP）保留约 13 个月、计费 7 年；仅转发已批准后端；Vercel Audited ZDR 已启动审计的合作方，报告发布前不等于已进入审计档 |
 | **DeepInfra** | 🟢 / 🟡 | 自托管模型与第三方路由分开 | [服务条款 §5(a)、§7(b)、§18](https://deepinfra.com/terms)：DeepInfra 自营托管模型按合同 ZDR，处理并返回请求后按正常流程删除；此承诺优先于一般隐私页。客户书面要求或预先书面授权的支持数据，须在**问题解决后 30 天内**删除。无正文运维元数据、法律要求及安全 / 欺诈 / 滥用调查另计；主动选用 Batch、异步媒体、付费缓存等按功能期限。第三方模型遵循上游条款，不继承自营 ZDR |
 | **Novita AI** | 🟡 | 托管模型 | 服务条款 §10.2（2026-11-30）确立 **Novita-Hosted Models** 默认 ZDR：不用于训练、不记人工审阅日志、生成并交付输出后不留存 API IO（自动安全筛查为例外），元数据 6 个月；**Third-Party APIs（§6.4）** 明确排除，不覆盖第三方 Model Provider。2026-05-28–11-11 曾将 MiniMax 请求误路由至官方 API，内容可能被第三方留存；[Privacy Policy](https://novita.ai/legal/privacy-policy)（2026-05-13）另列个人信息不训练、账户 / 交易留存 7 年 |
@@ -160,7 +162,7 @@
 | **Replicate** | 🟡 | API | 官方文档：API 创建的预测默认 1 小时后删除输入参数、输出值、输出文件与日志，不是 ZDR；Web UI 创建的预测无限期保留，可在面板手动删除 |
 | **Lambda** | ❌ / 不适用 | Inference API（已下线） | [官方论坛公告](https://deeptalk.lambda.ai/t/inference-api-privacy/4553)确认 Lambda Chat 与 Lambda Inference API 已于 **2025-09-25 正式下线（sunset）**；旧 data-privacy 链接已失效，现行平台仅提供 GPU 实例租用，无托管推理 API ZDR 文档 |
 | **Lepton / NVIDIA DGX Cloud** | ❓ | — | [DGX Cloud Lepton 文档](https://docs.nvidia.com/dgx-cloud/lepton/guides/) 已上线，但存储文档仅说明节点本地卷与静态 NFS 卷；DGX Cloud 条款仅约定 POC 结束 90 天内清除（安全日志除外）、退出过渡期后 30 天取回再 90 天内删除；仍无 ZDR |
-| **Vercel AI Gateway** | ✅ / 🟢 | 普通 ZDR / Audited ZDR | 请求完成后，网关不留提示词与响应正文，仍记用量等元数据。**[普通 ZDR](https://vercel.com/docs/ai-gateway/security-and-compliance/zdr#what-zdr-covers)** 按供应商自报或协议筛选，可逐请求传 `zeroDataRetention: true`（无附加费）或按团队开启，与禁止训练开关独立。付费 Pro、Enterprise、已购网关额度或持有效 Token Pass 的团队可用；仅有免费额度不算已购，Token Pass 月额度用完但仍在有效期时也可启用。<br>**[Audited ZDR](https://vercel.com/docs/ai-gateway/security-and-compliance/audited-zdr)** 仅限团队设置，包含普通 ZDR。Standard 允许独立审计通过的供应商及指定豁免方（Azure、Vertex、Bedrock、Claude Platform on AWS、Anthropic、OpenAI、SpaceXAI）；**Strict 只允许有合格公开审计报告的供应商**。团队级普通及审计设置均为每千次计费请求 $0.10，不重复收费。<br>**工具与例外**：使用 Vercel 密钥时，普通 ZDR 拒绝无 ZDR 承诺的网关搜索 / 抓取，不拦截上游自带搜索；审计 Standard 仅允许白名单内的上游托管工具，Strict 不允许任何上游托管工具。客户端执行的工具不受此限。BYOK 需标记合规且端点符合所选档位；Vercel 的审计不覆盖自有账户，托管工具按自有协议处理。Batch、异步视频及已存文件不支持 ZDR；短期提示词缓存不视为留存。无合规路由则拒绝请求，Claude Fable 不支持 ZDR |
+| **Vercel AI Gateway** | ✅ / 🟢 | 普通 ZDR / Audited ZDR | 请求完成后，网关不留提示词与响应正文，仍记用量等元数据。**[普通 ZDR](https://vercel.com/docs/ai-gateway/security-and-compliance/zdr#what-zdr-covers)** 按供应商自报或协议筛选，可逐请求传 `zeroDataRetention: true`（无附加费）或按团队开启，与禁止训练开关独立。付费 Pro、Enterprise、已购网关额度或持有效 Token Pass 的团队可用；仅有免费额度不算已购，Token Pass 月额度用完但仍在有效期时也可启用。<br>**[Audited ZDR](https://vercel.com/docs/ai-gateway/security-and-compliance/audited-zdr)** 仅限团队设置，包含普通 ZDR。Standard 允许独立审计通过的供应商及指定豁免方（Azure、Vertex、Bedrock、Claude Platform on AWS、Anthropic、OpenAI、SpaceXAI）；**Strict 的首选与故障切换都只允许有合格公开审计报告的供应商**。团队级普通及审计设置均为每千次计费请求 $0.10，不重复收费。<br>**工具与例外**：使用 Vercel 密钥时，普通 ZDR 拒绝无 ZDR 承诺的网关搜索 / 抓取，不拦截上游自带搜索；审计 Standard 仅允许白名单内的上游托管工具，Strict 不允许任何上游托管工具。客户端执行的工具不受此限。BYOK 需标记合规且端点符合所选档位；Vercel 的审计不覆盖自有账户，托管工具按自有协议处理。Batch、异步视频及已存文件不支持 ZDR；短期提示词缓存不视为留存。无合规路由则拒绝请求，Claude Fable 不支持 ZDR |
 | **LLM Gateway（托管版）** | 🟡 | 企业 ZDR；默认仅元数据不等于 ZDR | [留存文档](https://docs.llmgateway.io/features/data-retention)：Metadata Only 不覆盖独立的 Responses 存储；已保存的输入 / 输出项目最多保留 30 天，提前删除响应也不提前清除这些项目。发起时设置 `store: false` 可不保存。Batch 输入 / 输出 / 错误文件保留 30 天或手动删除。企业组织级 ZDR 要求 Responses 使用 `store: false`，停用压缩状态及网关响应缓存，拒绝新 Batch 和上传；密钥级只影响该密钥，不能等同整个组织。<br>**[过滤器标记的请求](https://docs.llmgateway.io/features/data-retention#flagged-content)**：普通套餐即使只记元数据也可能保留加密副本，通常 **90 天**，向 NCMEC 报告后 **1 年**，法律或调查需要时可更久。Enterprise 依协议；[ZDR 策略](https://docs.llmgateway.io/features/compliance)仍有儿童安全标记例外，EU 端点另见 §四。不能将网关政策外推为上游承诺 |
 | **Cloudflare AI Gateway** | 🟡 | Unified Billing | 仅 Unified Billing + Cloudflare 托管凭据；网关 ZDR 开关或 `cf-aig-zdr: true`；网关日志默认开启；关闭日志后仍记元数据和账单信息，不含正文；另行启用的 Logpush 任务仍可导出加密的请求与响应正文；BYOK 不适用；合作方 ZDR 名单未完整公开；[多上游路由](https://developers.cloudflare.com/ai-gateway/features/routing/multi-provider-routing/)自 2026-12-09 起仅新建网关默认开启，旧网关不自动切换；`cf-aig-allowed-providers` 限制到核准上游，`cf-aig-provider-order` 仅排序，不限制回退；模型别名不受总开关约束。上游 ZDR 与网关日志 / Logpush 独立核查；[Unified Billing 官方留存说明](https://developers.cloudflare.com/ai-gateway/features/unified-billing/#zero-data-retention-zdr)与 [Muse Ember 1.1 模型卡](https://developers.cloudflare.com/ai/models/meta/muse-ember-1.1/)确认该托管路由支持 ZDR，不外推至其他模型。<br>**另见原生 Workers AI（非 Gateway 路由）**：[官方数据政策](https://developers.cloudflare.com/workers-ai/platform/data-usage/#our-commitments-for-customer-content)承诺普通无状态推理在完成请求和响应交付后不保留输入输出，不用客户内容训练；运维元数据及安全、法律例外另计。客户主动启用的存储、应用或 Gateway 日志与缓存，以及 Batch、上传等有状态功能均按各自规则处理；不外推至 Gateway 第三方上游。<br>**[Workers AI Flash 1214](https://developers.cloudflare.com/workers-ai/models/deepseek-v4.1-flash-1214/)**：`@cf/deepseek-ai/deepseek-v4.1-flash-1214` 明列 Cloudflare 托管、ZDR 为 `Yes`。[公告](https://developers.cloudflare.com/changelog/post/2026-12-14-deepseek-v4.1-flash-1214-workers-ai/)称 2026-12-28 起原 `1017` ID 也将指向 `1214`；按实际托管路由核查 |
 | **Portkey（现 PRISMA AIRS AI Gateway）** | 🟡 | 企业 | 已更名为 **PRISMA AIRS AI Gateway**（[Security 文档](https://docs.portkey.ai/docs/product/enterprise-offering/security-portkey) 2026-09-22 横幅确认）；仅企业版可自定留存、VPC / 私有化；日志 Dev 3 天 / Pro 30 天 / 企业自定义；Security 文档称采取最小留存与匿名化，[Prompt Caching 集成页](https://docs.portkey.ai/docs/integrations/llms/openai/prompt-caching-openai)（2026-08-06）提缓存不存储数据且符合 ZDR 资格；但仍无网关层独立公开 ZDR 政策（`portkey.ai/security` 仍不可直连，企业细则待复核） |
@@ -409,6 +411,26 @@ curl -fsSL https://opencode.ai/inference/go/v1/models |
 
 - **Vercel AI Gateway**：[发布说明](https://vercel.com/changelog/typesafe-ais-jev-1-16-now-available-on-ai-gateway)明确标注 `typesafe-ai/jev-1.16.0` 支持 ZDR 和不训练。仅凭该公告不能认定请求已强制走 ZDR，也不能认定通过了 Audited ZDR。
 - **OpenRouter**：[模型页](https://openrouter.ai/typesafe/jev-1.16)对应 `typesafe/jev-1.16`。[供应商表](https://openrouter.ai/Providers)将 TypeSafe 默认政策列为不训练、保留提示词；[端点规则](https://openrouter.ai/docs/guides/features/zdr)允许具体端点采用不同政策。尚未确认此模型的具体端点符合 ZDR，不能直接套用 Vercel 的标注。要求零留存时，先查[合格端点清单](https://openrouter.ai/api/v1/endpoints/zdr)，未确认前不要提交敏感文本或图片。
+
+<a id="vercel-strict-1214"></a>
+
+### 7.9 Vercel：Flash 1214 能否在 Strict 下使用？（2026-12-18）
+
+据 [12-17 上线公告](https://vercel.com/changelog/audited-zdr-is-now-live-on-ai-gateway)，Standard 与 Strict 均为团队设置；只有 Strict 要求首选和故障切换都通过独立审计。启用后找不到合规路由会拒绝请求，不会降级到普通 ZDR。
+
+| 核查层级 | 已确认 | 不能据此推断 |
+|---|---|---|
+| 供应商 | [审计表](https://vercel.com/docs/ai-gateway/security-and-compliance/audited-zdr#audited-providers)列出 Baseten（12-09）与 Modal（11-26）同时覆盖 Standard、Strict | 不覆盖客户自己的 BYOK 账户；[Modal 审计摘要](https://modal-cdn.com/marketing/files/doyensec-modal-zdr-sas-q42026-v1-3.pdf)也未评估生产访问控制与实时内容查看能力 |
+| 具体模型 | [Flash 1214 目录](https://vercel.com/ai-gateway/models/deepseek/deepseek-v4.1-flash-1214)列出这两家；Modal 输入 / 输出 $0.25 / $1，Baseten $0.30 / $1.20（每百万 token） | 这两家是公开候选，不等于任一团队能用；模型首页最低价也不是 Strict 报价 |
+| 团队 | 按[官方只读查询](https://vercel.com/docs/ai-gateway/security-and-compliance/audited-zdr)，在团队**现有策略**下，用实际调用的同一凭据查询 `GET /v1/models?include_availability`，查看指定模型的可用状态 | 仅出现在返回列表不代表可用；此查询不是推理实测，也不证明某次请求由哪家服务 |
+
+若编码客户端默认附带网关搜索工具，审计模式可能拒绝请求。Vercel 凭据在 Strict 下不允许供应商托管工具；客户端本地执行的工具另论。不要以放宽策略来排查敏感任务。
+
+<a id="exa-tool-boundary"></a>
+
+### 7.10 Exa：模型端点的 ZDR 不覆盖外部搜索（2026-12-18）
+
+[Exa MCP](https://exa.ai/docs/get-started/exa-mcp) 的搜索和抓取可免密钥限量试用；这只说明如何接入，不说明查询不留存。[Exa 的政策](https://exa.ai/docs/admin/security/zero-data-retention)要求 Growth 或 Enterprise 按团队启用 ZDR。Search、Contents 在支持范围内，Websets 不支持。若无法确认工具请求归属已启用 ZDR 的团队，只用公开查询；不要把私有仓库的报错原文、代码或内部 URL 发送给搜索工具。
 
 ---
 
