@@ -6,6 +6,8 @@
 
 ---
 
+- **2026-12-18（`v1.10` 全渠道核实）**：通过 Gemini App 分两批全量核实 §二–§八 全部厂商与官方来源链接（并整合 12-18 定向复核成果）。主要更新：MiniMax 新增美国专属端点 `api-us.minimax.io`（2026-12-17）默认开启 ZDR（仅 pay-as-you-go，支持 MiniMax-M4 / MiniMax-M4-Highspeed），与常规国际站 B2B 申请制分开；Meta Model API 明确覆盖 Muse Image 2 / 1 并排除 Muse Video 2，Contributor 变体已于 12-16 下线；Wafer 补充 `Wafer-ZDR` 兼容头、无跨供应商回退，并确认首批通过 Vercel Audited ZDR 审计为 Baseten 与 Modal、Wafer 未列入；GreenPT 隐私政策更新至 12-15；CommandCode 免费模型缩减为 4 款（`subq-savant-1.4:free` 已于 12-17 结束免费期）；OpenRouter 补记 Decisions API v1；Continue.dev 已被 Cursor 收购；字节 Trae 隐私政策更新至 12-16（轻量版 12-18 生效）；ElevenLabs 补充 per-agent ZRM；刷新部分 §九官方链接。部分页面无法直读（OpenCode Go 实时接口、Cuddler API、OpenScale、Rev AI、Kling AI、Higgsfield 新版 §2.3 等）仍待人工复核。
+
 - **2026-12-18（`v1.9.4` 定向复核）**：[§7.9](./ZDR_SCAN.md#vercel-strict-1214) 更新 Vercel 上线状态与 Modal、Baseten 的供应商审计记录，分开核对 Flash 1214 目录和团队可用性。[§7.10](./ZDR_SCAN.md#exa-tool-boundary) 区分 Exa 免密钥搜索与按团队启用的 ZDR。未重做全渠道扫描。
 
 - **2026-12-17（`v1.9.3` 定向复核）**：[§7.7](./ZDR_SCAN.md#openscale-state) 更正 OpenScale 有状态 Responses 与 Batch 的默认状态、可选留存及关闭时的删除范围，§四同步区分账户正文日志与元数据。[§7.8](./ZDR_SCAN.md#jev-routes) 对照 Jev 1.16 的 Vercel 模型声明与 OpenRouter 供应商默认政策，不将后者当作端点结论。

@@ -8,7 +8,7 @@
 
 <p>
   <img src="https://img.shields.io/badge/最后更新-2026--12--18-1d4ed8?style=for-the-badge&labelColor=0f172a" alt="Last Updated" />
-  <img src="https://img.shields.io/badge/版本-v1.9.4%20审计路由复核-0284c7?style=for-the-badge&labelColor=0f172a" alt="Version" />
+  <img src="https://img.shields.io/badge/版本-v1.10%20全渠道核实-0284c7?style=for-the-badge&labelColor=0f172a" alt="Version" />
   <img src="https://img.shields.io/badge/风险提示-12%20条-dc2626?style=for-the-badge&labelColor=0f172a" alt="Risks" />
   <img src="https://img.shields.io/badge/PR%20%2F%20Issue-Welcome-ea580c?style=for-the-badge&labelColor=0f172a" alt="PRs Welcome" />
 </p>
@@ -158,7 +158,7 @@
 | :---: | :--- | :---: | :--- | :--- |
 | 1 | **FreeBuff** | `🔴 极高` | [隐私政策](https://freebuff.com/privacy-policy) 标明 `2026-12-26` 生效；仅部分模型 / 功能收集 Prompt、项目代码与 agent traces 用于训练，相关数据可能转授 / 出售用于研究或商业目的；留存按合理必要，去标识化、并入模型或交第三方后的数据可能无法撤回。不能据此概括为所有功能默认训练；通用 ZDR 范围仍待确认 | 严禁传入任何敏感代码 / 客户数据 |
 | 2 | **DeepSeek 开放平台 API** | `🔴 极高` | [境内开放平台隐私政策](https://cdn.deepseek.com/policies/zh-CN/deepseek-open-platform-privacy-policy.html)（`2026-11-11` 生效）：无其他书面约定时，加密与去标识化后的输入 / 输出可能用于训练。§九的「不少于 6 个月」是相关网络日志的法定留存示例，并非提示词期限。[Files](https://api-docs.deepseek.com/zh-cn/guides/files_api/) 默认不过期。Chat / Harness 另按各自政策 | 敏感场景勿用；上传前设置有效期 |
-| 3 | **MiniMax** | `🟡 中高` | `2026-11-24` [官方公告](https://www.minimax.io/blog/update-on-url-access-in-forwarded-api-requests-20261124)：B2B 客户申请后可启用账户 / 组织级 ZDR，指定日志管道排除请求 / 响应体和内容类调试字段；用量、计费与运营记录仍保留。事件中安全系统记录并访问过转发请求内提取的 URL；MiniMax 称未保留完整会话、未发现 prompt / response 进一步披露，并称已关闭相关机制、删除受影响 URL 日志。ZDR 非默认，不能由这项措施推断所有产品链路均已审计 | 需合同申请并逐链路核查 |
+| 3 | **MiniMax** | `🟡 中高` | `2026-12-17` 起美国专属端点 `api-us.minimax.io`（仅 pay-as-you-go，支持合作伙伴托管的 MiniMax-M4 / MiniMax-M4-Highspeed）默认开启 ZDR，请求在美国解密并仅路由至美国境内推理设施，Speech 接口声明无状态。常规国际站仍需 B2B 客户申请：`2026-11-24` [官方公告](https://www.minimax.io/blog/update-on-url-access-in-forwarded-api-requests-20261124)称日志管道写入前剔除请求 / 响应体及内容类调试字段，但用量、计费与运营记录仍保留；此前 URL 安全抓取事件已确认并整改。不能据局部端点推断所有产品链路均已审计 | 常规国际站需合同申请并逐链路核查；美国专属端点按对应条款核对 |
 | 4 | **Swarms Cloud** | `🟠 高` | 官方隐私政策（`2026-11-30` 版）与 Data Policy：Free / Pro / Premium / 按量全档默认将 Agent 交互与 Completions 用于训练 / 微调 / 评测，可能转授；「No Data Tracking」或邮件退出仅影响新数据；无固定留存 / ZDR | 默认按非 ZDR 处理 |
 | 5 | **Kling AI（可灵）** | `🟡 中高` | API 隐私页称用户及最终用户个人信息不用于政策外目的（含模型训练），但页面为 JS 渲染、正文未直接取得，留存期未公开、无 ZDR；消费端 ToS 口径需另行核查（v1.2 的「默认训练 + 邮件 opt-out」未能复核） | API 与消费端分开核查，勿假设零留存 |
 | 6 | **百度千帆** | `🟡 中高` | 用户协议（`2026-11-07`）：输入 / 输出 / 知识文档不用于训练、不共享；但可为服务目的存储并用于性能优化、排障、风控；无 ZDR、无固定期限、无自助开关 | 敏感内容避免 |
@@ -178,7 +178,7 @@
 
 - **有内容留存或数据使用条款**：[PoYo、APIXO、Muapi、GlobalGPT、DeepAI、dl.new 托管路由](./ZDR_SCAN.md#四聚合器--中转--代理--第三方网关)、[Cuddler API](https://platform.cuddler.ai/legal/data-processing) 和 [Stability AI](https://stability.ai/privacy-policy)。各家的保留期限、训练用途及退出机制不同，详见对应条目。
 - **没有公开承诺，不等于已查实保存请求**：[七牛云用户协议](https://www.qiniu.com/agreements/user-agreement)将 AI 内容期限交由另行公布的政策决定；[Leonardo AI 的 Private Mode](https://intercom.help/leonardo-ai/en/articles/8044029-private-public-images) 控制作品是否公开，不是 ZDR 承诺。
-- **不能一律列为“不支持”**：[MiniMax](https://www.minimax.io/blog/update-on-url-access-in-forwarded-api-requests-20261124) 可由 B2B 客户申请；[DeepSeek 境内开放平台 API](https://cdn.deepseek.com/policies/zh-CN/deepseek-open-platform-privacy-policy.html) 的 ZDR 状态待核实；[FreeBuff](https://freebuff.com/privacy-policy) 标注 `2026-12-26` 生效的条款仅限部分模型或功能。
+- **不能一律列为“不支持”**：[MiniMax](https://www.minimax.io/blog/update-on-url-access-in-forwarded-api-requests-20261124) 常规国际站可由 B2B 客户申请，美国专属端点 `api-us.minimax.io` 则默认开启 ZDR；[DeepSeek 境内开放平台 API](https://cdn.deepseek.com/policies/zh-CN/deepseek-open-platform-privacy-policy.html) 的 ZDR 状态待核实；[FreeBuff](https://freebuff.com/privacy-policy) 标注 `2026-12-26` 生效的条款仅限部分模型或功能。
 
 </details>
 
@@ -270,6 +270,10 @@
 
 <table>
   <tr>
+    <td width="160" valign="top"><code>2026-12-18</code><br/><strong>v1.10</strong> <sub>全渠道核实</sub></td>
+    <td valign="top">全量核实 §二–§八 全部厂商与官方来源：MiniMax 美国专属端点 <code>api-us.minimax.io</code> 默认 ZDR；Meta 覆盖 Muse Image 2/1 并排除 Muse Video 2；Wafer 无跨供应商回退；CommandCode 免费模型缩至 4 款；Continue.dev 被 Cursor 收购；ElevenLabs 补充 per-agent ZRM；并刷新多项官方链接。</td>
+  </tr>
+  <tr>
     <td width="160" valign="top"><code>2026-12-18</code><br/><strong>v1.9.4</strong> <sub>定向复核</sub></td>
     <td valign="top"><a href="./ZDR_SCAN.md#vercel-strict-1214">Flash 1214 的审计路由</a>：Modal、Baseten 均为 Vercel Strict 的公开候选，团队可用性另查。<a href="./ZDR_SCAN.md#exa-tool-boundary">Exa 搜索工具</a>：免密钥试用不代表查询受团队 ZDR 保护。</td>
   </tr>
@@ -292,7 +296,7 @@
 </table>
 
 <p align="right">
-  <a href="./CHANGELOG.md"><kbd><b>&nbsp;📜 查看完整变更记录（v1.0 – v1.9.4 含两条并行 v1.5）→&nbsp;</b></kbd></a>
+  <a href="./CHANGELOG.md"><kbd><b>&nbsp;📜 查看完整变更记录（v1.0 – v1.10 含两条并行 v1.5）→&nbsp;</b></kbd></a>
 </p>
 
 <br/>
