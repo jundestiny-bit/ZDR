@@ -7,8 +7,8 @@
 </p>
 
 <p>
-  <img src="https://img.shields.io/badge/最后更新-2026--12--18-1d4ed8?style=for-the-badge&labelColor=0f172a" alt="Last Updated" />
-  <img src="https://img.shields.io/badge/版本-v1.10%20全渠道核实-0284c7?style=for-the-badge&labelColor=0f172a" alt="Version" />
+  <img src="https://img.shields.io/badge/最后更新-2026--12--19-1d4ed8?style=for-the-badge&labelColor=0f172a" alt="Last Updated" />
+  <img src="https://img.shields.io/badge/版本-v1.10.1%20定向复核-0284c7?style=for-the-badge&labelColor=0f172a" alt="Version" />
   <img src="https://img.shields.io/badge/风险提示-12%20条-dc2626?style=for-the-badge&labelColor=0f172a" alt="Risks" />
   <img src="https://img.shields.io/badge/PR%20%2F%20Issue-Welcome-ea580c?style=for-the-badge&labelColor=0f172a" alt="PRs Welcome" />
 </p>
@@ -269,6 +269,10 @@
 ## 🕒 最近更新
 
 <table>
+  <tr>
+    <td width="160" valign="top"><code>2026-12-19</code><br/><strong>v1.10.1</strong> <sub>定向复核</sub></td>
+    <td valign="top"><a href="./ZDR_SCAN.md#token-pass-boundary">Vercel Token Pass</a>：普通 key 可以回退；看最终供应商，不看首选。<a href="./ZDR_SCAN.md#openrouter-helium-shadow">OpenRouter Helium 与影子路由</a>：上架和 SDK 接口不是零留存证明。</td>
+  </tr>
   <tr>
     <td width="160" valign="top"><code>2026-12-18</code><br/><strong>v1.10</strong> <sub>全渠道核实</sub></td>
     <td valign="top">全量核实 §二–§八 全部厂商与官方来源：MiniMax 美国专属端点 <code>api-us.minimax.io</code> 默认 ZDR；Meta 覆盖 Muse Image 2/1 并排除 Muse Video 2；Wafer 无跨供应商回退；CommandCode 免费模型缩至 4 款；Continue.dev 被 Cursor 收购；ElevenLabs 补充 per-agent ZRM；并刷新多项官方链接。</td>
