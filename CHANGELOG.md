@@ -6,6 +6,8 @@
 
 ---
 
+- **2026-12-20（`v1.12` 定向增量复核）**：补充近期模型/套餐边界：OpenRouter `INTELLECT-4` 明确区分付费 `ZDR` 路由与免费路由（免费路由保留数据用于模型改进）；OpenDesign `DeepSeek V4.1 Flash Eco 1214` 宣称完整权重、未量化，但仅凭该模型/套餐公告不能推导端到端 ZDR，且 Eco 为低优先级队列；OpenKodo 的套餐/服务恢复公告不构成零留存证明。结论：均标记为“需按实际路由与账户配置复核”，不升级为独立审计或私有代码可用结论。
+
 - **2026-12-20（`v1.11` 全渠道核实）**：全量核实 `ZDR_SCAN.md` §二–§八 与 §九 官方来源：Azure OpenAI（`12/14` 更新）明确 `2027-01-15` 为 MAM 固定截止日；AWS Bedrock 新增 `openai-zdr`（Preview，覆盖 17 款 OpenAI 模型，排除 `GPT-6 Cyber`，须设留存模式为 `none`）；Anthropic EFS ZDR 新增 `For your customers (beta)`；xAI 新增美国专属端点 `us.api.grok.com/v1`（仅 `grok-4.7`/`4.6`，无图像/视频，+10%）及图像/视频 ZDR 上传边界；Together AI 迁移 ZDR 文档至 `/administration/` 并明确 Batch 保留 7 天；Fireworks AI 拆分治理文档（Nexus 安全数据留存 13 个月）；Morph 隐私政策 V4.2（`12/19`）新增 §2.3.5 特权模型审查日志；Inference.net（`12/17`）新增含广告模型（`*-with-ads`）绕过 ZDR、OTel 留存 30 天及 OpenRouter 路由要求；Wafer 补充 Cloudflare 内存缓冲（8/16 MiB）与 BAA 直连域名要求；Perplexity 同步 12-14 至 12-18 Changelog 模型变更；CommandCode 标注 `crux-alpha:free` 将于 `12-22` 到期；OpenCode Go 补充 `Jev 1.16` 折扣至 `12-31`；AssemblyAI 补充自 `2026-09-30` 起滚动删除超 30 天历史转写与 URL 引用；Retell AI 新增跨通话 Memory 盲区（无独立自动过期 TTL）；ElevenLabs 更新 per-agent ZRM 路径与模型停用日；Kling AI 取得可读英文 API 隐私页（`kling.ai`，新加坡存储、无固定留存天数、无 ZDR）；修复 §九 STACKIT 链接并补充 Featherless、Chutes、LiveKit DPA、Cline 加入 Replit 等官方链接。
 
 - **2026-12-19（`v1.10.1` 定向复核）**：[§7.11](./ZDR_SCAN.md#token-pass-boundary) 区分 Token Pass 请求级承诺、团队 ZDR 和独立审计；记录普通凭证回退、专用 key 的 429 / 403 以及最终供应商字段。[§7.12](./ZDR_SCAN.md#openrouter-helium-shadow) 分开记录 Helium 端点选择与 SDK 新增影子路由配置。仅据公开文档，未执行推理或修改账户配置。
