@@ -8,7 +8,7 @@
 
 <p>
   <img src="https://img.shields.io/badge/最后更新-2026--12--21-1d4ed8?style=for-the-badge&labelColor=0f172a" alt="Last Updated" />
-  <img src="https://img.shields.io/badge/版本-v1.13%20定向复核-0284c7?style=for-the-badge&labelColor=0f172a" alt="Version" />
+  <img src="https://img.shields.io/badge/版本-v1.14%20定向复核-0284c7?style=for-the-badge&labelColor=0f172a" alt="Version" />
   <img src="https://img.shields.io/badge/风险提示-12%20条-dc2626?style=for-the-badge&labelColor=0f172a" alt="Risks" />
   <img src="https://img.shields.io/badge/PR%20%2F%20Issue-Welcome-ea580c?style=for-the-badge&labelColor=0f172a" alt="PRs Welcome" />
 </p>
@@ -271,6 +271,10 @@
 
 <table>
   <tr>
+    <td width="160" valign="top"><code>2026-12-21</code><br/><strong>v1.14</strong> <sub>定向复核</sub></td>
+    <td valign="top"><a href="https://x.com/OpenKodo/status/2134348637971116337">OpenKodo Beam Contributor</a> 的提示词与输出可能用于 Reflection 改进模型，不按端到端 ZDR 处理；更新 <a href="https://codingpass.ai/privacy">CodingPass 隐私政策</a>引用至 12-17 版，既有留存口径不变。</td>
+  </tr>
+  <tr>
     <td width="160" valign="top"><code>2026-12-21</code><br/><strong>v1.13</strong> <sub>定向复核</sub></td>
     <td valign="top">补充 <a href="https://typesafe.ai/legal/zdr">TypeSafe AI 官方 ZDR Policy</a>（12-17）：启用 ZDR 后正文在响应返回后不存储，但请求元数据 / 安全信号仍可保留；滥用调查和法律义务允许限定性保存，Files、Batch、Agents、有状态会话、缓存及第三方平台不默认覆盖。保留 v1.12 的 Inference.net、SCNet 与 Stability AI 一致性修复。</td>
   </tr>
@@ -309,7 +313,7 @@
 </table>
 
 <p align="right">
-  <a href="./CHANGELOG.md"><kbd><b>&nbsp;📜 查看完整变更记录（v1.0 – v1.13 含两条并行 v1.5）→&nbsp;</b></kbd></a>
+  <a href="./CHANGELOG.md"><kbd><b>&nbsp;📜 查看完整变更记录（v1.0 – v1.14 含两条并行 v1.5）→&nbsp;</b></kbd></a>
 </p>
 
 <br/>
