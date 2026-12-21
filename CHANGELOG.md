@@ -6,6 +6,8 @@
 
 ---
 
+- **2026-12-21（`v1.14` 定向复核）**：单列 [OpenKodo Beam 1.0 Contributor](https://x.com/OpenKodo/status/2134348637971116337) 的上游模型改进例外及未披露的留存期限；更新 [CodingPass 隐私政策](https://codingpass.ai/privacy)至 `2026-12-17` 版。保留风险计数、原有判定及全量复核日期。
+
 - **2026-12-21（`v1.13` 定向复核）**：补充 [TypeSafe AI 官方 ZDR Policy](https://typesafe.ai/legal/zdr)（`2026-12-17`）：启用 ZDR 后请求 / 响应正文在返回后不存储，但请求元数据、安全信号、账户及计费信息仍可保留；滥用调查与法律义务允许对特定内容作限定性保存。Files、Batch、Agents、有状态会话、缓存及第三方平台不在默认范围。与 Vercel / OpenRouter 的 Jev 模型或网关声明分开记录，不把单一模型标注推导为端到端 ZDR。
 
 - **2026-12-21（`v1.12` 定向复核与一致性校验）**：复核高变动厂商与即将到期项（CommandCode `crux-alpha:free` 仍于 `2026-12-22 00:00 UTC` 到期、OpenCode Go `Jev 1.16` 折扣与 DeepSeek ZDR 协议均至 `2026-12-31`、Azure OpenAI `2027-01-15`、AWS Bedrock `openai-zdr` 17 款、Anthropic EFS beta、xAI `us.api.grok.com/v1`、Vercel Audited ZDR 仍仅 Baseten/Modal、OpenRouter、Morph V4.2、Perplexity、Together AI 均无新变动）；补充 Inference.net 官方 ZDR 指南（`deepseek-v4.1-flash-with-ads` 与 `https://inference.net/models.json` 中 `zdrEligible === true` 的 CI 校验方式）；修复 3 项仓内一致性问题：`README.md` 顶部 KPI 与引导卡局部陷阱计数 `15 项` → `16 项`、`README.md` #10 `SCNet` 描述同步为官方 CDN PDF 待人工复核、`Stability AI` 规范链接统一为 `https://stability.ai/privacypolicy`。Fireworks、Retell、ElevenLabs、Kling、AssemblyAI 等 5 项本次未直读正文，维持 `v1.11` 快照。
