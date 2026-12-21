@@ -7,8 +7,8 @@
 </p>
 
 <p>
-  <img src="https://img.shields.io/badge/最后更新-2026--12--20-1d4ed8?style=for-the-badge&labelColor=0f172a" alt="Last Updated" />
-  <img src="https://img.shields.io/badge/版本-v1.11%20全渠道核实-0284c7?style=for-the-badge&labelColor=0f172a" alt="Version" />
+  <img src="https://img.shields.io/badge/最后更新-2026--12--21-1d4ed8?style=for-the-badge&labelColor=0f172a" alt="Last Updated" />
+  <img src="https://img.shields.io/badge/版本-v1.12%20定向复核-0284c7?style=for-the-badge&labelColor=0f172a" alt="Version" />
   <img src="https://img.shields.io/badge/风险提示-12%20条-dc2626?style=for-the-badge&labelColor=0f172a" alt="Risks" />
   <img src="https://img.shields.io/badge/PR%20%2F%20Issue-Welcome-ea580c?style=for-the-badge&labelColor=0f172a" alt="PRs Welcome" />
 </p>
@@ -36,7 +36,7 @@
       <sub>长期或永久内容留存</sub>
     </td>
     <td align="center" width="25%">
-      <h2>15 项</h2>
+      <h2>16 项</h2>
       <strong>⚠️ 局部 / 双口径</strong><br/>
       <sub>免费版 · 标准版陷阱</sub>
     </td>
@@ -67,7 +67,7 @@
     </td>
     <td width="33%" valign="top">
       <strong>② 再查边界</strong><br/>
-      <sub>展开 <strong>1.2（13 项）</strong>与 <strong>1.3（15 项）</strong>，确认免费档、遥测开关、端点参数与默认留存天数。</sub>
+      <sub>展开 <strong>1.2（13 项）</strong>与 <strong>1.3（16 项）</strong>，确认免费档、遥测开关、端点参数与默认留存天数。</sub>
     </td>
     <td width="33%" valign="top">
       <strong>③ 签约核验</strong><br/>
@@ -128,7 +128,7 @@
 | 服务商 | 非 ZDR 陷阱范围 | 可用 ZDR 路径 / 替代方案 |
 | :--- | :--- | :--- |
 | **Morph** | 普通付费与免费档留存输入输出 **`≤ 30 天`**，独享端点不自动 ZDR；V4.2 新增特权访问模型（`-abliterated`）记录请求与使用情况 | 须另签[企业 ZDR 附录](https://www.morphllm.com/zdr)并按组织 / Key 启用（安全审查及特权模型另有例外） |
-| **Inference.net** | 含广告免费/折扣模型（如 `*-with-ads`）**绕过 ZDR**，向广告商 Gravity 抽样发送完整请求/响应及 SHA-256 邮箱/IP；OTel 追踪独立留 **`30 天`** | 仅标准直连 Serverless 团队开关生效后不留存不训练（OpenRouter 路由须强制传 `data_collection: "deny"` 与 `zdr: true`） |
+| **Inference.net** | 含广告免费/折扣模型（如 `*-with-ads`、`deepseek-v4.1-flash-with-ads`）**绕过 ZDR**，向广告商 Gravity 抽样发送完整请求/响应及 SHA-256 邮箱/IP；OTel 追踪独立留 **`30 天`** | 仅标准直连 Serverless 团队开关生效后不留存不训练（可校验 `models.json` 中 `zdrEligible === true`；OpenRouter 路由须传 `data_collection: "deny"` 与 `zdr: true`） |
 | **Fortytwo** | `deepseek-v4.1-flash-1017:free` 收集输入输出并可训练，关联账户最长 `2 年` | 仅付费 ID `deepseek/deepseek-v4.1-flash-1017` 默认内容 ZDR |
 | **Zro** | Free 每日赠额可留正文与日志，且不享受不训练承诺 | 付费套餐、用量包或 Zro Tokens 覆盖请求不留正文（短期缓存除外） |
 | **RouterPlus** | 普通非专属端点默认加密留存请求正文 | 须在组织策略开启或使用专属 ZDR 路由 |
@@ -166,7 +166,7 @@
 | 7 | **智谱 Z.ai / bigmodel.cn** | `🟡 中高` | Z.ai API DPA：客户及最终用户输入 / 生成内容实时处理、不存储于服务器；bigmodel.cn 隐私政策：未经单独同意原则上不将数据用于训练 / 优化，按最短必要期限留存，但无 ZDR；v1.2 所述「数据内容不留存申请机制」未在官方域名找到（原依据为非官方来源），已删除 | 区分国际 Z.ai 与国内 bigmodel，以合同为准 |
 | 8 | **腾讯混元** | `🟡 中` | 仅国际站支持 ZDR：TokenHub / Token Plan 在新加坡、法兰克福、硅谷均可启用，启用后不存客户内容与生成内容；未启用默认 `≤ 30 天`；国内站无；混元生 3D / 生文走另一 DPSA，无 ZDR、生成内容 `≤ 7 天` | 跨境 / 产品线差异需确认 |
 | 9 | **OpenDesign** | `🟡 中` | Go 目录 FAQ 声称网关不留提示词、输出或媒体内容，仍记录账户、模型、用量与账单元数据；Cloud 请求内容交由上游按适用条款处理，端到端 ZDR 未核实；Cloud 分析事件通常保留 `90 天`；本地 BYOK 推理直连所选模型商，但桌面可选遥测与推理分开 | 敏感场景关闭桌面内容共享，并核对直连供应商条款 |
-| 10 | **硅基流动 / 七牛云 / SCNet / 商汤** | `🟡 中` | 硅基流动：输入输出仅推理期处理、结束即销毁、不训练，但保留 IP / token / 状态码日志与安全审查例外，无 ZDR；七牛云：无 AI 数据政策（用户协议 §4.8 仅指向「届时公布」），无 ZDR；SCNet：隐私政策声明链接 404、用户协议无实质留存条款，无 ZDR；商汤：服务期 + 缓冲期留存，去标识化数据用于改进，无 ZDR | 逐条确认例外条款 |
+| 10 | **硅基流动 / 七牛云 / SCNet / 商汤** | `🟡 中` | 硅基流动：输入输出仅推理期处理、结束即销毁、不训练，但保留 IP / token / 状态码日志与安全审查例外，无 ZDR；七牛云：无 AI 数据政策（用户协议 §4.8 仅指向「届时公布」），无 ZDR；SCNet：已在官方 CDN 检出《隐私政策声明》PDF（抓取工具无法直读正文，待人工复核），暂按无 ZDR 处理；商汤：服务期 + 缓冲期留存，去标识化数据用于改进，无 ZDR | 逐条确认例外条款 |
 | 11 | **HiAPI / Autom / InVideo** | `🟡 中` | HiAPI：生成结果存其存储（temp ≈ `7 天` / persistent 至删除 / static 永久），API 日志默认 `90 天`；Autom：完整请求日志 `90 天`，之后仅留 method / URL / 响应时间至合同结束；InVideo：服务器日志 `12 个月`、支付 `7 年`，非 EEA / UK 默认可用于训练 | 与 ZDR 相反，勿当 ZDR 用 |
 | 12 | **Fireworks（2026-11 事件）** | `ℹ️ 提示` | 开源模型默认不存 prompt / 生成；Enterprise [账户级 ZDR 策略](https://docs.fireworks.ai/accounts/zero-data-retention#what-it-controls)默认关闭，强制推理 ZDR 后拒绝 Responses `store: true`（默认）、`background: true` 和 Batch；普通 `store: false` 可用；`2026-11` Notion AI 聊天事件在 ZDR 范围外 | 开启策略不清理既有存储；需分别核对训练、元数据与适用例外 |
 
@@ -177,7 +177,7 @@
 
 <br/>
 
-- **有内容留存或数据使用条款**：[PoYo、APIXO、Muapi、GlobalGPT、DeepAI、dl.new 托管路由](./ZDR_SCAN.md#四聚合器--中转--代理--第三方网关)、[Cuddler API](https://platform.cuddler.ai/legal/data-processing) 和 [Stability AI](https://stability.ai/privacy-policy)。各家的保留期限、训练用途及退出机制不同，详见对应条目。
+- **有内容留存或数据使用条款**：[PoYo、APIXO、Muapi、GlobalGPT、DeepAI、dl.new 托管路由](./ZDR_SCAN.md#四聚合器--中转--代理--第三方网关)、[Cuddler API](https://platform.cuddler.ai/legal/data-processing) 和 [Stability AI](https://stability.ai/privacypolicy)。各家的保留期限、训练用途及退出机制不同，详见对应条目。
 - **没有公开承诺，不等于已查实保存请求**：[七牛云用户协议](https://www.qiniu.com/agreements/user-agreement)将 AI 内容期限交由另行公布的政策决定；[Leonardo AI 的 Private Mode](https://intercom.help/leonardo-ai/en/articles/8044029-private-public-images) 控制作品是否公开，不是 ZDR 承诺。
 - **不能一律列为“不支持”**：[MiniMax](https://www.minimax.io/blog/update-on-url-access-in-forwarded-api-requests-20261124) 常规国际站可由 B2B 客户申请，美国专属端点 `api-us.minimax.io` 则默认开启 ZDR；[DeepSeek 境内开放平台 API](https://cdn.deepseek.com/policies/zh-CN/deepseek-open-platform-privacy-policy.html) 的 ZDR 状态待核实；[FreeBuff](https://freebuff.com/privacy-policy) 标注 `2026-12-26` 生效的条款仅限部分模型或功能。
 
@@ -271,6 +271,10 @@
 
 <table>
   <tr>
+    <td width="160" valign="top"><code>2026-12-21</code><br/><strong>v1.12</strong> <sub>定向复核</sub></td>
+    <td valign="top">复核高变动厂商与即将到期项（CommandCode <code>12-22</code>、OpenCode Go <code>12-31</code>、Azure、Bedrock、Anthropic、xAI、Vercel Audited ZDR、Morph V4.2 等均无政策翻转）；补充 Inference.net <code>deepseek-v4.1-flash-with-ads</code> 与 <code>models.json</code> 校验方式；修复 README 局部陷阱计数（<code>15→16</code>）、SCNet 说明滞后及 Stability AI 规范 URL。</td>
+  </tr>
+  <tr>
     <td width="160" valign="top"><code>2026-12-20</code><br/><strong>v1.11</strong> <sub>全渠道核实</sub></td>
     <td valign="top">全量核实 §二–§八 全部厂商与官方来源：Azure OpenAI 确定 <code>2027-01-15</code> 为 MAM 固定截止日；AWS Bedrock 新增 <code>openai-zdr</code>（Preview，覆盖 17 款 OpenAI 模型）；xAI 新增美国专属端点 <code>us.api.grok.com/v1</code>；Morph V4.2 新增特权模型审查日志；Inference.net 含广告模型绕过 ZDR 且 OTel 留存 30 天；Kling AI 取得可读英文 API 隐私页（新加坡存储、无 ZDR）；并修复 STACKIT 链接及补充多项官方来源。</td>
   </tr>
@@ -305,7 +309,7 @@
 </table>
 
 <p align="right">
-  <a href="./CHANGELOG.md"><kbd><b>&nbsp;📜 查看完整变更记录（v1.0 – v1.11 含两条并行 v1.5）→&nbsp;</b></kbd></a>
+  <a href="./CHANGELOG.md"><kbd><b>&nbsp;📜 查看完整变更记录（v1.0 – v1.12 含两条并行 v1.5）→&nbsp;</b></kbd></a>
 </p>
 
 <br/>
