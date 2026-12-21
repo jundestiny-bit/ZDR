@@ -8,7 +8,7 @@
 
 <p>
   <img src="https://img.shields.io/badge/最后更新-2026--12--21-1d4ed8?style=for-the-badge&labelColor=0f172a" alt="Last Updated" />
-  <img src="https://img.shields.io/badge/版本-v1.12%20定向复核-0284c7?style=for-the-badge&labelColor=0f172a" alt="Version" />
+  <img src="https://img.shields.io/badge/版本-v1.13%20定向复核-0284c7?style=for-the-badge&labelColor=0f172a" alt="Version" />
   <img src="https://img.shields.io/badge/风险提示-12%20条-dc2626?style=for-the-badge&labelColor=0f172a" alt="Risks" />
   <img src="https://img.shields.io/badge/PR%20%2F%20Issue-Welcome-ea580c?style=for-the-badge&labelColor=0f172a" alt="PRs Welcome" />
 </p>
@@ -271,8 +271,8 @@
 
 <table>
   <tr>
-    <td width="160" valign="top"><code>2026-12-21</code><br/><strong>v1.12</strong> <sub>定向复核</sub></td>
-    <td valign="top">复核高变动厂商与即将到期项（CommandCode <code>12-22</code>、OpenCode Go <code>12-31</code>、Azure、Bedrock、Anthropic、xAI、Vercel Audited ZDR、Morph V4.2 等均无政策翻转）；补充 Inference.net <code>deepseek-v4.1-flash-with-ads</code> 与 <code>models.json</code> 校验方式；修复 README 局部陷阱计数（<code>15→16</code>）、SCNet 说明滞后及 Stability AI 规范 URL。</td>
+    <td width="160" valign="top"><code>2026-12-21</code><br/><strong>v1.13</strong> <sub>定向复核</sub></td>
+    <td valign="top">补充 <a href="https://typesafe.ai/legal/zdr">TypeSafe AI 官方 ZDR Policy</a>（12-17）：启用 ZDR 后正文在响应返回后不存储，但请求元数据 / 安全信号仍可保留；滥用调查和法律义务允许限定性保存，Files、Batch、Agents、有状态会话、缓存及第三方平台不默认覆盖。保留 v1.12 的 Inference.net、SCNet 与 Stability AI 一致性修复。</td>
   </tr>
   <tr>
     <td width="160" valign="top"><code>2026-12-20</code><br/><strong>v1.11</strong> <sub>全渠道核实</sub></td>
@@ -309,7 +309,7 @@
 </table>
 
 <p align="right">
-  <a href="./CHANGELOG.md"><kbd><b>&nbsp;📜 查看完整变更记录（v1.0 – v1.12 含两条并行 v1.5）→&nbsp;</b></kbd></a>
+  <a href="./CHANGELOG.md"><kbd><b>&nbsp;📜 查看完整变更记录（v1.0 – v1.13 含两条并行 v1.5）→&nbsp;</b></kbd></a>
 </p>
 
 <br/>
