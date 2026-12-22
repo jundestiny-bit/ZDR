@@ -272,7 +272,7 @@
 <table>
   <tr>
     <td width="160" valign="top"><code>2026-12-22</code><br/><strong>v1.15</strong> <sub>定向复核</sub></td>
-    <td valign="top">更正 <a href="https://docs.subq.ai/using-the-api/file-inputs/#choose-a-method">SubQ 内联 PDF / Word</a> 的默认删除期限（60 天内），不适用于 Files 上传或已保存的会话。区分 OpenCode Console 的 Claude 5.6 路由与 Anthropic 直连 Opus 5.6 的留存条件。</td>
+    <td valign="top">更正 <a href="https://docs.subq.ai/using-the-api/file-inputs/#choose-a-method">SubQ 内联 PDF / Word</a> 通常在 60 天内删除，不适用于 Files 上传或已保存的会话。区分 OpenCode Console 的 Claude 5.6 路由与 Anthropic 直连 Opus 5.6 的留存条件。</td>
   </tr>
   <tr>
     <td width="160" valign="top"><code>2026-12-21</code><br/><strong>v1.14</strong> <sub>定向复核</sub></td>
