@@ -7,8 +7,8 @@
 </p>
 
 <p>
-  <img src="https://img.shields.io/badge/最后更新-2026--12--21-1d4ed8?style=for-the-badge&labelColor=0f172a" alt="Last Updated" />
-  <img src="https://img.shields.io/badge/版本-v1.14%20定向复核-0284c7?style=for-the-badge&labelColor=0f172a" alt="Version" />
+  <img src="https://img.shields.io/badge/最后更新-2026--12--22-1d4ed8?style=for-the-badge&labelColor=0f172a" alt="Last Updated" />
+  <img src="https://img.shields.io/badge/版本-v1.15%20定向复核-0284c7?style=for-the-badge&labelColor=0f172a" alt="Version" />
   <img src="https://img.shields.io/badge/风险提示-12%20条-dc2626?style=for-the-badge&labelColor=0f172a" alt="Risks" />
   <img src="https://img.shields.io/badge/PR%20%2F%20Issue-Welcome-ea580c?style=for-the-badge&labelColor=0f172a" alt="PRs Welcome" />
 </p>
@@ -133,7 +133,7 @@
 | **Zro** | Free 每日赠额可留正文与日志，且不享受不训练承诺 | 付费套餐、用量包或 Zro Tokens 覆盖请求不留正文（短期缓存除外） |
 | **RouterPlus** | 普通非专属端点默认加密留存请求正文 | 须在组织策略开启或使用专属 ZDR 路由 |
 | **CommandCode** | 默认请求留存 **`30 天`**（非 ZDR）；`Muse Ember 1.1 Free` 已于 `12-15` 结束免费期 | 必须显式传 `CMD_ZDR=1` 或 `x-cmd-zdr: 1`（无合规上游则返回 `422`） |
-| **OpenCode Console** | `Muse Ember 1.1 Free` / `Flint 1.1 Free` 留 **`30 天`**；`NVIDIA` 免费试用记录数据；`GPT-6.3 Astra` 留 `30 天` | 仅 Console 免费 `DeepSeek V4.1 Flash` / `Hy4 flash` 有供应商零留存承诺 |
+| **OpenCode Console** | `Muse Ember 1.1 Free` / `Flint 1.1 Free` 留 **`30 天`**；`NVIDIA` 免费试用记录数据；`GPT-6.3 Astra`、`Claude Opus / Sonnet 5.6` 的 Console 请求留 `30 天` | 仅 Console 免费 `DeepSeek V4.1 Flash` / `Hy4 flash` 有供应商零留存承诺 |
 | **OpenRouter** | [Raven 1 免费版和 Juice 1](./ZDR_SCAN.md#openrouter-inputs) 在使用 OpenRouter 凭证时，供应商公开端点不训练，但可能保留提示词 | 未核实端点零留存前，只用合成轨迹和脱敏截图 |
 | **Cline / ClinePass** | [托管过渡期](./ZDR_SCAN.md#cline-transition)内，[默认遥测](https://docs.cline.bot/enterprise-solutions/monitoring/telemetry#code-and-prompts)可含提示词和模型回复 | 可关闭遥测，推理留存另核上游条款 |
 | **Muse Code** | [订阅版](https://dev.meta.ai/docs/muse-code/subscriptions#contributor-mode)在新设备首次交互时默认打开 Contributor，允许用代码等内容训练 | 逐台关闭；退出训练不等于 ZDR，直连须使用获批团队密钥（见扫描表 §二、§五） |
@@ -271,6 +271,10 @@
 
 <table>
   <tr>
+    <td width="160" valign="top"><code>2026-12-22</code><br/><strong>v1.15</strong> <sub>定向复核</sub></td>
+    <td valign="top">更正 <a href="https://docs.subq.ai/using-the-api/file-inputs/#choose-a-method">SubQ 内联 PDF / Word</a> 通常在 60 天内删除，不适用于 Files 上传或已保存的会话。区分 OpenCode Console 的 Claude 5.6 路由与 Anthropic 直连 Opus 5.6 的留存条件。</td>
+  </tr>
+  <tr>
     <td width="160" valign="top"><code>2026-12-21</code><br/><strong>v1.14</strong> <sub>定向复核</sub></td>
     <td valign="top"><a href="https://x.com/OpenKodo/status/2134348637971116337">OpenKodo Beam Contributor</a> 的提示词与输出可能用于 Reflection 改进模型，不按端到端 ZDR 处理；更新 <a href="https://codingpass.ai/privacy">CodingPass 隐私政策</a>引用至 12-17 版，既有留存口径不变。</td>
   </tr>
@@ -313,7 +317,7 @@
 </table>
 
 <p align="right">
-  <a href="./CHANGELOG.md"><kbd><b>&nbsp;📜 查看完整变更记录（v1.0 – v1.14 含两条并行 v1.5）→&nbsp;</b></kbd></a>
+  <a href="./CHANGELOG.md"><kbd><b>&nbsp;📜 查看完整变更记录（v1.0 – v1.15 含两条并行 v1.5）→&nbsp;</b></kbd></a>
 </p>
 
 <br/>
