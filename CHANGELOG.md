@@ -6,6 +6,8 @@
 
 ---
 
+- **2026-12-22（`v1.15` 定向复核）**：更正 [SubQ 内联 PDF / Word](https://docs.subq.ai/using-the-api/file-inputs/#choose-a-method) 为默认 60 天内删除、开启 ZDR 后拒收；与无自动过期的 Files 上传、已保存 Responses 回合分开。[OpenCode Console](https://opencode.ai/docs/console/models/#privacy) 的 Claude Opus / Sonnet 5.6 请求留存 30 天；[Anthropic 直连 Opus 5.6](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements) 另按模型资格和工作区配置判断，[EFS](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/overview) 使用客户自有存储，不等于不落盘。保留既有评级、计数与全量复核日期。
+
 - **2026-12-21（`v1.14` 定向复核）**：单列 [OpenKodo Beam 1.0 Contributor](https://x.com/OpenKodo/status/2134348637971116337) 的上游模型改进例外及未披露的留存期限；更新 [CodingPass 隐私政策](https://codingpass.ai/privacy)至 `2026-12-17` 版。保留风险计数、原有判定及全量复核日期。
 
 - **2026-12-21（`v1.13` 定向复核）**：补充 [TypeSafe AI 官方 ZDR Policy](https://typesafe.ai/legal/zdr)（`2026-12-17`）：启用 ZDR 后请求 / 响应正文在返回后不存储，但请求元数据、安全信号、账户及计费信息仍可保留；滥用调查与法律义务允许对特定内容作限定性保存。Files、Batch、Agents、有状态会话、缓存及第三方平台不在默认范围。与 Vercel / OpenRouter 的 Jev 模型或网关声明分开记录，不把单一模型标注推导为端到端 ZDR。
