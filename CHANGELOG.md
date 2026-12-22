@@ -6,7 +6,7 @@
 
 ---
 
-- **2026-12-22（`v1.15` 定向复核）**：更正 [SubQ 内联 PDF / Word](https://docs.subq.ai/using-the-api/file-inputs/#choose-a-method) 为默认 60 天内删除、开启 ZDR 后拒收；与无自动过期的 Files 上传、已保存 Responses 回合分开。[OpenCode Console](https://opencode.ai/docs/console/models/#privacy) 的 Claude Opus / Sonnet 5.6 请求留存 30 天；[Anthropic 直连 Opus 5.6](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements) 另按模型资格和工作区配置判断，[EFS](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/overview) 使用客户自有存储，不等于不落盘。保留既有评级、计数与全量复核日期。
+- **2026-12-22（`v1.15` 定向复核）**：更正 [SubQ 内联 PDF / Word](https://docs.subq.ai/using-the-api/file-inputs/#choose-a-method) 为默认 60 天内删除、开启 ZDR 后拒收；与无自动过期的 Files 上传、已保存 Responses 回合分开。[OpenCode Console](https://opencode.ai/docs/console/models/#privacy) 的 Claude Opus / Sonnet 5.6 请求留存 30 天；[Anthropic 直连 Opus 5.6](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements) 另按模型资格和工作区配置判断，[EFS](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/overview) 使用客户自有存储，不等于不落盘。另核实 Vercel 网关：Opus 5.6 不支持 ZDR，Sonnet 5.6 有合格路由；Savant 1.5 未标 ZDR。保留既有评级、计数与全量复核日期。
 
 - **2026-12-21（`v1.14` 定向复核）**：单列 [OpenKodo Beam 1.0 Contributor](https://x.com/OpenKodo/status/2134348637971116337) 的上游模型改进例外及未披露的留存期限；更新 [CodingPass 隐私政策](https://codingpass.ai/privacy)至 `2026-12-17` 版。保留风险计数、原有判定及全量复核日期。
 
