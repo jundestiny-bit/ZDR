@@ -7,8 +7,8 @@
 </p>
 
 <p>
-  <img src="https://img.shields.io/badge/最后更新-2026--12--22-1d4ed8?style=for-the-badge&labelColor=0f172a" alt="Last Updated" />
-  <img src="https://img.shields.io/badge/版本-v1.15%20定向复核-0284c7?style=for-the-badge&labelColor=0f172a" alt="Version" />
+  <img src="https://img.shields.io/badge/最后更新-2026--12--23-1d4ed8?style=for-the-badge&labelColor=0f172a" alt="Last Updated" />
+  <img src="https://img.shields.io/badge/版本-v1.16%20定向复核-0284c7?style=for-the-badge&labelColor=0f172a" alt="Version" />
   <img src="https://img.shields.io/badge/风险提示-12%20条-dc2626?style=for-the-badge&labelColor=0f172a" alt="Risks" />
   <img src="https://img.shields.io/badge/PR%20%2F%20Issue-Welcome-ea580c?style=for-the-badge&labelColor=0f172a" alt="PRs Welcome" />
 </p>
@@ -134,7 +134,7 @@
 | **RouterPlus** | 普通非专属端点默认加密留存请求正文 | 须在组织策略开启或使用专属 ZDR 路由 |
 | **CommandCode** | 默认请求留存 **`30 天`**（非 ZDR）；`Muse Ember 1.1 Free` 已于 `12-15` 结束免费期 | 必须显式传 `CMD_ZDR=1` 或 `x-cmd-zdr: 1`（无合规上游则返回 `422`） |
 | **OpenCode Console** | `Muse Ember 1.1 Free` / `Flint 1.1 Free` 留 **`30 天`**；`NVIDIA` 免费试用记录数据；`GPT-6.3 Astra`、`Claude Opus / Sonnet 5.6` 的 Console 请求留 `30 天` | 仅 Console 免费 `DeepSeek V4.1 Flash` / `Hy4 flash` 有供应商零留存承诺 |
-| **OpenRouter** | [Raven 1 免费版和 Juice 1](./ZDR_SCAN.md#openrouter-inputs) 在使用 OpenRouter 凭证时，供应商公开端点不训练，但可能保留提示词 | 未核实端点零留存前，只用合成轨迹和脱敏截图 |
+| **OpenRouter** | [Raven 1 免费版和 Juice 1](./ZDR_SCAN.md#openrouter-inputs) 在使用 OpenRouter 凭证时，供应商公开端点不训练，但可能保留提示词 | [INTELLECT-4 免费版](https://openrouter.ai/prime-intellect/intellect-4:free) 会留存数据用于改进（付费 ZDR 选项另核）；未核实端点零留存前，只用合成轨迹和脱敏截图 |
 | **Cline / ClinePass** | [托管过渡期](./ZDR_SCAN.md#cline-transition)内，[默认遥测](https://docs.cline.bot/enterprise-solutions/monitoring/telemetry#code-and-prompts)可含提示词和模型回复 | 可关闭遥测，推理留存另核上游条款 |
 | **Muse Code** | [订阅版](https://dev.meta.ai/docs/muse-code/subscriptions#contributor-mode)在新设备首次交互时默认打开 Contributor，允许用代码等内容训练 | 逐台关闭；退出训练不等于 ZDR，直连须使用获批团队密钥（见扫描表 §二、§五） |
 | **Claude Code** | Pro / Max 消费端非 ZDR | 商业 API 继承 Legacy ZDR；Enterprise 可启用独立组织级 Claude Code ZDR |
@@ -270,6 +270,10 @@
 ## 🕒 最近更新
 
 <table>
+  <tr>
+    <td width="160" valign="top"><code>2026-12-23</code><br/><strong>v1.16</strong> <sub>定向复核</sub></td>
+    <td valign="top">区分 OpenRouter INTELLECT-4 付费 ZDR 与免费留存改进路线；新增 <a href="./ZDR_SCAN.md#tinfoil-tee-boundary">Tinfoil 直连 / OpenRouter TEE</a> 的信任边界与缓存、元数据例外；Verified ZDR 不等于所有节点独立审计。</td>
+  </tr>
   <tr>
     <td width="160" valign="top"><code>2026-12-22</code><br/><strong>v1.15</strong> <sub>定向复核</sub></td>
     <td valign="top">更正 <a href="https://docs.subq.ai/using-the-api/file-inputs/#choose-a-method">SubQ 内联 PDF / Word</a> 通常在 60 天内删除，不适用于 Files 上传或已保存的会话。区分 OpenCode Console 的 Claude 5.6 路由与 Anthropic 直连 Opus 5.6 的留存条件。</td>
