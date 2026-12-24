@@ -6,6 +6,8 @@
 
 ---
 
+- **2026-12-24（`v1.17` 定向复核）**：[新增路由对照](./ZDR_SCAN.md#route-retention-dec24)。按 12-24 生效公告拆开 OpenRouter 的供应商分层与 Safety Retention 设置；核对 OpenCode Go 的 Savant、Kimi，OpenKodo 更换上游及自部署灰度，以及 Vercel 1214 Ultrafast 自报与审计的差异。在 §四 CodingPass 条目核对安全页与隐私政策例外。未重评风险计数或更新全量扫描日期。
+
 - **2026-12-23（`v1.16` 定向复核）**：[OpenRouter INTELLECT-4 官方公告](https://x.com/OpenRouter/status/2134146781516882116)区分付费 ZDR 选项与免费留存用于模型改进，不推定 Verified ZDR；新增 Tinfoil 直连推理的临时缓存与元数据留存边界，并在[§7.13](./ZDR_SCAN.md#tinfoil-tee-boundary)对照直连 SDK / Proxy 和 OpenRouter `:tee` 的证明验证及明文边界。记录 Verified ZDR 的两种准入方式，不重评其余服务，不改变风险计数和全量复核日期。
 
 - **2026-12-22（`v1.15` 定向复核）**：更正 [SubQ 内联 PDF / Word](https://docs.subq.ai/using-the-api/file-inputs/#choose-a-method) 为通常在 60 天内删除、开启 ZDR 后拒收；与无自动过期的 Files 上传、已保存 Responses 回合分开。[OpenCode Console](https://opencode.ai/docs/console/models/#privacy) 的 Claude Opus / Sonnet 5.6 请求留存 30 天；[Anthropic 直连 Opus 5.6](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements) 另按模型资格和工作区配置判断，[EFS](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/overview) 使用客户自有存储，不等于不落盘。另核实 Vercel 网关：Opus 5.6 不支持 ZDR，Sonnet 5.6 有合格路由；Savant 1.5 未标 ZDR。保留既有评级、计数与全量复核日期。

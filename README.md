@@ -7,8 +7,8 @@
 </p>
 
 <p>
-  <img src="https://img.shields.io/badge/最后更新-2026--12--23-1d4ed8?style=for-the-badge&labelColor=0f172a" alt="Last Updated" />
-  <img src="https://img.shields.io/badge/版本-v1.16%20定向复核-0284c7?style=for-the-badge&labelColor=0f172a" alt="Version" />
+  <img src="https://img.shields.io/badge/最后更新-2026--12--24-1d4ed8?style=for-the-badge&labelColor=0f172a" alt="Last Updated" />
+  <img src="https://img.shields.io/badge/版本-v1.17%20定向复核-0284c7?style=for-the-badge&labelColor=0f172a" alt="Version" />
   <img src="https://img.shields.io/badge/风险提示-12%20条-dc2626?style=for-the-badge&labelColor=0f172a" alt="Risks" />
   <img src="https://img.shields.io/badge/PR%20%2F%20Issue-Welcome-ea580c?style=for-the-badge&labelColor=0f172a" alt="PRs Welcome" />
 </p>
@@ -270,6 +270,10 @@
 ## 🕒 最近更新
 
 <table>
+  <tr>
+    <td width="160" valign="top"><code>2026-12-24</code><br/><strong>v1.17</strong> <sub>定向复核</sub></td>
+    <td valign="top"><a href="./ZDR_SCAN.md#route-retention-dec24">四条实际路由的留存边界</a>：OpenRouter 的 Verified 筛选不能替代排除安全留存；OpenCode Go 的 Savant 留存 30 天；OpenKodo 更换 1214 上游并灰度自部署；Vercel Ultrafast 不继承普通版的独立审计资格。</td>
+  </tr>
   <tr>
     <td width="160" valign="top"><code>2026-12-23</code><br/><strong>v1.16</strong> <sub>定向复核</sub></td>
     <td valign="top">区分 OpenRouter INTELLECT-4 付费 ZDR 与免费留存改进路线；新增 <a href="./ZDR_SCAN.md#tinfoil-tee-boundary">Tinfoil 直连 / OpenRouter TEE</a> 的信任边界与缓存、元数据例外；Verified ZDR 不等于所有节点独立审计。</td>
