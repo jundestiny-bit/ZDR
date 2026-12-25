@@ -7,8 +7,8 @@
 </p>
 
 <p>
-  <img src="https://img.shields.io/badge/最后更新-2026--12--24-1d4ed8?style=for-the-badge&labelColor=0f172a" alt="Last Updated" />
-  <img src="https://img.shields.io/badge/版本-v1.17%20定向复核-0284c7?style=for-the-badge&labelColor=0f172a" alt="Version" />
+  <img src="https://img.shields.io/badge/最后更新-2026--12--25-1d4ed8?style=for-the-badge&labelColor=0f172a" alt="Last Updated" />
+  <img src="https://img.shields.io/badge/版本-v1.18%20全渠道核实-0284c7?style=for-the-badge&labelColor=0f172a" alt="Version" />
   <img src="https://img.shields.io/badge/风险提示-12%20条-dc2626?style=for-the-badge&labelColor=0f172a" alt="Risks" />
   <img src="https://img.shields.io/badge/PR%20%2F%20Issue-Welcome-ea580c?style=for-the-badge&labelColor=0f172a" alt="PRs Welcome" />
 </p>
@@ -161,7 +161,7 @@
 | 2 | **DeepSeek 开放平台 API** | `🔴 极高` | [境内开放平台隐私政策](https://cdn.deepseek.com/policies/zh-CN/deepseek-open-platform-privacy-policy.html)（`2026-11-11` 生效）：无其他书面约定时，加密与去标识化后的输入 / 输出可能用于训练。§九的「不少于 6 个月」是相关网络日志的法定留存示例，并非提示词期限。[Files](https://api-docs.deepseek.com/zh-cn/guides/files_api/) 默认不过期。Chat / Harness 另按各自政策 | 敏感场景勿用；上传前设置有效期 |
 | 3 | **MiniMax** | `🟡 中高` | `2026-12-17` 起美国专属端点 `api-us.minimax.io`（仅 pay-as-you-go，支持合作伙伴托管的 MiniMax-M4 / MiniMax-M4-Highspeed）默认开启 ZDR，请求在美国解密并仅路由至美国境内推理设施，Speech 接口声明无状态。常规国际站仍需 B2B 客户申请：`2026-11-24` [官方公告](https://www.minimax.io/blog/update-on-url-access-in-forwarded-api-requests-20261124)称日志管道写入前剔除请求 / 响应体及内容类调试字段，但用量、计费与运营记录仍保留；此前 URL 安全抓取事件已确认并整改。不能据局部端点推断所有产品链路均已审计 | 常规国际站需合同申请并逐链路核查；美国专属端点按对应条款核对 |
 | 4 | **Swarms Cloud** | `🟠 高` | 官方隐私政策（`2026-11-30` 版）与 Data Policy：Free / Pro / Premium / 按量全档默认将 Agent 交互与 Completions 用于训练 / 微调 / 评测，可能转授；「No Data Tracking」或邮件退出仅影响新数据；无固定留存 / ZDR | 默认按非 ZDR 处理 |
-| 5 | **Kling AI（可灵）** | `🟡 中高` | [英文 API 隐私页](https://kling.ai/document-api/protocols/privacyPolicy)（`2026-04-21`）称不将个人信息用于政策外目的（含模型训练），但**数据存储于新加坡**，保留上传及生成素材且**未公开固定留存天数、无 ZDR**；消费端 ToS 口径需另行核查 | API 与消费端分开核查，勿假设零留存 |
+| 5 | **Kling AI（可灵）** | `🟡 中高` | 新版[通用隐私政策](https://kling.ai/docs/privacy-policy)（`2026-12-16` 生效，Kling AI Pte. Ltd）明确**数据存储于新加坡**、人像功能可分析并上传特征点、**无 ZDR**；原英文 API 页为 JS 壳，API 专属与消费端 ToS 仍须分开核查 | API 与消费端分开核查，勿假设零留存 |
 | 6 | **百度千帆** | `🟡 中高` | 用户协议（`2026-11-07`）：输入 / 输出 / 知识文档不用于训练、不共享；但可为服务目的存储并用于性能优化、排障、风控；无 ZDR、无固定期限、无自助开关 | 敏感内容避免 |
 | 7 | **智谱 Z.ai / bigmodel.cn** | `🟡 中高` | Z.ai API DPA：客户及最终用户输入 / 生成内容实时处理、不存储于服务器；bigmodel.cn 隐私政策：未经单独同意原则上不将数据用于训练 / 优化，按最短必要期限留存，但无 ZDR；v1.2 所述「数据内容不留存申请机制」未在官方域名找到（原依据为非官方来源），已删除 | 区分国际 Z.ai 与国内 bigmodel，以合同为准 |
 | 8 | **腾讯混元** | `🟡 中` | 仅国际站支持 ZDR：TokenHub / Token Plan 在新加坡、法兰克福、硅谷均可启用，启用后不存客户内容与生成内容；未启用默认 `≤ 30 天`；国内站无；混元生 3D / 生文走另一 DPSA，无 ZDR、生成内容 `≤ 7 天` | 跨境 / 产品线差异需确认 |
@@ -271,6 +271,10 @@
 
 <table>
   <tr>
+    <td width="160" valign="top"><code>2026-12-25</code><br/><strong>v1.18</strong> <sub>全渠道核实</sub></td>
+    <td valign="top">全量核实 §二–§八 及到期/未直读项（合并 <code>v1.13–v1.17</code>）：<strong>OpenRouter</strong> 上线 <strong>Verified ZDR</strong>（首日 127 款模型，Modal 首个季审）与金丝雀探测；<strong>CommandCode</strong> <code>crux-alpha:free</code> 延期至 <code>2027-01-05</code>；<strong>Anthropic / Cloud / Bedrock / Claude Code</strong> 同步 <code>Claude Opus 5.6</code> 与 <code>GPT-6.2 Cyber</code>；<strong>Fireworks</strong> 纠偏为面向所有账户；<strong>AssemblyAI</strong> 勘误 LLM Gateway 默认上游；<strong>Perplexity</strong> 排除表扩至 6 款；<strong>Cline</strong> 锁定删除日 <code>2027-02-12</code>；<strong>SiliconFlow</strong> 新增增强诊断 30 天；<strong>Kling</strong> 取得可读新版隐私政策。</td>
+  </tr>
+  <tr>
     <td width="160" valign="top"><code>2026-12-24</code><br/><strong>v1.17</strong> <sub>定向复核</sub></td>
     <td valign="top"><a href="./ZDR_SCAN.md#route-retention-dec24">四条实际路由的留存边界</a>：OpenRouter 的 Verified 筛选不能替代排除安全留存；OpenCode Go 的 Savant 留存 30 天；OpenKodo 更换 1214 上游并灰度自部署；Vercel Ultrafast 不继承普通版的独立审计资格。</td>
   </tr>
@@ -289,6 +293,10 @@
   <tr>
     <td width="160" valign="top"><code>2026-12-21</code><br/><strong>v1.13</strong> <sub>定向复核</sub></td>
     <td valign="top">补充 <a href="https://typesafe.ai/legal/zdr">TypeSafe AI 官方 ZDR Policy</a>（12-17）：启用 ZDR 后正文在响应返回后不存储，但请求元数据 / 安全信号仍可保留；滥用调查和法律义务允许限定性保存，Files、Batch、Agents、有状态会话、缓存及第三方平台不默认覆盖。保留 v1.12 的 Inference.net、SCNet 与 Stability AI 一致性修复。</td>
+  </tr>
+  <tr>
+    <td width="160" valign="top"><code>2026-12-21</code><br/><strong>v1.12</strong> <sub>定向复核</sub></td>
+    <td valign="top">复核高变动厂商与即将到期项（CommandCode <code>12-22</code>、OpenCode Go <code>12-31</code>、Azure、Bedrock、Anthropic、xAI、Vercel Audited ZDR、Morph V4.2 等均无政策翻转）；补充 Inference.net <code>deepseek-v4.1-flash-with-ads</code> 与 <code>models.json</code> 校验方式；修复 README 局部陷阱计数（<code>15→16</code>）、SCNet 说明滞后及 Stability AI 规范 URL。</td>
   </tr>
   <tr>
     <td width="160" valign="top"><code>2026-12-20</code><br/><strong>v1.11</strong> <sub>全渠道核实</sub></td>
@@ -325,7 +333,7 @@
 </table>
 
 <p align="right">
-  <a href="./CHANGELOG.md"><kbd><b>&nbsp;📜 查看完整变更记录（v1.0 – v1.15 含两条并行 v1.5）→&nbsp;</b></kbd></a>
+  <a href="./CHANGELOG.md"><kbd><b>&nbsp;📜 查看完整变更记录（v1.0 – v1.18 含两条并行 v1.5）→&nbsp;</b></kbd></a>
 </p>
 
 <br/>
