@@ -8,14 +8,14 @@
 
 <p>
   <img src="https://img.shields.io/badge/最后更新-2026--12--25-1d4ed8?style=for-the-badge&labelColor=0f172a" alt="Last Updated" />
-  <img src="https://img.shields.io/badge/版本-v1.18%20全渠道核实-0284c7?style=for-the-badge&labelColor=0f172a" alt="Version" />
+  <img src="https://img.shields.io/badge/版本-v1.18.1%20结构重构-0284c7?style=for-the-badge&labelColor=0f172a" alt="Version" />
   <img src="https://img.shields.io/badge/风险提示-12%20条-dc2626?style=for-the-badge&labelColor=0f172a" alt="Risks" />
   <img src="https://img.shields.io/badge/PR%20%2F%20Issue-Welcome-ea580c?style=for-the-badge&labelColor=0f172a" alt="PRs Welcome" />
 </p>
 
 <p>
   <a href="#non-zdr"><kbd><b>&nbsp;🚨 高风险预警&nbsp;</b></kbd></a>&nbsp;
-  <a href="#风险与留存提示"><kbd><b>&nbsp;📋 12 条明细&nbsp;</b></kbd></a>&nbsp;
+  <a href="./ZDR_SCAN.md#一风险与留存提示"><kbd><b>&nbsp;📋 12 条明细&nbsp;</b></kbd></a>&nbsp;
   <a href="#核心结论速览"><kbd><b>&nbsp;🧭 核心结论&nbsp;</b></kbd></a>&nbsp;
   <a href="./ZDR_SCAN.md"><kbd><b>&nbsp;📊 全量扫描表&nbsp;</b></kbd></a>&nbsp;
   <a href="./CHANGELOG.md"><kbd><b>&nbsp;📜 变更日志&nbsp;</b></kbd></a>
@@ -148,29 +148,8 @@
 
 <a id="风险与留存提示"></a>
 
-<details>
-<summary><strong>📋 展开查看完整 12 条「风险与留存提示」明细表（同步自 ZDR_SCAN.md §一）</strong></summary>
-
-<br/>
-
-> 本表包含服务风险条目与重要事件提示，按风险等级排列；提示项用于提醒边界或事件状态，不代表其本身属于服务商高风险等级。
-
-| # | 服务商 | 风险等级 | 关键事实（基于公开条款 / 报道） | 处理建议 |
-| :---: | :--- | :---: | :--- | :--- |
-| 1 | **FreeBuff** | `🔴 极高` | [隐私政策](https://freebuff.com/privacy-policy) 标明 `2026-12-26` 生效；仅部分模型 / 功能收集 Prompt、项目代码与 agent traces 用于训练，相关数据可能转授 / 出售用于研究或商业目的；留存按合理必要，去标识化、并入模型或交第三方后的数据可能无法撤回。不能据此概括为所有功能默认训练；通用 ZDR 范围仍待确认 | 严禁传入任何敏感代码 / 客户数据 |
-| 2 | **DeepSeek 开放平台 API** | `🔴 极高` | [境内开放平台隐私政策](https://cdn.deepseek.com/policies/zh-CN/deepseek-open-platform-privacy-policy.html)（`2026-11-11` 生效）：无其他书面约定时，加密与去标识化后的输入 / 输出可能用于训练。§九的「不少于 6 个月」是相关网络日志的法定留存示例，并非提示词期限。[Files](https://api-docs.deepseek.com/zh-cn/guides/files_api/) 默认不过期。Chat / Harness 另按各自政策 | 敏感场景勿用；上传前设置有效期 |
-| 3 | **MiniMax** | `🟡 中高` | `2026-12-17` 起美国专属端点 `api-us.minimax.io`（仅 pay-as-you-go，支持合作伙伴托管的 MiniMax-M4 / MiniMax-M4-Highspeed）默认开启 ZDR，请求在美国解密并仅路由至美国境内推理设施，Speech 接口声明无状态。常规国际站仍需 B2B 客户申请：`2026-11-24` [官方公告](https://www.minimax.io/blog/update-on-url-access-in-forwarded-api-requests-20261124)称日志管道写入前剔除请求 / 响应体及内容类调试字段，但用量、计费与运营记录仍保留；此前 URL 安全抓取事件已确认并整改。不能据局部端点推断所有产品链路均已审计 | 常规国际站需合同申请并逐链路核查；美国专属端点按对应条款核对 |
-| 4 | **Swarms Cloud** | `🟠 高` | 官方隐私政策（`2026-11-30` 版）与 Data Policy：Free / Pro / Premium / 按量全档默认将 Agent 交互与 Completions 用于训练 / 微调 / 评测，可能转授；「No Data Tracking」或邮件退出仅影响新数据；无固定留存 / ZDR | 默认按非 ZDR 处理 |
-| 5 | **Kling AI（可灵）** | `🟡 中高` | 新版[通用隐私政策](https://kling.ai/docs/privacy-policy)（`2026-12-16` 生效，Kling AI Pte. Ltd）明确**数据存储于新加坡**、人像功能可分析并上传特征点、**无 ZDR**；原英文 API 页为 JS 壳，API 专属与消费端 ToS 仍须分开核查 | API 与消费端分开核查，勿假设零留存 |
-| 6 | **百度千帆** | `🟡 中高` | 用户协议（`2026-11-07`）：输入 / 输出 / 知识文档不用于训练、不共享；但可为服务目的存储并用于性能优化、排障、风控；无 ZDR、无固定期限、无自助开关 | 敏感内容避免 |
-| 7 | **智谱 Z.ai / bigmodel.cn** | `🟡 中高` | Z.ai API DPA：客户及最终用户输入 / 生成内容实时处理、不存储于服务器；bigmodel.cn 隐私政策：未经单独同意原则上不将数据用于训练 / 优化，按最短必要期限留存，但无 ZDR；v1.2 所述「数据内容不留存申请机制」未在官方域名找到（原依据为非官方来源），已删除 | 区分国际 Z.ai 与国内 bigmodel，以合同为准 |
-| 8 | **腾讯混元** | `🟡 中` | 仅国际站支持 ZDR：TokenHub / Token Plan 在新加坡、法兰克福、硅谷均可启用，启用后不存客户内容与生成内容；未启用默认 `≤ 30 天`；国内站无；混元生 3D / 生文走另一 DPSA，无 ZDR、生成内容 `≤ 7 天` | 跨境 / 产品线差异需确认 |
-| 9 | **OpenDesign** | `🟡 中` | Go 目录 FAQ 声称网关不留提示词、输出或媒体内容，仍记录账户、模型、用量与账单元数据；Cloud 请求内容交由上游按适用条款处理，端到端 ZDR 未核实；Cloud 分析事件通常保留 `90 天`；本地 BYOK 推理直连所选模型商，但桌面可选遥测与推理分开 | 敏感场景关闭桌面内容共享，并核对直连供应商条款 |
-| 10 | **硅基流动 / 七牛云 / SCNet / 商汤** | `🟡 中` | 硅基流动：输入输出仅推理期处理、结束即销毁、不训练，但保留 IP / token / 状态码日志与安全审查例外，无 ZDR；七牛云：无 AI 数据政策（用户协议 §4.8 仅指向「届时公布」），无 ZDR；SCNet：已在官方 CDN 检出《隐私政策声明》PDF（抓取工具无法直读正文，待人工复核），暂按无 ZDR 处理；商汤：服务期 + 缓冲期留存，去标识化数据用于改进，无 ZDR | 逐条确认例外条款 |
-| 11 | **HiAPI / Autom / InVideo** | `🟡 中` | HiAPI：生成结果存其存储（temp ≈ `7 天` / persistent 至删除 / static 永久），API 日志默认 `90 天`；Autom：完整请求日志 `90 天`，之后仅留 method / URL / 响应时间至合同结束；InVideo：服务器日志 `12 个月`、支付 `7 年`，非 EEA / UK 默认可用于训练 | 与 ZDR 相反，勿当 ZDR 用 |
-| 12 | **Fireworks（2026-11 事件）** | `ℹ️ 提示` | 开源模型默认不存 prompt / 生成；Enterprise [账户级 ZDR 策略](https://docs.fireworks.ai/accounts/zero-data-retention#what-it-controls)默认关闭，强制推理 ZDR 后拒绝 Responses `store: true`（默认）、`background: true` 和 Batch；普通 `store: false` 可用；`2026-11` Notion AI 聊天事件在 ZDR 范围外 | 开启策略不清理既有存储；需分别核对训练、元数据与适用例外 |
-
-</details>
+> [!NOTE]
+> **12 条「风险与留存提示」明细表**统一维护在 **[ZDR_SCAN.md §一](./ZDR_SCAN.md#一风险与留存提示)**（含 FreeBuff、DeepSeek、MiniMax、Swarms Cloud、Kling AI、百度千帆、智谱、腾讯混元、OpenDesign、硅基流动/七牛云/SCNet/商汤、HiAPI/Autom/InVideo 及 Fireworks 2026-11 事件），本页不再重复镜像。
 
 <details>
 <summary><strong>🔎 更多无公开 ZDR 承诺的服务，以及暂不能判定的情况</strong></summary>
@@ -271,6 +250,10 @@
 
 <table>
   <tr>
+    <td width="160" valign="top"><code>2026-12-25</code><br/><strong>v1.18.1</strong> <sub>结构重构</sub></td>
+    <td valign="top">重构三文件单一事实源：精简 <code>README.md</code>（移除重复 12 条明细表与旧历史）、清理 <code>ZDR_SCAN.md</code> 头部历史流水与重复红黑榜、拆行 <code>§九</code> 官方来源、折叠 <code>§7.4–§7.14</code> 专题（保留全部锚点）并精炼 5 个超长单元格。未增删合规评级与核心事实。</td>
+  </tr>
+  <tr>
     <td width="160" valign="top"><code>2026-12-25</code><br/><strong>v1.18</strong> <sub>全渠道核实</sub></td>
     <td valign="top">全量核实 §二–§八 及到期/未直读项（合并 <code>v1.13–v1.17</code>）：<strong>OpenRouter</strong> 上线 <strong>Verified ZDR</strong>（首日 127 款模型，Modal 首个季审）与金丝雀探测；<strong>CommandCode</strong> <code>crux-alpha:free</code> 延期至 <code>2027-01-05</code>；<strong>Anthropic / Cloud / Bedrock / Claude Code</strong> 同步 <code>Claude Opus 5.6</code> 与 <code>GPT-6.2 Cyber</code>；<strong>Fireworks</strong> 纠偏为面向所有账户；<strong>AssemblyAI</strong> 勘误 LLM Gateway 默认上游；<strong>Perplexity</strong> 排除表扩至 6 款；<strong>Cline</strong> 锁定删除日 <code>2027-02-12</code>；<strong>SiliconFlow</strong> 新增增强诊断 30 天；<strong>Kling</strong> 取得可读新版隐私政策。</td>
   </tr>
@@ -286,54 +269,10 @@
     <td width="160" valign="top"><code>2026-12-22</code><br/><strong>v1.15</strong> <sub>定向复核</sub></td>
     <td valign="top">更正 <a href="https://docs.subq.ai/using-the-api/file-inputs/#choose-a-method">SubQ 内联 PDF / Word</a> 通常在 60 天内删除，不适用于 Files 上传或已保存的会话。区分 OpenCode Console 的 Claude 5.6 路由与 Anthropic 直连 Opus 5.6 的留存条件。</td>
   </tr>
-  <tr>
-    <td width="160" valign="top"><code>2026-12-21</code><br/><strong>v1.14</strong> <sub>定向复核</sub></td>
-    <td valign="top"><a href="https://x.com/OpenKodo/status/2134348637971116337">OpenKodo Beam Contributor</a> 的提示词与输出可能用于 Reflection 改进模型，不按端到端 ZDR 处理；更新 <a href="https://codingpass.ai/privacy">CodingPass 隐私政策</a>引用至 12-17 版，既有留存口径不变。</td>
-  </tr>
-  <tr>
-    <td width="160" valign="top"><code>2026-12-21</code><br/><strong>v1.13</strong> <sub>定向复核</sub></td>
-    <td valign="top">补充 <a href="https://typesafe.ai/legal/zdr">TypeSafe AI 官方 ZDR Policy</a>（12-17）：启用 ZDR 后正文在响应返回后不存储，但请求元数据 / 安全信号仍可保留；滥用调查和法律义务允许限定性保存，Files、Batch、Agents、有状态会话、缓存及第三方平台不默认覆盖。保留 v1.12 的 Inference.net、SCNet 与 Stability AI 一致性修复。</td>
-  </tr>
-  <tr>
-    <td width="160" valign="top"><code>2026-12-21</code><br/><strong>v1.12</strong> <sub>定向复核</sub></td>
-    <td valign="top">复核高变动厂商与即将到期项（CommandCode <code>12-22</code>、OpenCode Go <code>12-31</code>、Azure、Bedrock、Anthropic、xAI、Vercel Audited ZDR、Morph V4.2 等均无政策翻转）；补充 Inference.net <code>deepseek-v4.1-flash-with-ads</code> 与 <code>models.json</code> 校验方式；修复 README 局部陷阱计数（<code>15→16</code>）、SCNet 说明滞后及 Stability AI 规范 URL。</td>
-  </tr>
-  <tr>
-    <td width="160" valign="top"><code>2026-12-20</code><br/><strong>v1.11</strong> <sub>全渠道核实</sub></td>
-    <td valign="top">全量核实 §二–§八 全部厂商与官方来源：Azure OpenAI 确定 <code>2027-01-15</code> 为 MAM 固定截止日；AWS Bedrock 新增 <code>openai-zdr</code>（Preview，覆盖 17 款 OpenAI 模型）；xAI 新增美国专属端点 <code>us.api.grok.com/v1</code>；Morph V4.2 新增特权模型审查日志；Inference.net 含广告模型绕过 ZDR 且 OTel 留存 30 天；Kling AI 取得可读英文 API 隐私页（新加坡存储、无 ZDR）；并修复 STACKIT 链接及补充多项官方来源。</td>
-  </tr>
-  <tr>
-    <td width="160" valign="top"><code>2026-12-19</code><br/><strong>v1.10.1</strong> <sub>定向复核</sub></td>
-    <td valign="top"><a href="./ZDR_SCAN.md#token-pass-boundary">Vercel Token Pass</a>：普通 key 可以回退；看最终供应商，不看首选。<a href="./ZDR_SCAN.md#openrouter-helium-shadow">OpenRouter Helium 与影子路由</a>：上架和 SDK 接口不是零留存证明。</td>
-  </tr>
-  <tr>
-    <td width="160" valign="top"><code>2026-12-18</code><br/><strong>v1.10</strong> <sub>全渠道核实</sub></td>
-    <td valign="top">全量核实 §二–§八 全部厂商与官方来源：MiniMax 美国专属端点 <code>api-us.minimax.io</code> 默认 ZDR；Meta 覆盖 Muse Image 2/1 并排除 Muse Video 2；Wafer 无跨供应商回退；CommandCode 免费模型缩至 4 款；Continue.dev 被 Cursor 收购；ElevenLabs 补充 per-agent ZRM；并刷新多项官方链接。</td>
-  </tr>
-  <tr>
-    <td width="160" valign="top"><code>2026-12-18</code><br/><strong>v1.9.4</strong> <sub>定向复核</sub></td>
-    <td valign="top"><a href="./ZDR_SCAN.md#vercel-strict-1214">Flash 1214 的审计路由</a>：Modal、Baseten 均为 Vercel Strict 的公开候选，团队可用性另查。<a href="./ZDR_SCAN.md#exa-tool-boundary">Exa 搜索工具</a>：免密钥试用不代表查询受团队 ZDR 保护。</td>
-  </tr>
-  <tr>
-    <td width="160" valign="top"><code>2026-12-17</code><br/><strong>v1.9.3</strong> <sub>定向复核</sub></td>
-    <td valign="top"><a href="./ZDR_SCAN.md#openscale-state">OpenScale 的两项存储开关</a>：即使选了 ZDR，也要确认是否另开了有状态 Responses 或 Batch。<a href="./ZDR_SCAN.md#jev-routes">Jev 1.16 路由对照</a>：Vercel 的 ZDR 声明不适用于 OpenRouter。</td>
-  </tr>
-  <tr>
-    <td width="160" valign="top"><code>2026-12-17</code><br/><strong>v1.9.2</strong> <sub>定向复核</sub></td>
-    <td valign="top"><a href="./ZDR_SCAN.md#openrouter-inputs">Raven 1 和 Juice 1 的输入风险</a>：评估日志和参考截图都可能带出私密信息。另核对 <a href="./ZDR_SCAN.md#cline-transition">Cline 托管服务过渡期</a>：计划删除历史数据不等于请求零留存。</td>
-  </tr>
-  <tr>
-    <td width="160" valign="top"><code>2026-12-16</code><br/><strong>v1.9.1</strong> <sub>定向复核</sub></td>
-    <td valign="top"><a href="./ZDR_SCAN.md#flash-1214">Flash 1214 按入口对照</a>：OpenKodo 已分别列明网关和上游均为 <code>0 天</code>；OpenCode Go 的留存表列出普通版，未单列 Fast。Go 的 Gemini Decision 2 标注不训练，但不承诺零留存。</td>
-  </tr>
-  <tr>
-    <td width="160" valign="top"><code>2026-12-16</code><br/><strong>v1.9</strong> <sub>全渠道核实</sub></td>
-    <td valign="top">核实 §二–§八 全部厂商与官方来源，确认 Gemini Argon 迁移生效、Vercel <code>audited-zdr</code> 文档与 Baseten 审计标示、Novita ToS §10.2 ZDR、Portkey 更名及 Lambda 下线，并新增 HappyHorse（<code>❌</code>）等更新。</td>
-  </tr>
 </table>
 
 <p align="right">
-  <a href="./CHANGELOG.md"><kbd><b>&nbsp;📜 查看完整变更记录（v1.0 – v1.18 含两条并行 v1.5）→&nbsp;</b></kbd></a>
+  <a href="./CHANGELOG.md"><kbd><b>&nbsp;📜 查看完整变更记录（CHANGELOG.md）→&nbsp;</b></kbd></a>
 </p>
 
 <br/>
