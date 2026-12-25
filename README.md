@@ -8,7 +8,7 @@
 
 <p>
   <img src="https://img.shields.io/badge/最后更新-2026--12--25-1d4ed8?style=for-the-badge&labelColor=0f172a" alt="Last Updated" />
-  <img src="https://img.shields.io/badge/版本-v1.18.1%20结构重构-0284c7?style=for-the-badge&labelColor=0f172a" alt="Version" />
+  <img src="https://img.shields.io/badge/版本-v1.18.2%20结构重构-0284c7?style=for-the-badge&labelColor=0f172a" alt="Version" />
   <img src="https://img.shields.io/badge/风险提示-12%20条-dc2626?style=for-the-badge&labelColor=0f172a" alt="Risks" />
   <img src="https://img.shields.io/badge/PR%20%2F%20Issue-Welcome-ea580c?style=for-the-badge&labelColor=0f172a" alt="PRs Welcome" />
 </p>
@@ -249,6 +249,10 @@
 ## 🕒 最近更新
 
 <table>
+  <tr>
+    <td width="160" valign="top"><code>2026-12-25</code><br/><strong>v1.18.2</strong> <sub>结构重构</sub></td>
+    <td valign="top">继续精简 <code>ZDR_SCAN.md</code> 剩余超长行（OpenAI、AWS Bedrock、阿里百炼、Inference.net、Cloudflare AI Gateway、Perplexity）并将 <code>§九</code> 剩余 600–770 字符行全部拆细（无丢失事实与官方链接）。</td>
+  </tr>
   <tr>
     <td width="160" valign="top"><code>2026-12-25</code><br/><strong>v1.18.1</strong> <sub>结构重构</sub></td>
     <td valign="top">重构三文件单一事实源：精简 <code>README.md</code>（移除重复 12 条明细表与旧历史）、清理 <code>ZDR_SCAN.md</code> 头部历史流水与重复红黑榜、拆行 <code>§九</code> 官方来源、折叠 <code>§7.4–§7.14</code> 专题（保留全部锚点）并精炼 5 个超长单元格。未增删合规评级与核心事实。</td>
